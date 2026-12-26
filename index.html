@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -141,19 +140,21 @@ button{cursor:pointer;color:inherit}
 
 /* PREDICT + WALLET */
 .predict-wrap{padding-bottom:20px}
-.predict-wallet{background:linear-gradient(120deg,#183c52,#142733);border:1px solid #31536a;border-radius:15px;padding:14px;margin:14px 0;display:flex;justify-content:space-between;align-items:center}
-.predict-wallet small{display:block;color:#b3c5d0;font-size:11px}
-.predict-balance{font-size:25px;font-weight:800;color:var(--green)}
-.predict-id{font-size:20px;font-weight:800;letter-spacing:3px;color:var(--gold)}
-.wallet-plus{width:37px;height:37px;border:0;border-radius:50%;background:var(--green);color:#071810;font-size:25px;font-weight:800}
+.predict-wallet{background:linear-gradient(120deg,#183c52,#142733);border:1px solid #31536a;border-radius:12px;padding:8px 11px;margin:12px 0;display:flex;justify-content:space-between;align-items:center}
+.predict-wallet small{display:block;color:#b3c5d0;font-size:9px;letter-spacing:.08em}
+.predict-balance{font-size:17px;font-weight:800;color:var(--green)}
+.predict-id{font-size:15px;font-weight:800;letter-spacing:2px;color:var(--gold)}
+.wallet-plus{width:24px;height:24px;border:0;border-radius:50%;background:var(--green);color:#071810;font-size:16px;font-weight:800;line-height:1}
 .predict-title{font-size:16px;font-weight:700;margin:18px 0 10px}
 .predict-teams{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.predict-team{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:17px 8px;text-align:center}
+.predict-team{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:17px 8px;text-align:center;cursor:pointer}
 .predict-team.selected{border:2px solid var(--green);background:#17372f}
 .predict-team .flag{margin:0 auto 8px;width:42px;height:42px;font-size:27px}
 .predict-team strong{display:block;font-size:14px}
 .predict-team small{display:block;color:var(--muted);margin-top:5px}
+.predict-odds{display:inline-block;margin-top:7px;font-size:12px;font-weight:800;color:var(--green);background:#15302a;border:1px solid #2b5c4c;border-radius:20px;padding:3px 11px}
 .predict-action{width:100%;padding:14px;border:0;border-radius:11px;background:var(--green);color:#071810;font-size:14px;font-weight:800;margin-top:12px}
+.predict-action:disabled{background:#22343f;color:#6f7d87}
 .predict-secondary{width:100%;padding:13px;border:1px solid #385064;border-radius:11px;background:#192b37;color:var(--blue);font-weight:700;margin-top:9px}
 .predict-record{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px;margin-top:10px}
 .predict-record small{display:block;color:var(--muted);margin-top:5px}
@@ -161,6 +162,74 @@ button{cursor:pointer;color:inherit}
 .wallet-add{background:#192b37;border:1px solid #385064;color:var(--blue);padding:13px;border-radius:10px;width:100%;font-weight:700;margin-top:14px}
 .wallet-amount{width:100%;padding:13px;border:1px solid var(--line);border-radius:10px;background:#202e37;color:white;font-size:16px;margin-top:10px}
 .wallet-history{padding:12px;border-bottom:1px solid var(--line);font-size:12px}
+
+/* BETTING */
+.pool-line{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin:12px 2px 10px}
+.pool-line b{color:#c3cdd5}
+.stake-box{background:#111b22;border:1px solid var(--line);border-radius:12px;padding:11px 12px}
+.stake-head{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:8px}
+.stake-head b{color:var(--green);font-size:14px}
+.stake-row{display:flex;gap:7px}
+.stake-input{flex:1;min-width:0;background:#0b1419;border:1px solid #2c3a44;border-radius:9px;color:#fff;padding:10px;font-size:16px;font-weight:700}
+.stake-chips{display:flex;gap:5px}
+.stake-chips button{background:#1a2831;border:1px solid #2c3a44;color:#b6c2ca;border-radius:8px;padding:0 10px;font-size:12px}
+.mybet{display:flex;align-items:center;gap:8px;background:#111b22;border:1px solid var(--line);border-radius:10px;padding:9px 11px;margin-top:7px;font-size:12px}
+.mybet .amt{margin-left:auto;font-weight:700}
+.mybet button{background:#1c4b6e;border:0;color:#fff;border-radius:7px;padding:5px 9px;font-size:11px}
+.mybet .st{font-size:10px;color:var(--muted)}
+.admin-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.admin-row button{background:#17242d;border:1px solid #2c3a44;color:#9aa8b1;border-radius:8px;padding:7px 10px;font-size:11px}
+.bet-banner{margin-top:10px;padding:9px 11px;border-radius:9px;font-size:12px;font-weight:700;background:#15302a;border:1px solid #2b5c4c;color:var(--green)}
+
+/* FRIENDS ROOM */
+.fr-head{display:flex;align-items:center;gap:8px;margin-top:20px}
+.fr-badge{font-size:9px;letter-spacing:.1em;font-weight:800;color:#8fb8c9;border:1px solid #2c4a5a;background:#132731;padding:2px 7px;border-radius:5px}
+.fr-sub{font-size:12px;color:var(--muted);margin:5px 0 11px;line-height:1.5}
+.fr-empty{background:#101c23;border:1px dashed #2c4a5a;border-radius:13px;padding:16px 13px;text-align:center}
+.fr-empty p{font-size:12px;color:var(--muted);margin:0 0 11px;line-height:1.5}
+.fr-create{width:100%;padding:12px;border:0;border-radius:10px;background:var(--green);color:#071810;font-weight:800;font-size:12px;letter-spacing:.05em}
+.room{background:#101c23;border:1px solid #2c4a5a;border-radius:13px;padding:12px}
+.room-head{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.room-code{font-family:monospace;font-size:16px;font-weight:800;letter-spacing:3px;color:var(--gold);background:#0b1419;border:1px dashed #2c4a5a;border-radius:7px;padding:4px 10px}
+.room-head .sp{margin-left:auto}
+.mini-btn{background:#17242d;border:1px solid #2c3a44;color:#9aa8b1;border-radius:7px;padding:6px 9px;font-size:11px}
+.rmem{display:flex;align-items:center;gap:8px;padding:7px 0;border-top:1px solid #1b2a33;font-size:12px}
+.rav{width:26px;height:26px;border-radius:50%;background:#1f3745;display:grid;place-items:center;font-size:11px;font-weight:800;flex-shrink:0}
+.rmem.me .rav{background:#15302a;color:var(--green)}
+.rname{font-weight:600}
+.rmem.me .rname{color:var(--green)}
+.rpick{margin-left:auto;font-size:10px;font-weight:800;padding:2px 8px;border-radius:20px;background:#182a34;color:#9aa8b1}
+.rpick.a{background:#16324a;color:var(--blue)}
+.rpick.b{background:#3a2418;color:#e0a97a}
+.rpick.w{background:#15302a;color:var(--green)}
+.rpick.l{background:#3a1c22;color:#e39199}
+.rstake{margin-left:6px;font-weight:700;font-size:11px}
+.rpot{display:flex;justify-content:space-between;align-items:center;background:#0b1419;border:1px solid #22333d;border-radius:9px;padding:9px 11px;margin-top:10px;font-size:11px;color:var(--muted)}
+.rpot b{color:var(--green);font-size:15px}
+.rfee{display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-top:5px}
+.rfee b{color:var(--green)}
+.rjoin{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}
+.rteam{background:#182a34;border:1px solid #2c3a44;border-radius:9px;padding:9px;font-weight:700;font-size:12px}
+.rteam.on{border-color:var(--green);background:#15302a;color:var(--green)}
+.rbet{display:flex;gap:7px;margin-top:7px}
+.rbet input{flex:1;min-width:0;background:#0b1419;border:1px solid #2c3a44;border-radius:9px;color:#fff;padding:9px;font-size:14px;font-weight:700}
+.rgo{padding:9px 14px;border:0;border-radius:9px;background:var(--green);color:#071810;font-weight:800;font-size:12px}
+.rres{margin-top:9px;padding:8px 10px;border-radius:8px;font-size:11px;font-weight:700;background:#15302a;border:1px solid #2b5c4c;color:var(--green)}
+.wpay{font-size:10px;color:var(--green);font-weight:800}
+.code-big{background:#0b1419;border:1px dashed #2c4a5a;border-radius:11px;padding:13px;text-align:center;margin-bottom:9px}
+.code-big small{display:block;font-size:9px;letter-spacing:.14em;color:#8fb8c9;font-weight:800}
+.code-big div{font-family:monospace;font-size:25px;font-weight:800;letter-spacing:6px;color:var(--gold);margin-top:4px}
+.share-link{background:#0b1419;border:1px solid #2c3a44;border-radius:8px;padding:9px 11px;font-size:11px;color:#8a99a3;word-break:break-all;font-family:monospace;margin-bottom:9px}
+.share-row{display:flex;gap:7px}
+.share-row button,.share-row a{flex:1;text-align:center;text-decoration:none;background:#182a34;border:1px solid #2c3a44;color:#cdd8de;border-radius:9px;padding:10px;font-size:12px}
+.dep-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:12px}
+.dep-grid button{background:#182a34;border:1px solid #2c3a44;border-radius:9px;padding:11px 4px;font-weight:700;font-size:13px;display:flex;flex-direction:column;gap:2px;align-items:center}
+.dep-grid button.on{border-color:var(--green);background:#15302a;color:var(--green)}
+.dep-grid small{font-size:9px;color:var(--muted);font-weight:400}
+.dep-amount{display:flex;align-items:center;gap:8px;background:#0b1419;border:1px solid #2c3a44;border-radius:9px;padding:0 12px;margin-top:8px}
+.dep-amount span{color:var(--muted)}
+.dep-amount input{flex:1;background:none;border:0;color:#fff;padding:11px 0;font-size:15px;outline:none}
+.dep-btn{width:100%;margin-top:11px;padding:14px;border:0;border-radius:11px;background:var(--green);color:#071810;font-weight:800;font-size:14px}
 
 /* OTHER PAGES */
 .list-item{padding:14px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:13px}
@@ -199,7 +268,7 @@ button{cursor:pointer;color:inherit}
 .team-name{font-size:13px}
 .match-layout{grid-template-columns:minmax(0,1fr) 1px 95px;gap:8px}
 .top-tabs button{font-size:12px}
-.predict-id{font-size:17px}
+.predict-id{font-size:13px}
 .logo-text{font-size:18px}
 .header-right{gap:5px}
 .search-button{padding:8px}
@@ -264,29 +333,50 @@ button{cursor:pointer;color:inherit}
 <div class="modal" id="walletModal"><div class="modal-box">
 <div class="modal-head"><strong>EMPIRE Wallet</strong><button onclick="closeEmpireWallet()">×</button></div>
 <div style="background:linear-gradient(120deg,#183c52,#142733);padding:22px;border-radius:14px;text-align:center">
-<small style="color:#b3c5d0">PREMIUM POINTS</small>
+<small style="color:#b3c5d0">POINTS BALANCE</small>
 <div id="walletBalance" style="font-size:36px;font-weight:800;color:#55c99a;margin-top:8px">0</div>
 <small style="color:#b3c5d0">Points</small>
 </div>
 <div style="margin-top:18px"><strong>Your EMPIRE ID</strong>
 <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;background:#202e37;padding:13px;border-radius:10px">
-<strong id="walletUserId" style="font-size:19px;letter-spacing:2px;color:var(--gold)">Loading</strong>
+<strong id="walletUserId" style="font-size:19px;letter-spacing:2px;color:var(--gold)">----</strong>
 <button class="primary-btn" onclick="copyEmpireId()">Copy ID</button>
 </div></div>
-<div class="predict-note">Premium Points are not available for purchase yet. Payment Gateway will be added later. These points cannot be used for betting, cash prizes, transfers or withdrawals.</div>
-<button class="wallet-add" onclick="toast('Payment Gateway will be added in the final stage')">＋ Add Premium Points — Coming Soon</button>
+<button class="wallet-add" onclick="openDeposit()">＋ Add Points</button>
+<div class="predict-note">1 point = ₹1. Demo deposits are credited instantly by the app. Odds move with the pool; 2% fee applies on friend-room winnings.</div>
 <div class="panel" style="padding:13px;margin-top:10px"><strong>Points activity</strong><div id="walletHistory" class="section-note">No activity yet.</div></div>
+</div></div>
+
+<div class="modal" id="depositModal"><div class="modal-box">
+<div class="modal-head"><strong>Add Points</strong><button onclick="closeDeposit()">×</button></div>
+<div style="display:flex;justify-content:space-between;align-items:center;background:#0b1419;border:1px dashed #2c4a5a;border-radius:10px;padding:10px 12px;font-size:12px;color:#8fb8c9">
+<span>EMPIRE ID</span><strong id="depositUid" style="font-family:monospace;font-size:16px;letter-spacing:3px;color:var(--gold)">----</strong>
+</div>
+<div class="dep-grid" id="depGrid"></div>
+<div class="dep-amount"><span>₹</span><input id="depCustom" type="number" placeholder="Other amount" min="50" step="50" oninput="setDepositAmount(this.value)"></div>
+<button class="dep-btn" onclick="confirmDeposit()">DEPOSIT <span id="depSum">₹100</span></button>
+<p class="predict-note">Min ₹50. No real payment — points are added directly.</p>
+</div></div>
+
+<div class="modal" id="inviteModal"><div class="modal-box">
+<div class="modal-head"><strong>Invite Friends</strong><button onclick="closeInvite()">×</button></div>
+<p class="predict-note" style="margin-top:0">Friend room — link ಇರುವವರು ಮಾತ್ರ join ಆಗ್ತಾರೆ. Winner ಇಡೀ pot ತಗೋತಾನೆ, 2% fee ಕಳೆದ ಮೇಲೆ.</p>
+<div class="code-big"><small>ROOM CODE</small><div id="inviteCode">------</div></div>
+<div class="share-link" id="inviteLink"></div>
+<div class="share-row">
+<button onclick="copyRoomCode()">Copy code</button>
+<button onclick="copyRoomLink()">Copy link</button>
+<a id="inviteWa" target="_blank">WhatsApp</a>
+</div>
 </div></div>
 
 <div id="toast" class="toast"></div>
 
-<!-- Firebase SDK -->
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 
 <script>
-/* FIREBASE CONFIG */
 const firebaseConfig={
 apiKey:"AIzaSyDG2SH7_94bGuDDl13tYZ7vvlx3UDqb_O8",
 authDomain:"empire-aef49.firebaseapp.com",
@@ -295,18 +385,16 @@ storageBucket:"empire-aef49.firebasestorage.app",
 messagingSenderId:"457423116847",
 appId:"1:457423116847:web:091748f50dc6b5a20104da"
 };
-
 firebase.initializeApp(firebaseConfig);
 const empireAuth=firebase.auth();
 const empireDB=firebase.firestore();
 
 let empireCurrentUser=null;
-let empireUserId="Loading";
+let empireUserId="----";
 let empirePoints=0;
 let empireProfile=null;
 let profileReady=false;
 
-/* MATCH DATA — DEMO ONLY */
 const matches=[
 {id:1,series:"Sri Lanka tour of India 2026",icon:"🇱🇰",type:"3rd T20I",a:"India",af:"🇮🇳",b:"Sri Lanka",bf:"🇱🇰",state:"Tomorrow",time:"07:00 PM",kind:"upcoming",venue:"Demo International Stadium",date:"27 December 2026"},
 {id:2,series:"Sri Lanka tour of India 2026",icon:"🇱🇰",type:"2nd T20I",a:"IND",af:"🇮🇳",b:"SL",bf:"🇱🇰",as:"191-8",ao:"20.0",bs:"161-7",bo:"20.0",state:"IND Won",time:"by 30 runs",kind:"finished",venue:"Demo Stadium",date:"25 December 2026",winner:"IND"},
@@ -322,211 +410,255 @@ let selectedPrediction="";
 let currentPlayer=null;
 let toastTimer=null;
 
-/* FIREBASE ACCOUNT */
-async function loadEmpireProfile(user){
-empireCurrentUser=user;
-const ref=empireDB.collection("users").doc(user.uid);
-const snap=await ref.get();
+/* BETTING STATE */
+const BET={margin:0.06,min:10,max:5000,seed:500,cashFee:0.10,roomFee:0.02};
+let betPick=null,betStake=100,poolData={A:0,B:0,locked:false,settled:null};
+let poolUnsub=null,roomUnsub=null,roomCode=null,roomData=null,roomPick=null,roomStake=100;
+let poolTicker=null;
+let depAmount=100;
 
-if(!snap.exists){
-const id="EMP"+user.uid.slice(-8).toUpperCase();
-await ref.set({
-uid:user.uid,
-empireId:id,
-email:user.email||"",
-displayName:user.displayName||"",
-premiumPoints:0,
-createdAt:firebase.firestore.FieldValue.serverTimestamp()
-});
+/* ---------- ACCOUNT ---------- */
+async function uniqueEmpireId(){
+  for(let i=0;i<15;i++){
+    const id=String(Math.floor(1000+Math.random()*9000));
+    const q=await empireDB.collection("users").where("empireId","==",id).limit(1).get();
+    if(q.empty)return id;
+  }
+  return String(Math.floor(1000+Math.random()*9000));
 }
 
-const fresh=await ref.get();
-empireProfile=fresh.data();
-empireUserId=empireProfile.empireId;
-empirePoints=Number(empireProfile.premiumPoints||0);
-profileReady=true;
-updateEmpireWallet();
+async function loadEmpireProfile(user){
+  empireCurrentUser=user;
+  const ref=empireDB.collection("users").doc(user.uid);
+  const snap=await ref.get();
+  if(!snap.exists){
+    await ref.set({
+      uid:user.uid,empireId:await uniqueEmpireId(),
+      email:user.email||"",displayName:user.displayName||"",
+      premiumPoints:0,createdAt:firebase.firestore.FieldValue.serverTimestamp()
+    });
+  }
+  let fresh=await ref.get();
+  const data=fresh.data();
+  if(!/^\d{4}$/.test(data.empireId||"")){
+    await ref.update({empireId:await uniqueEmpireId()});
+    fresh=await ref.get();
+  }
+  empireProfile=fresh.data();
+  empireUserId=empireProfile.empireId;
+  empirePoints=Number(empireProfile.premiumPoints||0);
+  profileReady=true;
+  updateEmpireWallet();
 }
 
 empireAuth.onAuthStateChanged(async user=>{
-if(!user){empireCurrentUser=null;return}
-try{
-await loadEmpireProfile(user);
-if(localStorage.getItem("empireEntered")==="yes"){
-document.getElementById("login").classList.remove("active");
-document.getElementById("app").classList.add("active");
-restoreNavigation();
-}
-}catch(error){
-console.error(error);
-toast("Unable to load account. Check Firestore rules.");
-}
+  if(!user){empireCurrentUser=null;return}
+  try{
+    await loadEmpireProfile(user);
+    if(localStorage.getItem("empireEntered")==="yes"){
+      document.getElementById("login").classList.remove("active");
+      document.getElementById("app").classList.add("active");
+      restoreNavigation();
+      handleRoomParam();
+    }
+  }catch(e){console.error(e);toast("Unable to load account. Check Firestore rules.")}
 });
 
 async function googleLogin(){
-try{
-const provider=new firebase.auth.GoogleAuthProvider();
-await empireAuth.signInWithPopup(provider);
-localStorage.setItem("empireEntered","yes");
-document.getElementById("login").classList.remove("active");
-document.getElementById("app").classList.add("active");
-await loadEmpireProfile(empireAuth.currentUser);
-restoreNavigation();
-}catch(error){
-console.error(error);
-toast(error.code==="auth/unauthorized-domain"?"Add this website domain in Firebase Authentication settings":error.message);
-}
+  try{
+    await empireAuth.signInWithPopup(new firebase.auth.GoogleAuthProvider());
+    localStorage.setItem("empireEntered","yes");
+    document.getElementById("login").classList.remove("active");
+    document.getElementById("app").classList.add("active");
+    await loadEmpireProfile(empireAuth.currentUser);
+    restoreNavigation();handleRoomParam();
+  }catch(e){
+    console.error(e);
+    toast(e.code==="auth/unauthorized-domain"?"Add this domain in Firebase Authentication settings":e.message);
+  }
 }
 
 async function enterApp(){
-try{
-if(!empireAuth.currentUser){
-await empireAuth.signInAnonymously();
-}
-localStorage.setItem("empireEntered","yes");
-document.getElementById("login").classList.remove("active");
-document.getElementById("app").classList.add("active");
-await loadEmpireProfile(empireAuth.currentUser);
-restoreNavigation();
-}catch(error){
-console.error(error);
-toast("Login error: "+error.message);
-}
+  try{
+    if(!empireAuth.currentUser)await empireAuth.signInAnonymously();
+    localStorage.setItem("empireEntered","yes");
+    document.getElementById("login").classList.remove("active");
+    document.getElementById("app").classList.add("active");
+    await loadEmpireProfile(empireAuth.currentUser);
+    restoreNavigation();handleRoomParam();
+  }catch(e){console.error(e);toast("Login error: "+e.message)}
 }
 
 async function empireLogout(){
-try{
-await empireAuth.signOut();
-localStorage.removeItem("empireEntered");
-location.reload();
-}catch(e){toast(e.message)}
+  try{await empireAuth.signOut();localStorage.removeItem("empireEntered");location.reload()}
+  catch(e){toast(e.message)}
 }
 
-/* WALLET — NO CLIENT-SIDE CREDITING */
+/* ---------- WALLET ---------- */
 function updateEmpireWallet(){
-const balance=document.getElementById("walletBalance");
-const id=document.getElementById("walletUserId");
-if(balance)balance.textContent=empirePoints;
-if(id)id.textContent=empireUserId;
-const display=document.getElementById("predictBalanceDisplay");
-if(display)display.textContent=empirePoints;
+  const b=document.getElementById("walletBalance");if(b)b.textContent=empirePoints;
+  const i=document.getElementById("walletUserId");if(i)i.textContent=empireUserId;
+  const d=document.getElementById("predictBalanceDisplay");if(d)d.textContent=empirePoints;
+  const u=document.getElementById("depositUid");if(u)u.textContent=empireUserId;
+  const c=document.getElementById("depositSum");if(c)c.textContent="";
 }
 function openEmpireWallet(){
-updateEmpireWallet();
-renderWalletHistory();
-document.getElementById("walletModal").classList.add("show");
+  updateEmpireWallet();renderWalletHistory();
+  document.getElementById("walletModal").classList.add("show");
 }
 function closeEmpireWallet(){document.getElementById("walletModal").classList.remove("show")}
+
+async function creditPoints(delta,description){
+  if(!empireCurrentUser)return;
+  empirePoints=Math.max(0,empirePoints+delta);
+  updateEmpireWallet();
+  const uRef=empireDB.collection("users").doc(empireCurrentUser.uid);
+  await uRef.update({premiumPoints:firebase.firestore.FieldValue.increment(delta)});
+  await uRef.collection("transactions").add({
+    description,amount:delta,createdAt:firebase.firestore.FieldValue.serverTimestamp()
+  });
+}
+
 async function renderWalletHistory(){
-const el=document.getElementById("walletHistory");
-if(!el)return;
-if(!empireCurrentUser){el.textContent="Please login first.";return}
-try{
-const snap=await empireDB.collection("users").doc(empireCurrentUser.uid)
-.collection("transactions").orderBy("createdAt","desc").limit(10).get();
-if(snap.empty){el.textContent="No activity yet.";return}
-el.innerHTML=snap.docs.map(doc=>{
-const d=doc.data();
-return `<div class="wallet-history">${escapeHTML(d.description||"Wallet activity")}<br><small style="color:var(--muted)">${d.createdAt&&d.createdAt.toDate?d.createdAt.toDate().toLocaleString():""}</small></div>`;
-}).join("");
-}catch(e){el.textContent="No activity yet."}
+  const el=document.getElementById("walletHistory");if(!el)return;
+  if(!empireCurrentUser){el.textContent="Please login first.";return}
+  try{
+    const snap=await empireDB.collection("users").doc(empireCurrentUser.uid)
+      .collection("transactions").orderBy("createdAt","desc").limit(10).get();
+    if(snap.empty){el.textContent="No activity yet.";return}
+    el.innerHTML=snap.docs.map(d=>{
+      const x=d.data();
+      return `<div class="wallet-history">${escapeHTML(x.description||"Wallet activity")}<br><small style="color:var(--muted)">${x.createdAt&&x.createdAt.toDate?x.createdAt.toDate().toLocaleString():""}</small></div>`;
+    }).join("");
+  }catch(e){el.textContent="No activity yet."}
+}
+
+/* ---------- DEPOSIT ---------- */
+function openDeposit(msg){
+  if(msg)toast(msg);
+  updateEmpireWallet();
+  renderDepositGrid();
+  document.getElementById("depositModal").classList.add("show");
+}
+function closeDeposit(){document.getElementById("depositModal").classList.remove("show")}
+function renderDepositGrid(){
+  const g=document.getElementById("depGrid");
+  g.innerHTML=[100,250,500,1000,2000,5000].map(v=>
+    `<button class="${depAmount===v?"on":""}" onclick="setDepositAmount(${v})">₹${v}<small>${v} pts</small></button>`).join("");
+  document.getElementById("depSum").textContent="₹"+depAmount;
+}
+function setDepositAmount(v){
+  depAmount=Math.round(Number(v)||0);
+  document.getElementById("depCustom").value="";
+  renderDepositGrid();
+  document.getElementById("depSum").textContent="₹"+depAmount;
+}
+async function confirmDeposit(){
+  if(!empireCurrentUser)return toast("Login first");
+  const amt=Math.round(depAmount);
+  if(!amt||amt<50)return toast("Minimum ₹50");
+  closeDeposit();
+  try{
+    await creditPoints(amt,"Deposit ₹"+amt+" (demo)");
+    toast("+"+amt+" points added");
+  }catch(e){toast("Deposit failed: "+e.message)}
 }
 function copyEmpireId(){
-if(navigator.clipboard&&navigator.clipboard.writeText){
-navigator.clipboard.writeText(empireUserId).then(()=>toast("EMPIRE ID copied")).catch(()=>toast("Your EMPIRE ID: "+empireUserId));
-}else toast("Your EMPIRE ID: "+empireUserId);
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(empireUserId).then(()=>toast("EMPIRE ID copied")).catch(()=>toast("Your ID: "+empireUserId));
+  }else toast("Your ID: "+empireUserId);
 }
 
-/* TOAST */
+/* ---------- TOAST / UTIL ---------- */
 function toast(message){
-const el=document.getElementById("toast");
-el.textContent=message;
-el.classList.add("show");
-clearTimeout(toastTimer);
-toastTimer=setTimeout(()=>el.classList.remove("show"),2600);
+  const el=document.getElementById("toast");
+  el.textContent=message;el.classList.add("show");
+  clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),2600);
 }
 function escapeHTML(s){
-return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
 
-/* NAVIGATION */
+/* ---------- NAVIGATION ---------- */
+function killSubs(){
+  if(poolUnsub){poolUnsub();poolUnsub=null}
+  if(roomUnsub){roomUnsub();roomUnsub=null}
+  if(poolTicker){clearInterval(poolTicker);poolTicker=null}
+}
 function resetContent(){document.getElementById("content").scrollTop=0}
 function setTopTabs(show){document.getElementById("topTabs").style.display=show?"flex":"none"}
 function saveNavigation(){
-localStorage.setItem("empireNavigation",JSON.stringify({
-page:currentPage,matchId:currentMatch?currentMatch.id:null,
-tab:activeMatchTab,filter:matchFilter,player:currentPlayer
-}));
+  localStorage.setItem("empireNavigation",JSON.stringify({
+    page:currentPage,matchId:currentMatch?currentMatch.id:null,
+    tab:activeMatchTab,filter:matchFilter,player:currentPlayer
+  }));
 }
 function restoreNavigation(){
-let state;
-try{state=JSON.parse(localStorage.getItem("empireNavigation")||"null")}catch(e){}
-if(!state){navigate("Matches",false);return}
-matchFilter=state.filter||"all";
-if(state.page==="MatchCentre"&&state.matchId){
-currentMatch=matches.find(m=>m.id===state.matchId)||null;
-if(currentMatch){
-currentPage="MatchCentre";activeMatchTab=state.tab||"commentary";
-renderMatchCentre();openMatchTab(activeMatchTab,null,false);return;
-}
-}
-if(state.page==="Player"&&state.player){
-renderPlayers();showPlayer(state.player.name,state.player.detail,false);return;
-}
-navigate(state.page||"Matches",false);
+  let state;try{state=JSON.parse(localStorage.getItem("empireNavigation")||"null")}catch(e){}
+  if(!state){navigate("Matches",false);return}
+  matchFilter=state.filter||"all";
+  if(state.page==="MatchCentre"&&state.matchId){
+    currentMatch=matches.find(m=>m.id===state.matchId)||null;
+    if(currentMatch){
+      currentPage="MatchCentre";activeMatchTab=state.tab||"commentary";
+      renderMatchCentre();openMatchTab(activeMatchTab,null,false);return;
+    }
+  }
+  if(state.page==="Player"&&state.player){renderPlayers();showPlayer(state.player.name,state.player.detail,false);return}
+  navigate(state.page||"Matches",false);
 }
 function navigate(page,push=true){
-currentPage=page;currentPlayer=null;
-if(push)history.pushState({page},"","#"+page.toLowerCase());
-setTopTabs(page==="Matches");
-if(page==="Matches")renderMatches();
-else if(page==="Home")renderHome();
-else if(page==="Series")renderSeries();
-else if(page==="Social")renderSocial();
-else if(page==="Videos")renderVideos();
-else if(page==="News")renderNews();
-else if(page==="Players")renderPlayers();
-else if(page==="Fixtures")renderFixtures();
-else if(page==="Rankings")renderRankings();
-else if(page==="More")renderMore();
-else if(page==="Notifications"||page==="Settings")renderSimplePage(page);
-else if(page==="About EMPIRE")renderSimplePage(page);
-resetContent();updateBottomNav();saveNavigation();
+  killSubs();
+  currentPage=page;currentPlayer=null;
+  if(push)history.pushState({page},"","#"+page.toLowerCase());
+  setTopTabs(page==="Matches");
+  if(page==="Matches")renderMatches();
+  else if(page==="Home")renderHome();
+  else if(page==="Series")renderSeries();
+  else if(page==="Social")renderSocial();
+  else if(page==="Videos")renderVideos();
+  else if(page==="News")renderNews();
+  else if(page==="Players")renderPlayers();
+  else if(page==="Fixtures")renderFixtures();
+  else if(page==="Rankings")renderRankings();
+  else if(page==="More")renderMore();
+  else if(page==="Notifications"||page==="Settings")renderSimplePage(page);
+  else if(page==="About EMPIRE")renderSimplePage(page);
+  resetContent();updateBottomNav();saveNavigation();
 }
 function updateBottomNav(){
-document.querySelectorAll(".bottom-nav button").forEach(b=>{
-const label=b.textContent.trim();
-b.classList.toggle("active",
-(currentPage==="Home"&&label.includes("Home"))||
-(currentPage==="Series"&&label.includes("Series"))||
-((currentPage==="Matches"||currentPage==="MatchCentre")&&label.includes("Matches"))||
-(currentPage==="Social"&&label.includes("Social"))||
-(currentPage==="Videos"&&label.includes("Videos")));
-});
+  document.querySelectorAll(".bottom-nav button").forEach(b=>{
+    const label=b.textContent.trim();
+    b.classList.toggle("active",
+      (currentPage==="Home"&&label.includes("Home"))||
+      (currentPage==="Series"&&label.includes("Series"))||
+      ((currentPage==="Matches"||currentPage==="MatchCentre")&&label.includes("Matches"))||
+      (currentPage==="Social"&&label.includes("Social"))||
+      (currentPage==="Videos"&&label.includes("Videos")));
+  });
 }
 function bottomNavigate(page){navigate(page)}
 function setMatchFilter(filter,button){
-matchFilter=filter;
-document.querySelectorAll(".top-tabs button").forEach(b=>b.classList.remove("active"));
-if(button)button.classList.add("active");
-renderMatches();saveNavigation();
+  matchFilter=filter;
+  document.querySelectorAll(".top-tabs button").forEach(b=>b.classList.remove("active"));
+  if(button)button.classList.add("active");
+  renderMatches();saveNavigation();
 }
 
-/* MATCH LIST */
+/* ---------- MATCH LIST ---------- */
 function renderMatches(){
-let list=matches.filter(m=>matchFilter==="all"||m.kind===matchFilter);
-let groups={};
-list.forEach(m=>(groups[m.series]??=[]).push(m));
-let html="";
-Object.keys(groups).forEach(series=>{
-let first=groups[series][0];
-html+=`<div class="series-heading"><div class="series-info"><div class="series-icon">${first.icon}</div><div class="series-name">${series}</div></div></div>`;
-groups[series].forEach(m=>html+=matchCard(m));
-});
-document.getElementById("content").innerHTML=html||`<div class="section-note">No matches available.</div>`;
+  let list=matches.filter(m=>matchFilter==="all"||m.kind===matchFilter);
+  let groups={};list.forEach(m=>(groups[m.series]??=[]).push(m));
+  let html="";
+  Object.keys(groups).forEach(series=>{
+    let first=groups[series][0];
+    html+=`<div class="series-heading"><div class="series-info"><div class="series-icon">${first.icon}</div><div class="series-name">${series}</div></div></div>`;
+    groups[series].forEach(m=>html+=matchCard(m));
+  });
+  document.getElementById("content").innerHTML=html||`<div class="section-note">No matches available.</div>`;
 }
 function matchCard(m){
-return `<article class="match-card" onclick="openMatch(${m.id})">
+  return `<article class="match-card" onclick="openMatch(${m.id})">
 <div class="match-top"><span>${m.type}</span><span>♧</span></div>
 <div class="match-layout"><div class="team-list">
 <div class="team-row"><span class="flag">${m.af}</span><span class="team-name">${m.a}</span>${m.as?`<span class="team-score">${m.as} <small>${m.ao||""}</small></span>`:""}</div>
@@ -536,17 +668,17 @@ ${m.kind==="live"?`<div class="match-extra">${m.type} • ${m.date}</div><div cl
 </article>`;
 }
 
-/* MATCH CENTRE */
+/* ---------- MATCH CENTRE ---------- */
 function openMatch(id,push=true){
-currentMatch=matches.find(m=>m.id===id);
-if(!currentMatch)return;
-currentPage="MatchCentre";activeMatchTab="commentary";
-if(push)history.pushState({page:"MatchCentre",matchId:id,tab:activeMatchTab},"","#match-"+id);
-renderMatchCentre();saveNavigation();resetContent();
+  killSubs();
+  currentMatch=matches.find(m=>m.id===id);if(!currentMatch)return;
+  currentPage="MatchCentre";activeMatchTab="commentary";
+  if(push)history.pushState({page:"MatchCentre",matchId:id,tab:activeMatchTab},"","#match-"+id);
+  renderMatchCentre();saveNavigation();resetContent();
 }
 function renderMatchCentre(){
-const m=currentMatch;setTopTabs(false);
-document.getElementById("content").innerHTML=`
+  const m=currentMatch;setTopTabs(false);
+  document.getElementById("content").innerHTML=`
 <button class="back-button" onclick="navigate('Matches')">← Back to Matches</button>
 <div class="match-hero">
 <div class="hero-series">${m.series} • ${m.type}</div>
@@ -568,132 +700,409 @@ document.getElementById("content").innerHTML=`
 <div id="scorecard" class="tab-panel"></div>
 <div id="stats" class="tab-panel"></div>
 <div id="info" class="tab-panel"></div>`;
-renderCommentary();renderPredict();renderScorecard();renderStats();renderInfo();
-openMatchTab(activeMatchTab,null,false);
+  renderCommentary();renderPredict();renderScorecard();renderStats();renderInfo();
+  openMatchTab(activeMatchTab,null,false);
 }
 function openMatchTab(id,btn,push=true){
-activeMatchTab=id;
-document.querySelectorAll(".match-tabs button").forEach(b=>b.classList.toggle("active",b.dataset.tab===id));
-document.querySelectorAll(".tab-panel").forEach(p=>p.classList.toggle("active",p.id===id));
-if(push&&currentMatch)history.pushState({page:"MatchCentre",matchId:currentMatch.id,tab:id},"","#match-"+currentMatch.id+"-"+id);
-saveNavigation();
+  activeMatchTab=id;
+  document.querySelectorAll(".match-tabs button").forEach(b=>b.classList.toggle("active",b.dataset.tab===id));
+  document.querySelectorAll(".tab-panel").forEach(p=>p.classList.toggle("active",p.id===id));
+  if(push&&currentMatch)history.pushState({page:"MatchCentre",matchId:currentMatch.id,tab:id},"","#match-"+currentMatch.id+"-"+id);
+  saveNavigation();
 }
 function renderCommentary(){
-const events=[["19.2","2","Two runs taken. Batter works the ball into the gap."],["19.1","4","FOUR! A beautiful shot through the covers."],["19.0","1","A quick single taken."],["18.5","6","SIX! The ball sails over the boundary."],["18.4","W","WICKET! The batter is caught in the deep."]];
-document.getElementById("commentary").innerHTML=`<div class="panel"><div class="panel-title">Ball by Ball Commentary</div>${events.map(e=>`<div class="commentary"><div class="over-label">OVER ${e[0]}</div><div class="ball-line"><div class="ball ${e[1]==="4"?"four":e[1]==="6"?"six":e[1]==="W"?"wicket":""}">${e[1]}</div><div class="comment-text">${e[2]}<small>Sample commentary • Demo event</small></div></div></div>`).join("")}</div>`;
+  const events=[["19.2","2","Two runs taken. Batter works the ball into the gap."],["19.1","4","FOUR! A beautiful shot through the covers."],["19.0","1","A quick single taken."],["18.5","6","SIX! The ball sails over the boundary."],["18.4","W","WICKET! The batter is caught in the deep."]];
+  document.getElementById("commentary").innerHTML=`<div class="panel"><div class="panel-title">Ball by Ball Commentary</div>${events.map(e=>`<div class="commentary"><div class="over-label">OVER ${e[0]}</div><div class="ball-line"><div class="ball ${e[1]==="4"?"four":e[1]==="6"?"six":e[1]==="W"?"wicket":""}">${e[1]}</div><div class="comment-text">${e[2]}<small>Sample commentary • Demo event</small></div></div></div>`).join("")}</div>`;
 }
 
-/* FREE PREDICTIONS + AUTOMATIC OPPOSITE-PICK MATCHING */
-function predictionDocId(matchId,uid){return String(matchId)+"_"+uid}
-function predictionKey(){return "empirePrediction_"+currentMatch.id}
+/* ---------- ODDS ---------- */
+function calcOdds(side){
+  const a=(poolData.A||0)+BET.seed,b=(poolData.B||0)+BET.seed;
+  const o=(a+b)*(1-BET.margin)/(side==="A"?a:b);
+  return Math.min(Math.max(o,1.01),25);
+}
+function bettingOpen(){
+  if(poolData.settled)return false;
+  if(poolData.locked)return false;
+  if(poolData.closesAt&&Date.now()>poolData.closesAt)return false;
+  return true;
+}
 
+/* ---------- PREDICT / BETTING ---------- */
 async function renderPredict(){
-selectedPrediction="";
-const m=currentMatch;
-const panel=document.getElementById("predict");
-panel.innerHTML=`
+  const m=currentMatch;
+  const panel=document.getElementById("predict");
+  betPick=null;
+  panel.innerHTML=`
 <div class="predict-wrap">
-<div class="predict-wallet">
-<div><small>MY EMPIRE ID</small><div class="predict-id">${escapeHTML(empireUserId)}</div></div>
-<div style="display:flex;align-items:center;gap:9px">
-<div class="predict-balance" id="predictBalanceDisplay">${empirePoints}</div>
-<button class="wallet-plus" onclick="openEmpireWallet()">+</button>
-</div>
-</div>
-<div class="predict-title">🏆 Who will win this match?</div>
-<div class="predict-teams">
-<div class="predict-team" id="predictTeamA" onclick="selectPredictTeam('A')"><div class="flag">${m.af}</div><strong>${escapeHTML(m.a)}</strong><small>Select Team</small></div>
-<div class="predict-team" id="predictTeamB" onclick="selectPredictTeam('B')"><div class="flag">${m.bf}</div><strong>${escapeHTML(m.b)}</strong><small>Select Team</small></div>
-</div>
-<button class="predict-action" onclick="submitPrediction()">SUBMIT FREE PREDICTION</button>
-<div class="predict-note">Free, no-stake prediction. No points or money are deducted. No cash prizes, wagering or payouts.</div>
-<div class="predict-title">My Match Prediction</div><div id="myPrediction"><div class="section-note">Loading...</div></div>
-<div class="predict-title">Automatic Prediction Matching</div>
-<div id="opponentMatches"><div class="section-note">Looking for other predictions...</div></div>
-<div class="predict-title">🏅 EMPIRE Community</div>
-<div class="predict-record"><strong>Free prediction mode</strong><small>Choose a team and get automatically paired with a user who chose the opposite team. This is a social feature only, with no money or rewards at stake.</small></div>
+  <div class="predict-wallet">
+    <div><small>MY EMPIRE ID</small><div class="predict-id">${escapeHTML(empireUserId)}</div></div>
+    <div style="display:flex;align-items:center;gap:8px">
+      <div class="predict-balance" id="predictBalanceDisplay">${empirePoints}</div>
+      <button class="wallet-plus" onclick="openDeposit()">+</button>
+    </div>
+  </div>
+  <div class="predict-title">🏆 Who will win this match?</div>
+  <div class="predict-teams">
+    <div class="predict-team" id="predictTeamA" onclick="selectBetTeam('A')"><div class="flag">${m.af}</div><strong>${escapeHTML(m.a)}</strong><small>Select Team</small><div class="predict-odds" id="oddsA">—</div></div>
+    <div class="predict-team" id="predictTeamB" onclick="selectBetTeam('B')"><div class="flag">${m.bf}</div><strong>${escapeHTML(m.b)}</strong><small>Select Team</small><div class="predict-odds" id="oddsB">—</div></div>
+  </div>
+  <div class="pool-line"><span>Pool <b id="poolTotal">0</b> pts</span><span id="poolState">—</span></div>
+  <div class="stake-box">
+    <div class="stake-head"><span>Stake</span><span>Return <b id="betReturn">—</b></span></div>
+    <div class="stake-row">
+      <input class="stake-input" id="betStake" type="number" value="${betStake}" min="${BET.min}" step="10" oninput="betStake=Number(this.value)||0;refreshBetSlip()">
+      <div class="stake-chips">
+        <button onclick="bumpStake(50)">+50</button>
+        <button onclick="bumpStake(100)">+100</button>
+        <button onclick="bumpStake(500)">+500</button>
+      </div>
+    </div>
+  </div>
+  <button class="predict-action" id="placeBetBtn" onclick="placeBet()">PLACE BET</button>
+  <p class="predict-note">Points are deducted from your EMPIRE ID. Odds move with the pool and lock the moment you bet. Odds include a 6% margin.</p>
+  <div id="betBanner"></div>
+  <div class="predict-title">My Match Prediction</div>
+  <div id="myPrediction"><div class="section-note">Loading...</div></div>
+  <div class="fr-head"><div class="predict-title" style="margin:0">👥 Play with Friends</div><span class="fr-badge">PRIVATE</span></div>
+  <p class="fr-sub">Room ಮಾಡಿ, link share ಮಾಡಿ. ಗೆದ್ದವನಿಗೆ ಇಡೀ pot — 2% fee ಮಾತ್ರ.</p>
+  <div id="friendBox"></div>
+  <div class="admin-row">
+    <button onclick="toggleBetLock()">Lock / Unlock</button>
+    <button onclick="settleMarket('A')">${escapeHTML(m.a)} won</button>
+    <button onclick="settleMarket('B')">${escapeHTML(m.b)} won</button>
+    <button onclick="settleMarket('X')">No result</button>
+  </div>
 </div>`;
-await loadMyPrediction();
-await loadOppositePredictions();
-}
-function selectPredictTeam(team){
-selectedPrediction=team;
-document.getElementById("predictTeamA").classList.toggle("selected",team==="A");
-document.getElementById("predictTeamB").classList.toggle("selected",team==="B");
-}
-async function submitPrediction(){
-if(!empireCurrentUser){toast("Please login first");return}
-if(!selectedPrediction){toast("Please select a team first");return}
-const button=document.querySelector("#predict .predict-action");
-if(button){button.disabled=true;button.textContent="Submitting..."}
-try{
-const ref=empireDB.collection("predictions").doc(predictionDocId(currentMatch.id,empireCurrentUser.uid));
-const old=await ref.get();
-if(old.exists){toast("You already predicted for this match");await loadMyPrediction();return}
-const team=selectedPrediction==="A"?currentMatch.a:currentMatch.b;
-const data={
-uid:empireCurrentUser.uid,
-empireId:empireUserId,
-matchId:currentMatch.id,
-matchName:currentMatch.a+" vs "+currentMatch.b,
-teamCode:selectedPrediction,
-teamName:team,
-createdAt:firebase.firestore.FieldValue.serverTimestamp()
-};
-await ref.set(data);
-localStorage.setItem(predictionKey(),JSON.stringify(data));
-toast("Free prediction submitted!");
-await loadMyPrediction();
-await loadOppositePredictions();
-}catch(error){
-console.error(error);
-toast("Prediction failed: "+error.message);
-}finally{
-if(button){button.disabled=false;button.textContent="SUBMIT FREE PREDICTION"}
-}
-}
-async function loadMyPrediction(){
-const el=document.getElementById("myPrediction");
-if(!el||!empireCurrentUser)return;
-try{
-const ref=empireDB.collection("predictions").doc(predictionDocId(currentMatch.id,empireCurrentUser.uid));
-const snap=await ref.get();
-if(!snap.exists){el.innerHTML=`<div class="section-note">No prediction submitted for this match yet.</div>`;return}
-const p=snap.data();
-el.innerHTML=`<div class="predict-record"><strong>${escapeHTML(p.matchName)}</strong><div style="margin-top:8px;color:var(--green)">Your prediction: ${escapeHTML(p.teamName)}</div><small>Type: Free prediction</small><small>Status: Submitted</small></div>`;
-}catch(e){el.innerHTML=`<div class="section-note">Unable to load prediction.</div>`}
-}
-async function loadOppositePredictions(){
-const el=document.getElementById("opponentMatches");
-if(!el||!empireCurrentUser)return;
-try{
-const snap=await empireDB.collection("predictions")
-.where("matchId","==",currentMatch.id)
-.where("teamCode","!=",selectedPrediction||"NONE")
-.limit(30).get();
-
-if(snap.empty){
-el.innerHTML=`<div class="section-note">No opposite prediction users found yet. Other users who choose the opposite team can appear here.</div>`;
-return;
-}
-const docs=snap.docs.filter(d=>d.id!==predictionDocId(currentMatch.id,empireCurrentUser.uid));
-if(!docs.length){
-el.innerHTML=`<div class="section-note">No opposite prediction users found yet.</div>`;
-return;
-}
-el.innerHTML=docs.map(d=>{
-const p=d.data();
-return `<div class="predict-record"><strong>EMPIRE member</strong><small>${escapeHTML(p.empireId||"Member")}</small><div style="margin-top:7px;color:var(--blue)">Prediction: ${escapeHTML(p.teamName||"")}</div><small>Same match • Opposite selection</small></div>`;
-}).join("");
-}catch(e){
-console.error(e);
-el.innerHTML=`<div class="section-note">Matching will appear when other users submit predictions. ${escapeHTML(e.message)}</div>`;
-}
+  await loadPool();
+  subscribePool();
+  loadMyBets();
+  if(roomCode)subscribeRoom(roomCode);else renderRoom();
 }
 
-/* SCORECARD */
+function selectBetTeam(side){
+  if(!bettingOpen())return toast("Betting closed for this match");
+  betPick=side;
+  document.getElementById("predictTeamA").classList.toggle("selected",side==="A");
+  document.getElementById("predictTeamB").classList.toggle("selected",side==="B");
+  refreshBetSlip();
+}
+function bumpStake(v){
+  betStake=Math.round(betStake)+v;
+  const el=document.getElementById("betStake");if(el)el.value=betStake;
+  refreshBetSlip();
+}
+function refreshBetSlip(){
+  const ret=document.getElementById("betReturn");
+  if(ret)ret.textContent=betPick?"+"+Math.round(betStake*calcOdds(betPick))+" pts":"—";
+  const btn=document.getElementById("placeBetBtn");
+  if(btn){
+    const open=bettingOpen();
+    btn.disabled=!open;
+    btn.textContent=!open?(poolData.settled?"BETTING CLOSED":"BETTING CLOSED"):("PLACE BET"+(betPick?" @ "+calcOdds(betPick).toFixed(2):""));
+  }
+}
+function paintPool(){
+  const a=document.getElementById("oddsA"),b=document.getElementById("oddsB");
+  if(a)a.textContent=calcOdds("A").toFixed(2);
+  if(b)b.textContent=calcOdds("B").toFixed(2);
+  const t=document.getElementById("poolTotal");
+  if(t)t.textContent=(poolData.A||0)+(poolData.B||0);
+  const s=document.getElementById("poolState");
+  if(s){
+    if(poolData.settled)s.textContent=poolData.settled==="X"?"No result":"Settled";
+    else if(!bettingOpen())s.textContent="Betting closed";
+    else if(poolData.closesAt){
+      const left=Math.max(0,Math.floor((poolData.closesAt-Date.now())/1000));
+      s.textContent="closes in "+String(Math.floor(left/60)).padStart(2,"0")+":"+String(left%60).padStart(2,"0");
+    }else s.textContent="Betting open";
+  }
+  refreshBetSlip();
+}
+async function loadPool(){
+  try{
+    const ref=empireDB.collection("pools").doc(String(currentMatch.id));
+    const snap=await ref.get();
+    if(!snap.exists){
+      await ref.set({A:0,B:0,locked:false,settled:null,closesAt:Date.now()+8*60000});
+      poolData={A:0,B:0,locked:false,settled:null,closesAt:Date.now()+8*60000};
+    }else poolData=snap.data();
+    paintPool();
+  }catch(e){console.error(e);paintPool()}
+}
+function subscribePool(){
+  if(poolUnsub)poolUnsub();
+  poolUnsub=empireDB.collection("pools").doc(String(currentMatch.id))
+    .onSnapshot(snap=>{
+      if(snap.exists){poolData=snap.data();paintPool();loadMyBets()}
+    },()=>{});
+  if(poolTicker)clearInterval(poolTicker);
+  poolTicker=setInterval(paintPool,1000);
+}
+
+async function placeBet(){
+  if(!empireCurrentUser)return toast("Please login first");
+  if(!bettingOpen())return toast("Betting closed");
+  if(!betPick)return toast("Select a team first");
+  const st=Math.round(betStake);
+  if(!st||st<BET.min)return toast("Minimum "+BET.min+" points");
+  if(st>BET.max)return toast("Maximum "+BET.max+" points");
+  if(st>empirePoints)return openDeposit("Not enough points — add first");
+  const odds=calcOdds(betPick);
+  const side=betPick,team=side==="A"?currentMatch.a:currentMatch.b;
+  const mId=currentMatch.id,mName=currentMatch.a+" vs "+currentMatch.b;
+  try{
+    await empireDB.runTransaction(async tx=>{
+      const uRef=empireDB.collection("users").doc(empireCurrentUser.uid);
+      const pRef=empireDB.collection("pools").doc(String(mId));
+      const uSnap=await tx.get(uRef);
+      const pSnap=await tx.get(pRef);
+      const bal=Number(uSnap.data().premiumPoints||0);
+      if(bal<st)throw new Error("Not enough points");
+      const p=pSnap.exists?pSnap.data():{A:0,B:0,locked:false,settled:null};
+      if(p.locked||p.settled)throw new Error("Betting closed");
+      tx.set(pRef,{A:(p.A||0)+(side==="A"?st:0),B:(p.B||0)+(side==="B"?st:0)},{merge:true});
+      tx.update(uRef,{premiumPoints:firebase.firestore.FieldValue.increment(-st)});
+      tx.set(empireDB.collection("bets").doc("m"+mId+"_u"+empireCurrentUser.uid+"_"+Date.now()),{
+        uid:empireCurrentUser.uid,empireId:empireUserId,matchId:mId,matchName:mName,
+        side,teamName:team,stake:st,odds,status:"pending",
+        createdAt:firebase.firestore.FieldValue.serverTimestamp()
+      });
+    });
+    empirePoints-=st;updateEmpireWallet();
+    betPick=null;
+    document.getElementById("predictTeamA").classList.remove("selected");
+    document.getElementById("predictTeamB").classList.remove("selected");
+    toast("Bet placed @ "+odds.toFixed(2));
+    loadMyBets();
+  }catch(e){console.error(e);toast(e.message||"Bet failed")}
+}
+
+async function loadMyBets(){
+  const el=document.getElementById("myPrediction");
+  if(!el||!empireCurrentUser||!currentMatch)return;
+  try{
+    const snap=await empireDB.collection("bets").where("matchId","==",currentMatch.id).get();
+    const mine=snap.docs.map(d=>({id:d.id,...d.data()}))
+      .filter(b=>b.uid===empireCurrentUser.uid)
+      .sort((x,y)=>(y.createdAt?.seconds||0)-(x.createdAt?.seconds||0));
+    if(!mine.length){el.innerHTML=`<div class="section-note">No bet placed for this match yet.</div>`;return}
+    el.innerHTML=mine.map(b=>`<div class="mybet"><span>${escapeHTML(b.teamName)} @ ${Number(b.odds).toFixed(2)}</span><span class="st">${b.status}</span><span class="amt">${b.status==="pending"?b.stake+" pts":(b.payout?b.payout+" pts":"—")}</span>${b.status==="pending"&&!poolData.settled?`<button onclick="cashOutBet('${b.id}')">Cash out</button>`:""}</div>`).join("");
+  }catch(e){el.innerHTML=`<div class="section-note">Unable to load your bets.</div>`}
+}
+
+async function cashOutBet(id){
+  try{
+    await empireDB.runTransaction(async tx=>{
+      const bRef=empireDB.collection("bets").doc(id);
+      const pRef=empireDB.collection("pools").doc(String(currentMatch.id));
+      const bSnap=await tx.get(bRef);
+      const b=bSnap.data();
+      if(b.status!=="pending")throw new Error("Bet already settled");
+      const pay=Math.round(b.stake*calcOdds(b.side)*(1-BET.cashFee));
+      tx.update(bRef,{status:"cashed",payout:pay});
+      tx.set(pRef,{A:Math.max(0,(poolData.A||0)-(b.side==="A"?b.stake:0)),B:Math.max(0,(poolData.B||0)-(b.side==="B"?b.stake:0))},{merge:true});
+      tx.update(empireDB.collection("users").doc(empireCurrentUser.uid),
+        {premiumPoints:firebase.firestore.FieldValue.increment(pay)});
+    });
+    const snap=await empireDB.collection("bets").doc(id).get();
+    empirePoints+=Number(snap.data().payout||0);
+    updateEmpireWallet();
+    toast("Cashed out");
+    loadMyBets();
+  }catch(e){toast(e.message||"Cash out failed")}
+}
+
+async function toggleBetLock(){
+  const ref=empireDB.collection("pools").doc(String(currentMatch.id));
+  await ref.set({locked:!poolData.locked},{merge:true});
+  toast(poolData.locked?"Betting unlocked":"Betting locked");
+}
+
+async function settleMarket(winner){
+  if(!confirm("Settle this market? This pays all winners and cannot be undone."))return;
+  try{
+    const snap=await empireDB.collection("bets").where("matchId","==",currentMatch.id).get();
+    const pending=snap.docs.filter(d=>d.data().status==="pending");
+    const batch=empireDB.batch();
+    pending.forEach(d=>{
+      const b=d.data();
+      if(winner==="X"){
+        batch.update(d.ref,{status:"void",payout:b.stake});
+        batch.update(empireDB.collection("users").doc(b.uid),
+          {premiumPoints:firebase.firestore.FieldValue.increment(b.stake)});
+      }else if(b.side===winner){
+        const pay=Math.round(b.stake*b.odds);
+        batch.update(d.ref,{status:"won",payout:pay});
+        batch.update(empireDB.collection("users").doc(b.uid),
+          {premiumPoints:firebase.firestore.FieldValue.increment(pay)});
+      }else batch.update(d.ref,{status:"lost"});
+    });
+    batch.set(empireDB.collection("pools").doc(String(currentMatch.id)),
+      {locked:true,settled:winner},{merge:true});
+    await batch.commit();
+    if(roomCode)await settleRoom(winner);
+    toast(winner==="X"?"Refunded — no result":"Market settled");
+    loadMyBets();
+  }catch(e){console.error(e);toast("Settle failed: "+e.message)}
+}
+
+/* ---------- FRIEND ROOM ---------- */
+function roomUrl(code){return location.origin+location.pathname+"?room="+code}
+
+async function createRoom(){
+  if(!empireCurrentUser)return toast("Please login first");
+  const code=Array.from({length:6},()=>"ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[Math.floor(Math.random()*32)]).join("");
+  await empireDB.collection("rooms").doc(code).set({
+    code,matchId:currentMatch.id,matchName:currentMatch.a+" vs "+currentMatch.b,
+    host:empireCurrentUser.uid,pot:0,members:[],settled:null,
+    createdAt:firebase.firestore.FieldValue.serverTimestamp()
+  });
+  roomCode=code;
+  subscribeRoom(code);
+  showInvite(code);
+}
+function showInvite(code){
+  document.getElementById("inviteCode").textContent=code;
+  document.getElementById("inviteLink").textContent=roomUrl(code);
+  document.getElementById("inviteWa").href="https://wa.me/?text="+encodeURIComponent("EMPIRE friend room "+code+" — join: "+roomUrl(code));
+  document.getElementById("inviteModal").classList.add("show");
+}
+function closeInvite(){document.getElementById("inviteModal").classList.remove("show")}
+function copyRoomCode(){
+  navigator.clipboard?.writeText(roomCode||"");
+  toast("Room code copied");
+}
+function copyRoomLink(){
+  navigator.clipboard?.writeText(roomUrl(roomCode||""));
+  toast("Invite link copied");
+}
+
+function subscribeRoom(code){
+  if(roomUnsub)roomUnsub();
+  roomUnsub=empireDB.collection("rooms").doc(code).onSnapshot(snap=>{
+    if(!snap.exists){roomData=null;roomCode=null;renderRoom();return}
+    roomData={id:snap.id,...snap.data()};
+    renderRoom();
+  },()=>{});
+}
+
+function renderRoom(){
+  const box=document.getElementById("friendBox");if(!box)return;
+  if(!roomData){
+    box.innerHTML=`<div class="fr-empty"><p>Room ಮಾಡಿ, WhatsApp ನಲ್ಲಿ link ಕಳಿಸಿ. Friends join ಆಗಿ ತಮ್ಮ ತಂಡ ಆರಿಸಿ bet ಹಾಕ್ತಾರೆ.</p><button class="fr-create" onclick="createRoom()">CREATE PRIVATE ROOM</button></div>`;
+    return;
+  }
+  const members=roomData.members||[];
+  const pot=members.reduce((a,m)=>a+Number(m.stake||0),0);
+  const net=Math.round(pot*(1-BET.roomFee));
+  const me=members.find(m=>m.uid===empireCurrentUser?.uid);
+  box.innerHTML=`<div class="room">
+    <div class="room-head"><span class="room-code">${escapeHTML(roomData.id)}</span><span class="sp"></span>
+      <button class="mini-btn" onclick="showInvite('${escapeHTML(roomData.id)}')">Invite</button>
+      <button class="mini-btn" onclick="leaveRoom()">Leave</button></div>
+    ${members.map(m=>{
+      const cls=roomData.settled?(roomData.settled==="X"?"":(m.side===roomData.settled?"w":"l")):(m.side==="A"?"a":"b");
+      return `<div class="rmem ${m.uid===empireCurrentUser?.uid?"me":""}"><span class="rav">${escapeHTML((m.empireId||"E")[0])}</span><span class="rname">${m.uid===empireCurrentUser?.uid?"You":"ID "+escapeHTML(m.empireId||"")}</span>${m.payout?`<span class="wpay">+${m.payout}</span>`:""}<span class="rstake">${m.stake}</span><span class="rpick ${cls}">${m.side==="A"?escapeHTML(currentMatch?.a||""):m.side==="B"?escapeHTML(currentMatch?.b||""):"—"}</span></div>`;
+    }).join("")}
+    <div class="rpot"><span>Pot</span><b>${pot} pts</b></div>
+    <div class="rfee"><span>Fee 2%</span><span>Winner ಗೆ <b>${net} pts</b></span></div>
+    ${roomData.settled?`<div class="rres">${roomData.settled==="X"?"No result — ಎಲ್ಲರಿಗೂ refund":"Result: "+(roomData.settled==="A"?escapeHTML(currentMatch?.a||""):escapeHTML(currentMatch?.b||""))+" · winner ಪಡೆದದ್ದು "+net+" pts"}</div>`
+    :(me?"":`<div class="rjoin">
+      <button class="rteam ${roomPick==="A"?"on":""}" onclick="roomPick='A';renderRoom()">${currentMatch?.af||""} ${escapeHTML(currentMatch?.a||"")}</button>
+      <button class="rteam ${roomPick==="B"?"on":""}" onclick="roomPick='B';renderRoom()">${currentMatch?.bf||""} ${escapeHTML(currentMatch?.b||"")}</button>
+    </div>
+    <div class="rbet"><input id="roomStake" type="number" value="${roomStake}" min="${BET.min}" step="10" oninput="roomStake=Number(this.value)||0"><button class="rgo" onclick="joinRoom()">JOIN & BET</button></div>`)}
+  </div>`;
+}
+
+async function joinRoom(){
+  if(!roomData||roomData.settled)return;
+  if((roomData.members||[]).some(m=>m.uid===empireCurrentUser.uid))return toast("Already joined");
+  if(!roomPick)return toast("Pick a team first");
+  const st=Math.round(roomStake);
+  if(!st||st<BET.min)return toast("Minimum "+BET.min+" points");
+  if(st>empirePoints)return openDeposit("Not enough points — add first");
+  const code=roomData.id;
+  try{
+    await empireDB.runTransaction(async tx=>{
+      const rRef=empireDB.collection("rooms").doc(code);
+      const uRef=empireDB.collection("users").doc(empireCurrentUser.uid);
+      const rSnap=await tx.get(rRef);
+      const uSnap=await tx.get(uRef);
+      const room=rSnap.data();
+      if(room.settled)throw new Error("Room settled");
+      const members=room.members||[];
+      if(members.some(m=>m.uid===empireCurrentUser.uid))throw new Error("Already joined");
+      if(Number(uSnap.data().premiumPoints||0)<st)throw new Error("Not enough points");
+      tx.update(rRef,{
+        members:[...members,{uid:empireCurrentUser.uid,empireId:empireUserId,side:roomPick,stake:st}],
+        pot:(room.pot||0)+st
+      });
+      tx.update(uRef,{premiumPoints:firebase.firestore.FieldValue.increment(-st)});
+    });
+    empirePoints-=st;updateEmpireWallet();
+    toast("Joined room · "+st+" pts");
+    roomPick=null;
+  }catch(e){toast(e.message||"Join failed")}
+}
+
+async function leaveRoom(){
+  if(!roomData)return;
+  const me=(roomData.members||[]).find(m=>m.uid===empireCurrentUser.uid);
+  try{
+    if(me&&!roomData.settled){
+      await creditPoints(me.stake,"Room refund "+roomData.id);
+      await empireDB.collection("rooms").doc(roomData.id).update({
+        members:(roomData.members||[]).filter(m=>m.uid!==empireCurrentUser.uid),
+        pot:Math.max(0,(roomData.pot||0)-me.stake)
+      });
+    }
+    roomCode=null;roomData=null;
+    if(roomUnsub){roomUnsub();roomUnsub=null}
+    renderRoom();
+    toast("Left room");
+  }catch(e){toast("Leave failed: "+e.message)}
+}
+
+async function settleRoom(winner){
+  if(!roomData||roomData.settled)return;
+  const members=roomData.members||[];
+  const pot=members.reduce((a,m)=>a+Number(m.stake||0),0);
+  if(winner==="X"){
+    for(const m of members)await creditPoints(Number(m.stake),"Room refund "+roomData.id);
+  }else{
+    const winners=members.filter(m=>m.side===winner);
+    if(winners.length){
+      const net=Math.round(pot*(1-BET.roomFee));
+      const sideTotal=winners.reduce((a,m)=>a+Number(m.stake||0),0);
+      for(const m of winners){
+        const pay=Math.round(Number(m.stake)/sideTotal*net);
+        await creditPoints(pay,"Room win "+roomData.id);
+        m.payout=pay;
+      }
+    }
+  }
+  await empireDB.collection("rooms").doc(roomData.id).update({settled:winner,members,pot});
+}
+
+function handleRoomParam(){
+  const code=new URLSearchParams(location.search).get("room");
+  if(!code)return;
+  empireDB.collection("rooms").doc(code).get().then(snap=>{
+    if(!snap.exists)return toast("Room not found");
+    const room=snap.data();
+    currentMatch=matches.find(m=>m.id===room.matchId);
+    if(!currentMatch)return toast("Match not available");
+    roomCode=code;roomData={id:code,...room};
+    currentPage="MatchCentre";activeMatchTab="predict";
+    renderMatchCentre();openMatchTab("predict",null,false);
+  }).catch(()=>toast("Unable to open room"));
+}
+
+/* ---------- SCORECARD / STATS / INFO ---------- */
 function renderScorecard(){
-document.getElementById("scorecard").innerHTML=`
+  document.getElementById("scorecard").innerHTML=`
 <div class="panel"><div class="panel-title">${currentMatch.a} • Batting</div>
 <table class="score-table">
 <tr><th>Batter</th><th>R</th><th>B</th><th>4s</th><th>6s</th><th>SR</th></tr>
@@ -708,12 +1117,12 @@ document.getElementById("scorecard").innerHTML=`
 <div class="section-note">Illustrative scorecard only. Not official statistics.</div>`;
 }
 function renderStats(){
-document.getElementById("stats").innerHTML=`<div class="panel"><div class="panel-title">Match Statistics</div>${statBar("Boundaries","12","9",58)}${statBar("Dot Balls","18","22",45)}${statBar("Run Rate","9.62","8.45",72)}${statBar("Wickets","4","3",57)}</div>`;
+  document.getElementById("stats").innerHTML=`<div class="panel"><div class="panel-title">Match Statistics</div>${statBar("Boundaries","12","9",58)}${statBar("Dot Balls","18","22",45)}${statBar("Run Rate","9.62","8.45",72)}${statBar("Wickets","4","3",57)}</div>`;
 }
 function statBar(label,a,b,p){return `<div class="stat-row"><div class="stat-heading"><span>${label}</span><strong>${a} - ${b}</strong></div><div class="stat-bar"><div style="width:${p}%"></div></div></div>`}
 function renderInfo(){
-const m=currentMatch;
-document.getElementById("info").innerHTML=`<div class="panel"><div class="panel-title">Match Information</div>
+  const m=currentMatch;
+  document.getElementById("info").innerHTML=`<div class="panel"><div class="panel-title">Match Information</div>
 <div class="info-row"><span>Series</span><span>${m.series}</span></div>
 <div class="info-row"><span>Match</span><span>${m.type}</span></div>
 <div class="info-row"><span>Date</span><span>${m.date}</span></div>
@@ -721,9 +1130,9 @@ document.getElementById("info").innerHTML=`<div class="panel"><div class="panel-
 <div class="info-row"><span>Format</span><span>${m.type.includes("Test")?"Test":"Limited Overs"}</span></div></div>`;
 }
 
-/* HOME */
+/* ---------- OTHER PAGES ---------- */
 function renderHome(){
-document.getElementById("content").innerHTML=`
+  document.getElementById("content").innerHTML=`
 <div class="page-heading"><h2>Explore Cricket</h2><small>EMPIRE</small></div>
 <div class="panel" style="padding:22px;background:linear-gradient(130deg,#183b5b,#14232e)">
 <div style="font-size:25px;font-weight:800">INFINITE CRICKET</div>
@@ -734,84 +1143,81 @@ ${matches.filter(m=>m.kind==="live").map(matchCard).join("")}
 <div class="page-heading"><h2>Latest News</h2></div>${newsMarkup()}`;
 }
 function renderSeries(){
-document.getElementById("content").innerHTML=`
+  document.getElementById("content").innerHTML=`
 <div class="page-heading"><h2>Cricket Series</h2></div>
 ${[["🇱🇰","Sri Lanka tour of India 2026","T20I • 3 Matches"],["🇳🇿","New Zealand tour of Australia 2026","Test • 3 Matches"],["🏆","Demo Premier League 2026","T20 • 12 Matches"]].map(x=>`<div class="panel"><div class="list-item" onclick="navigate('Fixtures')"><div class="list-avatar">${x[0]}</div><div class="list-main"><strong>${x[1]}</strong><small>${x[2]}</small></div><span class="list-arrow">›</span></div></div>`).join("")}
 <div class="panel-title">Demo Points Table</div>
 <div class="panel"><table class="score-table"><tr><th>Team</th><th>M</th><th>W</th><th>L</th><th>PTS</th></tr><tr><td>India</td><td>2</td><td>2</td><td>0</td><td>4</td></tr><tr><td>Sri Lanka</td><td>2</td><td>0</td><td>2</td><td>0</td></tr></table></div>`;
 }
 function renderFixtures(){
-document.getElementById("content").innerHTML=`<div class="page-heading"><h2>Fixtures & Results</h2></div>${matches.map(m=>`<div class="panel"><div class="list-item" onclick="openMatch(${m.id})"><div class="list-main"><strong>${m.a} vs ${m.b}</strong><small>${m.series} • ${m.type}</small><small>${m.date} • ${m.state}</small></div><span class="list-arrow">›</span></div></div>`).join("")}`;
+  document.getElementById("content").innerHTML=`<div class="page-heading"><h2>Fixtures & Results</h2></div>${matches.map(m=>`<div class="panel"><div class="list-item" onclick="openMatch(${m.id})"><div class="list-main"><strong>${m.a} vs ${m.b}</strong><small>${m.series} • ${m.type}</small><small>${m.date} • ${m.state}</small></div><span class="list-arrow">›</span></div></div>`).join("")}`;
 }
 function renderPlayers(){
-const players=[["Virat Kohli","India • Batter"],["Rohit Sharma","India • Batter"],["Jasprit Bumrah","India • Bowler"],["Steve Smith","Australia • Batter"],["Kane Williamson","New Zealand • Batter"]];
-document.getElementById("content").innerHTML=`<div class="page-heading"><h2>Players</h2></div>${players.map(p=>`<div class="panel"><div class="list-item" onclick="showPlayer('${p[0]}','${p[1]}')"><div class="list-avatar">🏏</div><div class="list-main"><strong>${p[0]}</strong><small>${p[1]}</small></div><span class="list-arrow">›</span></div></div>`).join("")}`;
+  const players=[["Virat Kohli","India • Batter"],["Rohit Sharma","India • Batter"],["Jasprit Bumrah","India • Bowler"],["Steve Smith","Australia • Batter"],["Kane Williamson","New Zealand • Batter"]];
+  document.getElementById("content").innerHTML=`<div class="page-heading"><h2>Players</h2></div>${players.map(p=>`<div class="panel"><div class="list-item" onclick="showPlayer('${p[0]}','${p[1]}')"><div class="list-avatar">🏏</div><div class="list-main"><strong>${p[0]}</strong><small>${p[1]}</small></div><span class="list-arrow">›</span></div></div>`).join("")}`;
 }
 function showPlayer(name,detail,push=true){
-currentPlayer={name,detail};currentPage="Player";
-if(push)history.pushState({page:"Player",player:currentPlayer},"","#player");
-document.getElementById("content").innerHTML=`<button class="back-button" onclick="navigate('Players')">← Players</button><div class="panel" style="padding:25px;text-align:center"><div style="font-size:60px">🏏</div><h2>${escapeHTML(name)}</h2><p style="color:var(--muted)">${escapeHTML(detail)}</p><div class="info-row"><span>Matches</span><span>Demo data</span></div><div class="info-row"><span>Runs</span><span>Demo data</span></div><div class="info-row"><span>Average</span><span>Demo data</span></div></div>`;
-saveNavigation();
+  currentPlayer={name,detail};currentPage="Player";
+  if(push)history.pushState({page:"Player",player:currentPlayer},"","#player");
+  document.getElementById("content").innerHTML=`<button class="back-button" onclick="navigate('Players')">← Players</button><div class="panel" style="padding:25px;text-align:center"><div style="font-size:60px">🏏</div><h2>${escapeHTML(name)}</h2><p style="color:var(--muted)">${escapeHTML(detail)}</p><div class="info-row"><span>Matches</span><span>Demo data</span></div><div class="info-row"><span>Runs</span><span>Demo data</span></div><div class="info-row"><span>Average</span><span>Demo data</span></div></div>`;
+  saveNavigation();
 }
 function newsMarkup(){return `<div class="panel"><div class="news-card"><strong>Cricket updates and match analysis</strong><small>EMPIRE • Demo news</small></div><div class="news-card"><strong>Latest cricket stories and player updates</strong><small>EMPIRE • Demo news</small></div></div>`}
 function renderNews(){document.getElementById("content").innerHTML=`<div class="page-heading"><h2>Cricket News</h2></div>${newsMarkup()}`}
 function renderSocial(){
-document.getElementById("content").innerHTML=`<div class="page-heading"><h2>EMPIRE Social</h2></div>
+  document.getElementById("content").innerHTML=`<div class="page-heading"><h2>EMPIRE Social</h2></div>
 <div class="social-compose"><div class="list-avatar">👤</div><input id="postInput" placeholder="Share your cricket thoughts..."><button class="primary-btn" onclick="createPost()">Post</button></div>
 <div id="posts"><div class="post"><strong>EMPIRE Cricket</strong><small> • Community</small><p>Welcome to the EMPIRE cricket community!</p>♡ 12 &nbsp; Comment</div></div>`;
 }
 function createPost(){
-const input=document.getElementById("postInput");
-if(!input.value.trim()){toast("Write something first");return}
-document.getElementById("posts").insertAdjacentHTML("afterbegin",`<div class="post"><strong>You</strong><small> • Just now</small><p>${escapeHTML(input.value)}</p>♡ 0</div>`);
-input.value="";
+  const input=document.getElementById("postInput");
+  if(!input.value.trim()){toast("Write something first");return}
+  document.getElementById("posts").insertAdjacentHTML("afterbegin",`<div class="post"><strong>You</strong><small> • Just now</small><p>${escapeHTML(input.value)}</p>♡ 0</div>`);
+  input.value="";
 }
 function renderVideos(){
-document.getElementById("content").innerHTML=`<div class="page-heading"><h2>Cricket Videos</h2></div>${["Match Highlights","Best Cricket Moments","Top Sixes","Top Wickets"].map(x=>`<div class="video-card" onclick="toast('Video source needs to be connected')"><div class="video-thumb">▶</div><div class="video-description">${x}<small>EMPIRE Cricket</small></div></div>`).join("")}`;
+  document.getElementById("content").innerHTML=`<div class="page-heading"><h2>Cricket Videos</h2></div>${["Match Highlights","Best Cricket Moments","Top Sixes","Top Wickets"].map(x=>`<div class="video-card" onclick="toast('Video source needs to be connected')"><div class="video-thumb">▶</div><div class="video-description">${x}<small>EMPIRE Cricket</small></div></div>`).join("")}`;
 }
 function renderRankings(){
-document.getElementById("content").innerHTML=`<div class="page-heading"><h2>Cricket Rankings</h2></div><div class="panel">${["India","Australia","England","South Africa","New Zealand"].map((x,i)=>`<div class="list-item"><strong>${i+1}</strong><div class="list-main"><strong>${x}</strong><small>Sample ranking</small></div></div>`).join("")}</div>`;
+  document.getElementById("content").innerHTML=`<div class="page-heading"><h2>Cricket Rankings</h2></div><div class="panel">${["India","Australia","England","South Africa","New Zealand"].map((x,i)=>`<div class="list-item"><strong>${i+1}</strong><div class="list-main"><strong>${x}</strong><small>Sample ranking</small></div></div>`).join("")}</div>`;
 }
 function renderMore(){
-document.getElementById("content").innerHTML=`<div class="page-heading"><h2>More</h2></div>
+  document.getElementById("content").innerHTML=`<div class="page-heading"><h2>More</h2></div>
 ${["Fixtures","Players","News","Rankings","Notifications","Settings","About EMPIRE"].map(x=>`<div class="panel"><div class="list-item" onclick="navigate('${x}')"><div class="list-main"><strong>${x}</strong></div><span class="list-arrow">›</span></div></div>`).join("")}
 <div class="panel"><div class="list-item" onclick="empireLogout()"><div class="list-main"><strong>Sign out</strong><small>Sign out of this account</small></div><span class="list-arrow">›</span></div></div>`;
 }
 function renderSimplePage(name){
-document.getElementById("content").innerHTML=`<button class="back-button" onclick="navigate('More')">← Back</button><div class="page-heading"><h2>${escapeHTML(name)}</h2></div><div class="panel"><div class="section-note">This section will be developed in a future EMPIRE update.</div></div>`;
+  document.getElementById("content").innerHTML=`<button class="back-button" onclick="navigate('More')">← Back</button><div class="page-heading"><h2>${escapeHTML(name)}</h2></div><div class="panel"><div class="section-note">This section will be developed in a future EMPIRE update.</div></div>`;
 }
 
-/* SEARCH */
+/* ---------- SEARCH ---------- */
 function openSearch(){document.getElementById("searchModal").classList.add("show");document.getElementById("searchInput").focus()}
 function closeSearch(){document.getElementById("searchModal").classList.remove("show")}
 function performSearch(){
-const q=document.getElementById("searchInput").value.toLowerCase();
-const found=matches.filter(m=>(m.series+m.a+m.b+m.type).toLowerCase().includes(q));
-document.getElementById("searchResults").innerHTML=q?found.map(m=>`<div class="search-result" onclick="closeSearch();openMatch(${m.id})"><strong>${m.a} vs ${m.b}</strong><br><small>${m.series}</small></div>`).join("")||`<div class="section-note">No results found.</div>`:"";
+  const q=document.getElementById("searchInput").value.toLowerCase();
+  const found=matches.filter(m=>(m.series+m.a+m.b+m.type).toLowerCase().includes(q));
+  document.getElementById("searchResults").innerHTML=q?found.map(m=>`<div class="search-result" onclick="closeSearch();openMatch(${m.id})"><strong>${m.a} vs ${m.b}</strong><br><small>${m.series}</small></div>`).join("")||`<div class="section-note">No results found.</div>`:"";
 }
 
-/* BROWSER HISTORY */
+/* ---------- HISTORY ---------- */
 window.addEventListener("popstate",function(){
-let state;
-try{state=JSON.parse(localStorage.getItem("empireNavigation")||"null")}catch(e){}
-if(!state)return;
-if(state.page==="MatchCentre"&&state.matchId){
-currentMatch=matches.find(m=>m.id===state.matchId);
-if(currentMatch){currentPage="MatchCentre";activeMatchTab=state.tab||"commentary";renderMatchCentre();return}
-}
-if(state.page==="Player"&&state.player){renderPlayers();showPlayer(state.player.name,state.player.detail,false);return}
-navigate(state.page||"Matches",false);
+  let state;try{state=JSON.parse(localStorage.getItem("empireNavigation")||"null")}catch(e){}
+  if(!state)return;
+  if(state.page==="MatchCentre"&&state.matchId){
+    currentMatch=matches.find(m=>m.id===state.matchId);
+    if(currentMatch){currentPage="MatchCentre";activeMatchTab=state.tab||"commentary";renderMatchCentre();return}
+  }
+  if(state.page==="Player"&&state.player){renderPlayers();showPlayer(state.player.name,state.player.detail,false);return}
+  navigate(state.page||"Matches",false);
 });
 
-/* START */
+/* ---------- START ---------- */
 async function boot(){
-if(localStorage.getItem("empireEntered")==="yes"&&empireAuth.currentUser){
-document.getElementById("login").classList.remove("active");
-document.getElementById("app").classList.add("active");
-try{await loadEmpireProfile(empireAuth.currentUser);restoreNavigation()}catch(e){console.error(e)}
-}else{
-document.getElementById("login").classList.add("active");
-}
+  if(localStorage.getItem("empireEntered")==="yes"&&empireAuth.currentUser){
+    document.getElementById("login").classList.remove("active");
+    document.getElementById("app").classList.add("active");
+    try{await loadEmpireProfile(empireAuth.currentUser);restoreNavigation();handleRoomParam()}catch(e){console.error(e)}
+  }else document.getElementById("login").classList.add("active");
 }
 boot();
 </script>
