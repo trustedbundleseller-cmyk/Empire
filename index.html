@@ -98,12 +98,10 @@ border-bottom:1px solid #111;background:#000;position:relative;
 .header:after{display:none}
 .logo-area{display:flex;align-items:center;gap:9px;min-width:0}
 .logo-img{height:30px;width:auto;display:block;object-fit:contain;filter:drop-shadow(0 4px 14px #e9c48926)}
-.logo-mark{
-font-size:22px;line-height:1;width:34px;height:34px;display:grid;place-items:center;border-radius:11px;
-background:linear-gradient(160deg,#2a1e0a,#12181d);border:1px solid #e9c48944;color:var(--gold);
-box-shadow:inset 0 1px 0 #ffffff1a,0 6px 16px -8px #e9c48955;
-}
-.logo-text{font-family:var(--display);font-size:19px;font-weight:800;letter-spacing:1.5px;background:linear-gradient(180deg,#fff,#e9c489);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo-fallback{display:none;align-items:center;gap:8px}
+.logo-area.no-logo .logo-fallback{display:flex}
+.logo-fallback svg{width:23px;height:23px;stroke:#e9c489;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.logo-fallback b{font-family:var(--display);font-size:18px;font-weight:800;letter-spacing:1.5px;background:linear-gradient(180deg,#fff,#e9c489);-webkit-background-clip:text;background-clip:text;color:transparent}
 .header-right{display:flex;align-items:center;gap:8px}
 .search-button{
 background:#0d161d;border:1px solid #22313b;border-radius:30px;color:#c3cfd8;padding:9px 13px;
@@ -600,7 +598,10 @@ input[type=number]{-moz-appearance:textfield}
 
 <section id="app" class="screen">
 <header class="header">
-<div class="logo-area"><img class="logo-img" src="logo.png" alt="EMPIRE"></div>
+<div class="logo-area">
+<span class="logo-fallback"><svg viewBox="0 0 24 24"><path d="M14.5 3.5 20.5 9.5"/><path d="M17.5 6.5 6 18l-3 3 3-3L17.5 6.5Z"/><circle cx="18.5" cy="17.5" r="3.2"/></svg><b>EMPIRE</b></span>
+<img class="logo-img" src="logo.jpg" alt="" onerror="this.style.display='none';this.parentNode.classList.add('no-logo')">
+</div>
 <div class="header-right">
 <button class="search-button" onclick="openSearch()"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>Search</button>
 <button class="header-icon" onclick="navigate('Profile')"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg><i class="hdr-dot"></i></button>
