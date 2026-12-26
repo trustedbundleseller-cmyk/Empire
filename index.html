@@ -48,12 +48,14 @@ button{cursor:pointer;color:inherit}
 
 /* APP SHELL */
 #app{height:100dvh;overflow:hidden}
-.header{height:65px;flex-shrink:0;padding:0 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:var(--bg)}
-.logo-area{display:flex;align-items:center;gap:9px}
-.logo-mark{color:var(--gold);font-size:30px;font-weight:800}
-.logo-text{font-size:24px;font-weight:800;letter-spacing:-1px}
-.header-right{display:flex;align-items:center;gap:10px}
-.search-button{background:transparent;border:1px solid #293740;border-radius:30px;color:#d7dfe5;padding:9px 13px}
+.header{height:65px;flex-shrink:0;padding:0 12px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:var(--bg)}
+.logo-area{display:flex;align-items:center;gap:8px;min-width:0}
+.logo-mark{color:var(--gold);font-size:27px;font-weight:800}
+.logo-text{font-size:21px;font-weight:800;letter-spacing:-1px}
+.header-id{font-size:11px;color:var(--gold);background:#1b2a32;border:1px solid #30434e;border-radius:12px;padding:5px 7px;white-space:nowrap}
+.header-right{display:flex;align-items:center;gap:8px}
+.header-points{background:#14232c;border:1px solid #263b49;border-radius:20px;padding:7px 11px;color:var(--green);font-size:15px;font-weight:800;min-width:40px;text-align:center}
+.search-button{background:transparent;border:1px solid #293740;border-radius:30px;color:#d7dfe5;padding:9px 11px}
 .header-icon{background:none;border:0;font-size:24px}
 .top-tabs{height:52px;flex-shrink:0;display:flex;justify-content:space-around;align-items:stretch;border-bottom:1px solid var(--line)}
 .top-tabs button{background:none;border:0;color:#77838d;font-size:14px;padding:0 8px;position:relative}
@@ -143,7 +145,7 @@ button{cursor:pointer;color:inherit}
 
 /* PREDICTIONS */
 .predict-wrap{padding-bottom:20px}
-.predict-wallet{background:linear-gradient(120deg,#183c52,#142733);border:1px solid #31536a;border-radius:15px;padding:16px;margin:14px 0;display:flex;justify-content:space-between;align-items:center}
+.predict-wallet{background:linear-gradient(120deg,#183c52,#142733);border:1px solid #31536a;border-radius:15px;padding:14px;margin:14px 0;display:flex;justify-content:space-between;align-items:center}
 .predict-wallet small{display:block;color:#b3c5d0;font-size:11px}
 .predict-balance{font-size:25px;font-weight:800;color:var(--green);margin-top:5px}
 .predict-id{font-size:20px;font-weight:800;letter-spacing:3px;color:var(--gold)}
@@ -155,7 +157,7 @@ button{cursor:pointer;color:inherit}
 .predict-team strong{display:block;font-size:14px}
 .predict-team small{display:block;color:var(--muted);margin-top:5px}
 .predict-input{width:100%;background:#202e37;border:1px solid var(--line);color:white;border-radius:10px;padding:14px;font-size:15px;margin:8px 0}
-.predict-action{width:100%;padding:14px;border:0;border-radius:11px;background:var(--green);color:#071810;font-size:14px;font-weight:800;margin-top:8px}
+.predict-action{width:100%;padding:14px;border:0;border-radius:11px;background:var(--green);color:#071810;font-size:14px;font-weight:800;margin-top:12px}
 .predict-secondary{width:100%;padding:13px;border:1px solid #385064;border-radius:11px;background:#192b37;color:var(--blue);font-weight:700;margin-top:9px}
 .predict-record{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px;margin-top:10px}
 .predict-record small{display:block;color:var(--muted);margin-top:5px}
@@ -201,6 +203,10 @@ button{cursor:pointer;color:inherit}
  .match-layout{grid-template-columns:minmax(0,1fr) 1px 95px;gap:8px}
  .top-tabs button{font-size:12px}
  .predict-id{font-size:17px}
+ .logo-text{font-size:18px}
+ .header-id{font-size:10px;padding:4px 5px}
+ .header-right{gap:5px}
+ .search-button{padding:8px}
 }
 </style>
 </head>
@@ -231,8 +237,13 @@ button{cursor:pointer;color:inherit}
 
 <section id="app" class="screen">
  <header class="header">
-  <div class="logo-area"><div class="logo-mark">♜</div><div class="logo-text">EMPIRE</div></div>
+  <div class="logo-area">
+   <div class="logo-mark">♜</div>
+   <div class="logo-text">EMPIRE</div>
+   <div class="header-id" id="headerUserId">ID 0000</div>
+  </div>
   <div class="header-right">
+   <button class="header-points" id="headerPoints" onclick="openEmpireWallet()">500</button>
    <button class="search-button" onclick="openSearch()">⌕ Search</button>
    <button class="header-icon" onclick="navigate('More')">☰</button>
   </div>
@@ -260,12 +271,38 @@ button{cursor:pointer;color:inherit}
   <div id="searchResults"></div>
  </div>
 </div>
+
+<!-- WALLET -->
+<div class="modal" id="walletModal">
+ <div class="modal-box">
+  <div class="modal-head">
+   <strong>EMPIRE Wallet</strong>
+   <button onclick="closeEmpireWallet()">×</button>
+  </div>
+  <div style="background:linear-gradient(120deg,#183c52,#142733);padding:22px;border-radius:14px;text-align:center">
+   <small style="color:#b3c5d0">YOUR FREE POINTS</small>
+   <div id="walletBalance" style="font-size:36px;font-weight:800;color:#55c99a;margin-top:8px">500</div>
+   <small style="color:#b3c5d0">Points</small>
+  </div>
+  <div style="margin-top:18px">
+   <strong>Your EMPIRE ID</strong>
+   <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;background:#202e37;padding:13px;border-radius:10px">
+    <strong id="walletUserId" style="font-size:22px;letter-spacing:3px;color:var(--gold)">0000</strong>
+    <button class="primary-btn" onclick="copyEmpireId()">Copy ID</button>
+   </div>
+  </div>
+  <div class="predict-note">
+   Points are free entertainment points. They cannot be purchased, transferred for money, redeemed or withdrawn.
+  </div>
+ </div>
+</div>
+
 <div id="toast" class="toast"></div>
 
 <script>
 const matches=[
  {id:1,series:"Sri Lanka tour of India 2026",icon:"🇱🇰",type:"3rd T20I",a:"India",af:"🇮🇳",b:"Sri Lanka",bf:"🇱🇰",state:"Tomorrow",time:"07:00 PM",kind:"upcoming",venue:"Demo International Stadium",date:"27 December 2026"},
- {id:2,series:"Sri Lanka tour of India 2026",icon:"🇱🇰",type:"2nd T20I",a:"IND",af:"🇮🇳",b:"SL",bf:"🇱🇰",as:"191-8",ao:"20.0",bs:"161-7",bo:"20.0",state:"IND Won",time:"by 30 runs",kind:"finished",venue:"Demo Stadium",date:"25 December 2026"},
+ {id:2,series:"Sri Lanka tour of India 2026",icon:"🇱🇰",type:"2nd T20I",a:"IND",af:"🇮🇳",b:"SL",bf:"🇱🇰",as:"191-8",ao:"20.0",bs:"161-7",bo:"20.0",state:"IND Won",time:"by 30 runs",kind:"finished",venue:"Demo Stadium",date:"25 December 2026",winner:"IND"},
  {id:3,series:"New Zealand tour of Australia 2026",icon:"🇳🇿",type:"3rd Test",a:"AUS",af:"🇦🇺",b:"NZ",bf:"🇳🇿",as:"81-3",ao:"29.0",bs:"Yet to bat",state:"Tea Break",time:"Day 1: Session 2",kind:"live",venue:"Demo Ground",date:"26 December 2026"},
  {id:4,series:"Demo Premier League 2026",icon:"🏆",type:"Match 12 • T20",a:"India",af:"🇮🇳",b:"Australia",bf:"🇦🇺",as:"186-4",ao:"19.2",bs:"Yet to bat",state:"● LIVE",time:"India batting",kind:"live",venue:"Demo Stadium",date:"26 December 2026"}
 ];
@@ -280,10 +317,39 @@ if(!empireUserId){
 }
 let empirePoints=Number(localStorage.getItem("empirePoints")||500);
 
-function saveEmpirePoints(){localStorage.setItem("empirePoints",String(empirePoints))}
+function saveEmpirePoints(){
+ localStorage.setItem("empirePoints",String(empirePoints));
+ updateEmpireWallet();
+}
+function updateEmpireWallet(){
+ const header=document.getElementById("headerPoints");
+ const balance=document.getElementById("walletBalance");
+ const id=document.getElementById("walletUserId");
+ const headerId=document.getElementById("headerUserId");
+ if(header)header.textContent=empirePoints;
+ if(balance)balance.textContent=empirePoints;
+ if(id)id.textContent=empireUserId;
+ if(headerId)headerId.textContent="ID "+empireUserId;
+}
+function openEmpireWallet(){
+ updateEmpireWallet();
+ document.getElementById("walletModal").classList.add("show");
+}
+function closeEmpireWallet(){
+ document.getElementById("walletModal").classList.remove("show");
+}
+function copyEmpireId(){
+ if(navigator.clipboard && navigator.clipboard.writeText){
+  navigator.clipboard.writeText(empireUserId).then(()=>toast("EMPIRE ID copied")).catch(()=>toast("Your EMPIRE ID: "+empireUserId));
+ }else{
+  toast("Your EMPIRE ID: "+empireUserId);
+ }
+}
+
 function enterApp(){
  document.getElementById("login").classList.remove("active");
  document.getElementById("app").classList.add("active");
+ updateEmpireWallet();
  navigate("Matches");
 }
 function googleLogin(){toast("Google login needs Firebase Authentication setup.")}
@@ -402,37 +468,48 @@ function renderCommentary(){
  ${events.map(e=>`<div class="commentary"><div class="over-label">OVER ${e[0]}</div><div class="ball-line"><div class="ball ${e[1]==="4"?"four":e[1]==="6"?"six":e[1]==="W"?"wicket":""}">${e[1]}</div><div class="comment-text">${e[2]}<small>Sample commentary • Demo event</small></div></div></div>`).join("")}</div>`;
 }
 
-/* PREDICT */
+/* PREDICTIONS */
 function predictionKey(){return "empirePrediction_"+currentMatch.id}
 function challengeKey(){return "empireChallenges_"+currentMatch.id}
+function friendListKey(){return "empireFriends"}
+
 function renderPredict(){
  selectedPrediction="";
  const m=currentMatch;
+ const saved=localStorage.getItem(predictionKey());
+ const myPrediction=saved?JSON.parse(saved):null;
+
  document.getElementById("predict").innerHTML=`
  <div class="predict-wrap">
+
   <div class="predict-wallet">
-   <div><small>MY FREE PREDICTION POINTS</small><div class="predict-balance">${empirePoints} Points</div></div>
-   <div style="text-align:right"><small>MY EMPIRE ID</small><div class="predict-id">${empireUserId}</div></div>
+   <div>
+    <small>MY EMPIRE ID</small>
+    <div class="predict-id">${empireUserId}</div>
+   </div>
+   <div style="text-align:right;cursor:pointer" onclick="openEmpireWallet()">
+    <small>POINTS WALLET</small>
+    <div class="predict-balance">${empirePoints}</div>
+   </div>
   </div>
+
   <div class="predict-title">🏆 Who will win this match?</div>
   <div class="predict-teams">
    <div class="predict-team" id="predictTeamA" onclick="selectPredictTeam('A')">
-    <div class="flag">${m.af}</div><strong>${m.a}</strong><small>Select Team</small>
+    <div class="flag">${m.af}</div>
+    <strong>${m.a}</strong>
+    <small>Select Team</small>
    </div>
    <div class="predict-team" id="predictTeamB" onclick="selectPredictTeam('B')">
-    <div class="flag">${m.bf}</div><strong>${m.b}</strong><small>Select Team</small>
+    <div class="flag">${m.bf}</div>
+    <strong>${m.b}</strong>
+    <small>Select Team</small>
    </div>
   </div>
-  <div class="predict-title">Choose your points</div>
-  <select class="predict-input" id="predictAmount">
-   <option value="10">10 Points</option>
-   <option value="25">25 Points</option>
-   <option value="50" selected>50 Points</option>
-   <option value="100">100 Points</option>
-   <option value="250">250 Points</option>
-  </select>
-  <button class="predict-action" onclick="submitPrediction()">CONFIRM PREDICTION</button>
-  <div class="predict-note">Free entertainment points only. Points cannot be purchased, transferred for money, redeemed or withdrawn.</div>
+
+  <button class="predict-action" onclick="submitPrediction()">CONFIRM FREE PREDICTION</button>
+  <div class="predict-note">Free prediction only. No points are deducted for selecting a team.</div>
+
   <div class="predict-title">👥 Friends Challenge</div>
   <div class="panel" style="padding:14px">
    <strong style="font-size:13px">Invite a friend using their ID</strong>
@@ -442,64 +519,152 @@ function renderPredict(){
    </div>
    <div class="predict-note">Your ID: ${empireUserId}. Share this ID with your friends.</div>
   </div>
+
   <div class="predict-title">My Match Prediction</div>
   <div id="myPrediction"></div>
+
   <div class="predict-title">Head-to-Head Challenges</div>
   <div id="friendChallenges"></div>
+
+  <div class="predict-title">🏅 Points Leaderboard</div>
+  <div class="predict-record">
+   <strong>Your EMPIRE Points</strong>
+   <div style="font-size:22px;color:var(--green);font-weight:800;margin-top:7px">${empirePoints}</div>
+   <small>Free points leaderboard • No cash value</small>
+  </div>
  </div>`;
+
  renderMyPrediction();
  renderFriendChallenges();
 }
+
 function selectPredictTeam(team){
+ if(localStorage.getItem(predictionKey())){
+  toast("Prediction already submitted for this match");
+  return;
+ }
  selectedPrediction=team;
  document.getElementById("predictTeamA").classList.toggle("selected",team==="A");
  document.getElementById("predictTeamB").classList.toggle("selected",team==="B");
 }
+
 function submitPrediction(){
- if(!selectedPrediction){toast("Please select a team first");return}
- const amount=Number(document.getElementById("predictAmount").value);
- if(amount>empirePoints){toast("Not enough Free Points");return}
- if(localStorage.getItem(predictionKey())){toast("You already predicted for this match");return}
+ if(!selectedPrediction){
+  toast("Please select a team first");
+  return;
+ }
+ if(localStorage.getItem(predictionKey())){
+  toast("You already predicted for this match");
+  return;
+ }
+
  const team=selectedPrediction==="A"?currentMatch.a:currentMatch.b;
  const prediction={
-  matchId:currentMatch.id,match:currentMatch.a+" vs "+currentMatch.b,
-  team:team,points:amount,status:"Pending",date:new Date().toLocaleString()
+  matchId:currentMatch.id,
+  match:currentMatch.a+" vs "+currentMatch.b,
+  team:team,
+  status:"Pending",
+  date:new Date().toLocaleString()
  };
- empirePoints-=amount;
- saveEmpirePoints();
+
  localStorage.setItem(predictionKey(),JSON.stringify(prediction));
- toast("Prediction submitted!");
+ toast("Free prediction submitted!");
  renderPredict();
 }
+
 function renderMyPrediction(){
  const el=document.getElementById("myPrediction");
  if(!el)return;
  const saved=localStorage.getItem(predictionKey());
- if(!saved){el.innerHTML=`<div class="section-note">No prediction submitted for this match yet.</div>`;return}
+ if(!saved){
+  el.innerHTML=`<div class="section-note">No prediction submitted for this match yet.</div>`;
+  return;
+ }
  const p=JSON.parse(saved);
- el.innerHTML=`<div class="predict-record"><strong>${p.match}</strong><div style="margin-top:8px;color:var(--green)">Your prediction: ${p.team}</div><small>${p.points} Free Points • ${p.status}</small></div>`;
+ el.innerHTML=`<div class="predict-record">
+  <strong>${p.match}</strong>
+  <div style="margin-top:8px;color:var(--green)">Your prediction: ${p.team}</div>
+  <small>Status: ${p.status}</small>
+ </div>`;
 }
+
+/* FRIEND CHALLENGE - LOCAL DEMO */
 function inviteFriend(){
  const input=document.getElementById("friendId");
  const id=input.value.trim();
- if(!/^[0-9]{4}$/.test(id)){toast("Enter a valid 4-digit ID");return}
- if(id===empireUserId){toast("You cannot invite your own ID");return}
+
+ if(!/^[0-9]{4}$/.test(id)){
+  toast("Enter a valid 4-digit ID");
+  return;
+ }
+ if(id===empireUserId){
+  toast("You cannot invite your own ID");
+  return;
+ }
+
  const challenges=JSON.parse(localStorage.getItem(challengeKey())||"[]");
+ if(challenges.some(c=>c.friendId===id)){
+  toast("Challenge already exists");
+  return;
+ }
+
  challenges.unshift({
-  matchId:currentMatch.id,match:currentMatch.a+" vs "+currentMatch.b,
-  friendId:id,status:"Invite created - demo",date:new Date().toLocaleString()
+  id:"CH"+Date.now(),
+  matchId:currentMatch.id,
+  match:currentMatch.a+" vs "+currentMatch.b,
+  friendId:id,
+  creatorId:empireUserId,
+  creatorTeam:"",
+  friendTeam:"",
+  status:"Waiting for team selection",
+  date:new Date().toLocaleString()
  });
+
  localStorage.setItem(challengeKey(),JSON.stringify(challenges));
  input.value="";
  renderFriendChallenges();
  toast("Demo invite created");
 }
+
+function chooseChallengeTeam(challengeId,team){
+ const challenges=JSON.parse(localStorage.getItem(challengeKey())||"[]");
+ const item=challenges.find(c=>c.id===challengeId);
+ if(!item)return;
+
+ if(team==="A"||team==="B"){
+  item.creatorTeam=team;
+  item.status="Your prediction selected - waiting for friend";
+ }
+ localStorage.setItem(challengeKey(),JSON.stringify(challenges));
+ renderFriendChallenges();
+ toast("Your challenge prediction saved");
+}
+
 function renderFriendChallenges(){
  const el=document.getElementById("friendChallenges");
  if(!el)return;
+
  const challenges=JSON.parse(localStorage.getItem(challengeKey())||"[]");
- if(!challenges.length){el.innerHTML=`<div class="section-note">No friend challenges yet.</div>`;return}
- el.innerHTML=challenges.map(c=>`<div class="predict-record"><strong>${c.match}</strong><small>Friend ID: ${c.friendId}</small><small>${c.status}</small></div>`).join("");
+ if(!challenges.length){
+  el.innerHTML=`<div class="section-note">No friend challenges yet.</div>`;
+  return;
+ }
+
+ el.innerHTML=challenges.map(c=>{
+  const selected=c.creatorTeam==="A"?currentMatch.a:c.creatorTeam==="B"?currentMatch.b:"Not selected";
+  return `<div class="predict-record">
+   <strong>${c.match}</strong>
+   <small>Friend ID: ${c.friendId}</small>
+   <small>Your selection: ${selected}</small>
+   <small>${c.status}</small>
+   <div class="predict-note">Choose your team for this friendly prediction challenge:</div>
+   <div class="predict-teams">
+    <button class="predict-secondary" onclick="chooseChallengeTeam('${c.id}','A')">${currentMatch.a}</button>
+    <button class="predict-secondary" onclick="chooseChallengeTeam('${c.id}','B')">${currentMatch.b}</button>
+   </div>
+   <small>Demo only: friend must join through a connected account to submit their own selection.</small>
+  </div>`;
+ }).join("");
 }
 
 /* SCORECARD */
@@ -597,6 +762,9 @@ function performSearch(){
  const found=matches.filter(m=>(m.series+m.a+m.b+m.type).toLowerCase().includes(q));
  document.getElementById("searchResults").innerHTML=q?found.map(m=>`<div class="search-result" onclick="closeSearch();openMatch(${m.id})"><strong>${m.a} vs ${m.b}</strong><br><small>${m.series}</small></div>`).join("")||`<div class="section-note">No results found.</div>`:"";
 }
+
+/* INITIAL HEADER DATA */
+updateEmpireWallet();
 </script>
 </body>
 </html>
