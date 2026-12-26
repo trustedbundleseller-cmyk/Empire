@@ -1,415 +1,1050 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<meta name="theme-color" content="#e51b35">
-<title>EMPIRE Cricket</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#08080b">
+<title>EMPIRE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
- --red:#e51b35;--dark:#17191f;--bg:#f4f5f8;
- --white:#fff;--muted:#777d89;--green:#159b62;
- --border:#e9eaf0;--gold:#f4bd36;
+--bg:#08080b;--panel:#101014;--panel2:#15151b;--line:#23232e;--line2:#2e2e3c;
+--text:#f2f2f6;--muted:#8b8b9a;--dim:#5f5f70;
+--red:#ff2d46;--red2:#ff5f70;--gold:#ffc86b;--green:#28d17c;
+--font:'Manrope',system-ui,-apple-system,Arial,sans-serif;
+--display:'Sora','Manrope',system-ui,Arial,sans-serif;
+--grad:linear-gradient(135deg,#ff2d46,#ff5f70);
+--sh:0 20px 48px -30px #000;
 }
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);font-family:Arial,sans-serif;color:var(--dark)}
-button{font:inherit;cursor:pointer}
-header{height:62px;background:#fff;display:flex;align-items:center;
- justify-content:space-between;padding:0 16px;position:sticky;top:0;z-index:10;
- box-shadow:0 2px 8px #0000000a}
-.logo{font-size:22px;font-weight:900;color:var(--red);letter-spacing:1px}
-.logo span{color:#222}
-.header-actions{display:flex;gap:9px;align-items:center}
-.icon-btn{border:0;background:#f4f4f6;border-radius:50%;width:38px;height:38px}
-.wallet{background:#fff4e3;padding:9px 12px;border-radius:20px;font-weight:bold;font-size:13px}
-main{max-width:650px;margin:auto;padding-bottom:85px}
-.page{display:none;padding:14px}
-.page.active{display:block}
-.hero{background:linear-gradient(120deg,#b90025,#ef334b);color:white;
- border-radius:17px;padding:20px;margin-bottom:17px;position:relative;overflow:hidden}
-.hero h2{font-size:23px;margin:0 0 7px}
-.hero p{font-size:13px;margin:0;opacity:.9}
-.hero .hero-ball{position:absolute;right:18px;top:15px;font-size:60px}
-.section-title{font-weight:800;font-size:17px;margin:18px 0 12px}
-.tabs{display:flex;gap:8px;overflow:auto;margin-bottom:14px}
-.tab{border:0;background:#fff;color:#666;border-radius:22px;padding:10px 16px;
- white-space:nowrap;font-size:13px;font-weight:bold}
-.tab.active{background:var(--red);color:#fff}
-.match-card,.panel{background:white;border-radius:14px;padding:15px;
- margin-bottom:12px;border:1px solid var(--border)}
-.match-top{display:flex;justify-content:space-between;color:var(--muted);
- font-size:11px;margin-bottom:14px}
-.teams{display:flex;align-items:center;justify-content:space-between}
-.team{text-align:center;width:35%;font-weight:bold;font-size:14px}
-.team-logo{width:43px;height:43px;border-radius:50%;background:#f0f1f5;
- display:grid;place-items:center;margin:0 auto 7px;font-size:13px}
-.vs{font-size:11px;color:#888}
-.match-bottom{border-top:1px solid var(--border);margin-top:14px;padding-top:12px;
- display:flex;justify-content:space-between;align-items:center;font-size:12px}
-.red-btn{background:var(--red);color:white;border:0;padding:11px 17px;
- border-radius:8px;font-weight:bold}
-.outline-btn{background:white;border:1px solid var(--red);color:var(--red);
- padding:10px 14px;border-radius:8px;font-weight:bold}
-.muted{color:var(--muted);font-size:12px}
-.badge{font-size:10px;background:#fff0f1;color:var(--red);
- padding:5px 8px;border-radius:20px;font-weight:bold}
-.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:#fff;
- border-top:1px solid var(--border);display:flex;justify-content:space-around;
- padding:8px 3px max(8px,env(safe-area-inset-bottom));z-index:20}
-.nav-item{border:0;background:none;color:#858995;font-size:10px;
- display:flex;flex-direction:column;align-items:center;gap:4px;min-width:55px}
-.nav-item b{font-size:21px}
-.nav-item.active{color:var(--red);font-weight:bold}
-.player-row{display:flex;align-items:center;gap:10px;padding:11px 0;
- border-bottom:1px solid var(--border)}
-.avatar{width:42px;height:42px;border-radius:50%;background:#edf0f5;
- display:grid;place-items:center;font-weight:bold}
-.player-info{flex:1}
-.player-info strong{font-size:13px}
-.player-info small{display:block;color:#888;font-size:11px;margin-top:4px}
-.player-points{text-align:right;font-size:12px}
-.add-player{border:1px solid var(--red);color:var(--red);background:white;
- border-radius:50%;width:30px;height:30px;font-weight:bold}
-.add-player.selected{background:var(--red);color:white}
-.progress{height:7px;background:#eee;border-radius:10px;overflow:hidden;margin:10px 0}
-.progress div{height:100%;background:var(--red)}
-.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
-.stat{background:#f7f7f9;border-radius:10px;padding:12px;text-align:center}
-.stat strong{display:block;font-size:19px}
-.stat small{color:#888;font-size:10px}
-.field-row{display:flex;justify-content:space-between;padding:12px 0;
- border-bottom:1px solid var(--border);font-size:13px}
-input{padding:12px;border:1px solid var(--border);border-radius:8px;width:100%;
- outline:none;font-size:14px}
-select{padding:10px;border:1px solid var(--border);border-radius:8px;background:white}
-.full{width:100%}
-.empty{text-align:center;padding:35px 15px;color:#888}
-.hidden{display:none!important}
-.score{font-weight:900;font-size:14px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-family:var(--font);-webkit-font-smoothing:antialiased}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+background:radial-gradient(760px 460px at 12% -8%,#ff2d4626,transparent 62%),
+radial-gradient(620px 400px at 100% 2%,#ffc86b16,transparent 60%),
+radial-gradient(700px 460px at 50% 112%,#ff2d4614,transparent 64%)}
+button,input{font-family:inherit}
+button{cursor:pointer;color:inherit;transition:transform .15s cubic-bezier(.2,.9,.3,1),background .2s,border-color .2s,color .2s,box-shadow .2s,opacity .2s}
+button:active{transform:scale(.96)}
+.screen{display:none;width:100%;height:100dvh;overflow:hidden;position:relative;z-index:1}
+.screen.active{display:flex;flex-direction:column}
+
+/* ===== SPLASH ===== */
+#splash{align-items:center;justify-content:center;background:#050507;position:fixed;inset:0;z-index:200}
+#splash .sp-logo{width:112px;height:112px;border-radius:32px;object-fit:cover;border:1px solid #ffffff1f;
+box-shadow:0 0 90px -14px #ff2d4688;animation:spPop 1s cubic-bezier(.2,.9,.3,1) both}
+@keyframes spPop{0%{opacity:0;transform:scale(.5) rotate(-8deg);filter:blur(14px)}
+60%{opacity:1;transform:scale(1.06) rotate(2deg);filter:blur(0)}
+100%{opacity:1;transform:scale(1) rotate(0)}}
+#splash .sp-ring{position:absolute;width:190px;height:190px;border-radius:50%;border:1px solid #ff2d4633;animation:spRing 1.6s ease-out both}
+@keyframes spRing{0%{opacity:0;transform:scale(.7)}70%{opacity:1}100%{opacity:.4;transform:scale(1.15)}}
+#splash.out{animation:spOut .5s ease forwards}
+@keyframes spOut{to{opacity:0;visibility:hidden}}
+
+/* ===== LOGIN ===== */
+#login{align-items:center;justify-content:center;padding:30px 22px;background:#060608}
+.lg-wrap{width:100%;max-width:430px;display:flex;flex-direction:column;align-items:center}
+.lg-logo{width:96px;height:96px;border-radius:28px;object-fit:cover;border:1px solid #ffffff1a;
+box-shadow:0 0 70px -16px #ff2d4677;animation:lgIn .8s cubic-bezier(.2,.9,.3,1) both}
+@keyframes lgIn{from{opacity:0;transform:translateY(18px) scale(.9)}to{opacity:1;transform:none}}
+.lg-word{margin-top:20px;font-family:var(--display);font-size:30px;font-weight:800;letter-spacing:.2em;
+background:linear-gradient(120deg,#fff,#ffb3bd 55%,#ff2d46);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lg-tag{margin-top:9px;font-size:10.5px;letter-spacing:.3em;color:var(--dim);font-weight:800;text-transform:uppercase}
+.lg-form{width:100%;margin-top:34px;display:grid;gap:11px}
+.gbtn{height:56px;width:100%;border:0;border-radius:15px;background:#fff;color:#0b0b0f;font-size:15px;font-weight:800;
+display:flex;align-items:center;justify-content:center;gap:11px;box-shadow:0 16px 36px -18px #ffffff3d}
+.gmark{font-family:var(--display);font-size:22px;font-weight:800;color:#4285f4}
+.obtn{height:52px;width:100%;border:1px solid var(--line2);border-radius:15px;background:#101014;color:#c9c9d6;font-size:14px;font-weight:700}
+.obtn:active{border-color:var(--red);color:var(--red)}
+.mailbox{display:grid;gap:10px;margin-top:2px}
+.inp{width:100%;background:#0c0c11;border:1px solid var(--line2);border-radius:13px;color:var(--text);
+padding:14px 15px;font-size:14px;font-weight:600;outline:none;transition:.2s}
+.inp::placeholder{color:#4e4e5e;font-weight:600}
+.inp:focus{border-color:var(--red);box-shadow:0 0 0 3px #ff2d461a}
+.lg-note{margin-top:20px;font-size:10.5px;color:#4b4b5a;text-align:center;line-height:1.8}
+.lg-err{margin-top:12px;font-size:11.5px;color:#ff7b8c;text-align:center;min-height:15px;font-weight:700}
+.toggle-mail{margin-top:4px;background:none;border:0;color:var(--dim);font-size:11.5px;font-weight:800;letter-spacing:.1em;text-decoration:underline;text-underline-offset:4px}
+
+/* ===== APP ===== */
+#app{animation:appIn .5s ease both}
+@keyframes appIn{from{opacity:0;transform:scale(.985)}to{opacity:1;transform:none}}
+.hdr{height:62px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;
+padding:0 14px;background:#000;border-bottom:1px solid #1b1b24;position:relative;z-index:30}
+.hdr-brand{display:flex;align-items:center;gap:10px;min-width:0}
+.hdr-logo{width:36px;height:36px;border-radius:11px;object-fit:cover;border:1px solid #ffffff1f;
+box-shadow:0 6px 18px -8px #ff2d46aa}
+.hdr-word{font-family:var(--display);font-size:16px;font-weight:800;letter-spacing:.18em;
+background:linear-gradient(120deg,#fff,#ffb3bd);-webkit-background-clip:text;background-clip:text;color:transparent}
+.chip-pts{display:flex;align-items:center;gap:7px;background:#17131a;border:1px solid #3a2b1c;border-radius:22px;
+padding:8px 13px;font-family:var(--display);font-size:13.5px;font-weight:800;color:var(--gold)}
+.chip-pts i{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px var(--gold)}
+
+#content{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;padding:0 14px 110px}
+#content::-webkit-scrollbar{display:none}
+.ctx{animation:ctxIn .38s cubic-bezier(.2,.85,.25,1) both}
+@keyframes ctxIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.ctx>*{animation:stg .46s cubic-bezier(.2,.85,.25,1) both}
+.ctx>*:nth-child(1){animation-delay:.02s}.ctx>*:nth-child(2){animation-delay:.06s}
+.ctx>*:nth-child(3){animation-delay:.1s}.ctx>*:nth-child(4){animation-delay:.14s}
+.ctx>*:nth-child(5){animation-delay:.18s}.ctx>*:nth-child(6){animation-delay:.22s}
+@keyframes stg{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+.hero{position:relative;overflow:hidden;margin:16px 0 6px;border-radius:22px;padding:22px;
+background:linear-gradient(135deg,#8f0a1c,#e8112d 55%,#ff5f70);box-shadow:0 26px 60px -34px #ff2d46aa}
+.hero:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 88% 10%,#ffffff3d,transparent 46%)}
+.hero h1{position:relative;margin:0;font-family:var(--display);font-size:23px;font-weight:800;letter-spacing:-.6px;color:#fff}
+.hero p{position:relative;margin:7px 0 0;font-size:12px;color:#ffd9de;line-height:1.6}
+.hero .hero-btns{position:relative;display:flex;gap:8px;margin-top:15px}
+.hero .hero-btns button{border:0;border-radius:11px;padding:11px 15px;font-size:11px;font-weight:800;letter-spacing:.08em}
+.hero .hb1{background:#fff;color:#8f0a1c}
+.hero .hb2{background:#ffffff2b;color:#fff;border:1px solid #ffffff45!important}
+
+.sec{display:flex;align-items:center;gap:9px;margin:24px 2px 11px;font-size:10px;letter-spacing:.2em;font-weight:800;color:var(--dim);text-transform:uppercase}
+.sec i{flex:1;height:1px;background:var(--line);display:block}
+
+.card{position:relative;overflow:hidden;border-radius:18px;padding:15px;margin-bottom:11px;
+background:linear-gradient(160deg,#14141b,#0d0d13);border:1px solid var(--line);box-shadow:var(--sh);cursor:pointer}
+.card:before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
+background:linear-gradient(150deg,#ff2d4633,#fff0 46%,#ff2d4622);
+-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.card:after{content:"";position:absolute;top:0;left:-60%;width:44%;height:100%;
+background:linear-gradient(100deg,transparent,#ff2d4618,transparent);animation:csh 5.4s ease-in-out infinite}
+@keyframes csh{0%{left:-60%}45%{left:120%}100%{left:120%}}
+.card:active{transform:scale(.985);border-color:#ff2d4655}
+.c-top{display:flex;align-items:center;gap:8px;font-size:9.5px;font-weight:800;letter-spacing:.12em;color:var(--dim);text-transform:uppercase}
+.c-live{color:var(--green);display:flex;align-items:center;gap:5px}
+.c-live i{width:6px;height:6px;border-radius:50%;background:var(--green);animation:pl 1.6s infinite}
+@keyframes pl{0%{box-shadow:0 0 0 0 #28d17c99}70%{box-shadow:0 0 0 9px #28d17c00}100%{box-shadow:0 0 0 0 #28d17c00}}
+.c-title{font-family:var(--display);font-size:14.5px;font-weight:800;letter-spacing:-.3px;margin-top:9px}
+.c-teams{display:flex;align-items:center;gap:8px;margin-top:12px}
+.c-team{flex:1;display:flex;align-items:center;gap:8px;background:#0b0b11;border:1px solid var(--line);border-radius:12px;padding:9px;min-width:0}
+.c-badge{width:29px;height:29px;border-radius:9px;display:grid;place-items:center;flex-shrink:0;
+font-family:var(--display);font-size:11px;font-weight:800;color:#fff;background:var(--grad)}
+.c-team.b .c-badge{background:linear-gradient(150deg,#8f0a1c,#c4162f)}
+.c-name{font-size:11.5px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.c-vs{font-family:var(--display);font-size:9.5px;font-weight:800;color:var(--dim)}
+.c-foot{display:flex;align-items:center;justify-content:space-between;margin-top:12px;padding-top:11px;border-top:1px solid var(--line)}
+.c-timer{font-size:10px;font-weight:800;color:var(--gold);letter-spacing:.05em}
+.c-go{font-family:var(--display);font-size:10px;font-weight:800;letter-spacing:.12em;color:var(--red2)}
+
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}
+.tile{position:relative;overflow:hidden;border:1px solid var(--line2);border-radius:17px;background:#0f0f16;padding:19px 10px;text-align:center;transition:.2s}
+.tile:active{transform:scale(.97)}
+.tile .c-badge{width:44px;height:44px;font-size:16px;border-radius:14px;margin:0 auto 10px}
+.tile strong{display:block;font-family:var(--display);font-size:13px;font-weight:800}
+.tile .odds{display:inline-block;margin-top:9px;font-family:var(--display);font-size:13.5px;font-weight:800;
+padding:5px 15px;border-radius:9px;color:#ffb3bd;background:#1c1015;border:1px solid #4a2029}
+.tile.on{border-color:transparent;background:#1a1013;box-shadow:0 0 0 1.6px var(--red),0 18px 40px -24px #ff2d4699}
+.tile.on:after{content:"✓";position:absolute;top:8px;right:10px;font-size:11px;font-weight:800;color:var(--red2)}
+.pool{display:flex;justify-content:space-between;align-items:center;margin:15px 2px 9px;font-size:10.5px;font-weight:700;color:var(--muted)}
+.pool b{color:var(--text);font-family:var(--display)}
+.tagf{font-size:8px;font-weight:800;letter-spacing:.1em;color:#ffb3bd;background:#1c1015;border:1px solid #4a2029;border-radius:20px;padding:3px 8px}
+.stk{background:#0c0c12;border:1px solid var(--line);border-radius:15px;padding:12px}
+.stk-top{display:flex;justify-content:space-between;font-size:11px;font-weight:700;color:var(--muted);margin-bottom:8px}
+.stk-top b{color:var(--green);font-family:var(--display);font-size:14.5px}
+.stk-line{display:flex;gap:7px}
+.stk-in{flex:1;min-width:0;background:#07070b;border:1px solid var(--line2);border-radius:10px;color:#fff;
+padding:11px;font-size:16px;font-weight:800;font-family:var(--display);outline:none;transition:.2s}
+.stk-in:focus{border-color:var(--red);box-shadow:0 0 0 3px #ff2d461a}
+.quick{display:flex;gap:5px}
+.quick button{background:#14141c;border:1px solid var(--line2);color:var(--muted);border-radius:9px;padding:0 10px;font-size:11px;font-weight:800}
+.quick button:active{border-color:var(--red);color:var(--red2)}
+
+.cta{width:100%;border:0;border-radius:15px;padding:17px;margin-top:14px;position:relative;overflow:hidden;
+background:var(--grad);color:#fff;font-family:var(--display);font-size:13px;font-weight:800;letter-spacing:.14em;
+box-shadow:0 20px 44px -20px #ff2d46cc,inset 0 1px 0 #ffffff45}
+.cta:before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 42%,#ffffffd9 50%,transparent 58%);
+transform:translateX(-120%);animation:shn 3.2s ease-in-out infinite}
+@keyframes shn{0%{transform:translateX(-120%)}55%{transform:translateX(120%)}100%{transform:translateX(120%)}}
+.cta:disabled{background:#16161e;color:#5f5f70;box-shadow:inset 0 0 0 1px var(--line2)}
+.cta:disabled:before{display:none}
+.cta.alt{background:linear-gradient(135deg,#0f8f57,#28d17c);box-shadow:0 20px 44px -20px #28d17ccc,inset 0 1px 0 #ffffff45}
+.note{font-size:10.5px;color:var(--dim);line-height:1.7;margin:11px 2px 0}
+
+.slip{position:relative;overflow:hidden;border-radius:15px;padding:13px;margin-top:9px;background:#0f0f16;border:1px solid var(--line)}
+.slip-top{display:flex;align-items:center;justify-content:space-between}
+.slip-k{font-size:7.5px;letter-spacing:.2em;font-weight:800;color:var(--red2)}
+.pill{font-size:7.5px;font-weight:800;letter-spacing:.13em;padding:3px 8px;border-radius:20px;background:#2a2413;color:#e8c07a;text-transform:uppercase}
+.pill.won{background:#0f2b22;color:var(--green)}
+.pill.lost{background:#2c1017;color:var(--red2)}
+.pill.cashed{background:#132238;color:#8fc9f0}
+.pill.void{background:#1a1a22;color:var(--muted)}
+.slip-team{font-family:var(--display);font-size:15px;font-weight:800;margin-top:7px;color:#ffb3bd}
+.slip-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:10px}
+.slip-grid div{background:#08080d;border:1px solid var(--line);border-radius:9px;padding:8px}
+.slip-grid small{display:block;font-size:7px;letter-spacing:.12em;color:var(--dim);font-weight:800}
+.slip-grid b{display:block;font-family:var(--display);font-size:12.5px;font-weight:800;margin-top:3px}
+.slip-grid b.g{color:var(--green)}
+.slip-cash{width:100%;margin-top:10px;border:0;border-radius:9px;padding:9px;font-size:10px;font-weight:800;letter-spacing:.12em;background:#132238;color:#8fc9f0}
+
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:5px;background:#0b0b11;border:1px solid var(--line);border-radius:13px;padding:4px;margin-top:13px}
+.seg button{border:0;border-radius:9px;padding:10px 6px;font-size:10.5px;font-weight:800;letter-spacing:.08em;background:none;color:var(--muted)}
+.seg button.on{background:var(--grad);color:#fff;box-shadow:0 10px 24px -14px #ff2d46}
+.box{background:#0f0f16;border:1px solid var(--line);border-radius:15px;padding:12px;margin-top:11px}
+.lbl{display:block;font-size:8.5px;letter-spacing:.18em;font-weight:800;color:var(--dim);margin-bottom:6px;text-transform:uppercase}
+.in{width:100%;background:#07070b;border:1px solid var(--line2);border-radius:10px;color:#fff;
+padding:11px 13px;font-size:13.5px;font-weight:800;font-family:var(--display);outline:none;transition:.2s}
+.in::placeholder{font-family:var(--font);font-weight:600;font-size:12px;color:#4b4b5a}
+.in:focus{border-color:var(--red);box-shadow:0 0 0 3px #ff2d461a}
+.in.code{letter-spacing:5px;text-align:center}
+.okrow{display:flex;align-items:center;gap:7px;margin-top:7px;font-size:11px;font-weight:800;color:var(--green)}
+.warnrow{margin-top:7px;font-size:11px;font-weight:800;color:#ff7b8c}
+.row2{display:flex;gap:7px;margin-top:8px}
+.row2 .in{flex:1}
+.mpick{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-top:8px;padding-bottom:3px}
+.mpick::-webkit-scrollbar{display:none}
+.mchip{flex-shrink:0;border:1px solid var(--line2);background:#14141c;color:var(--muted);border-radius:20px;padding:8px 13px;font-size:10px;font-weight:800;white-space:nowrap}
+.mchip.on{border-color:#ff2d4688;background:#1c1015;color:#ffb3bd}
+.mirror{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:10.5px;font-weight:700;color:var(--muted);
+background:#08080d;border:1px dashed var(--line2);border-radius:10px;padding:9px 11px}
+.mirror b{font-family:var(--display);font-size:12.5px;color:var(--green)}
+.dlist{display:grid;gap:8px}
+.dcard{background:#0f0f16;border:1px solid var(--line);border-radius:13px;padding:11px}
+.dcard.in{border-color:#1f5c46;background:#0a1a14}
+.dcard.cus{border-color:#5c3a22;background:#1a1208}
+.dtop{display:flex;align-items:center;gap:6px;font-size:10.5px;color:var(--muted);font-weight:700}
+.dtop b{color:#e6e6ef;font-size:11.5px}
+.tag{margin-left:auto;font-size:8px;font-weight:800;letter-spacing:.1em;padding:3px 8px;border-radius:20px;background:#1a1a22;color:var(--muted)}
+.tag.pend{background:#2a2413;color:#e8c07a}
+.tag.live{background:#0f2b22;color:var(--green)}
+.tag.pr{background:#3a2418;color:#e0a97a}
+.tag.no{background:#2c1017;color:var(--red2)}
+.dmatch{font-size:10px;color:var(--dim);font-weight:700;margin-top:6px}
+.dmid{display:flex;align-items:center;gap:7px;margin-top:8px;font-size:11px;font-weight:700;flex-wrap:wrap}
+.side{font-size:9.5px;font-weight:800;padding:3px 9px;border-radius:20px;background:#1c1015;color:#ffb3bd}
+.side.b{background:#2c1017;color:#ff8a98}
+.pot{margin-left:auto;font-family:var(--display);font-weight:800;color:var(--green);font-size:12.5px}
+.dacts{display:flex;gap:6px;margin-top:9px}
+.dacts button{flex:1;border:0;border-radius:9px;padding:9px;font-size:10.5px;font-weight:800}
+.acc{background:linear-gradient(135deg,#0f8f57,#28d17c);color:#04140d}
+.dec{background:#14141c;border:1px solid var(--line2)!important;color:var(--muted)}
+.empty{background:#0c0c12;border:1px dashed var(--line2);border-radius:13px;padding:17px;text-align:center;font-size:11px;color:var(--dim);line-height:1.7}
+
+/* contest feed */
+.feed{display:grid;gap:8px}
+.fitem{display:flex;align-items:center;gap:10px;background:#0f0f16;border:1px solid var(--line);border-radius:13px;padding:11px}
+.fava{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;flex-shrink:0;
+font-family:var(--display);font-size:12px;font-weight:800;color:#fff;background:var(--grad)}
+.fmain{flex:1;min-width:0}
+.fmain b{display:block;font-size:12px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fmain small{display:block;font-size:10px;color:var(--dim);margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.famt{text-align:right;flex-shrink:0}
+.famt b{display:block;font-family:var(--display);font-size:12.5px;color:var(--gold)}
+.famt small{display:block;font-size:8px;letter-spacing:.1em;font-weight:800;color:var(--dim);margin-top:3px}
+
+/* profile */
+.pcard{position:relative;overflow:hidden;border-radius:20px;padding:22px;margin-top:16px;text-align:center;
+background:linear-gradient(150deg,#1a1015,#0c0c12 60%,#141008);border:1px solid var(--line)}
+.pcard:before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
+background:linear-gradient(150deg,#ff2d4655,#fff0 50%,#ffc86b33);
+-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.pava{width:74px;height:74px;border-radius:24px;margin:0 auto 12px;display:grid;place-items:center;
+font-family:var(--display);font-size:28px;font-weight:800;color:#fff;background:var(--grad);
+box-shadow:0 14px 32px -14px #ff2d4699}
+.pname{font-family:var(--display);font-size:17px;font-weight:800}
+.pid{font-family:var(--display);font-size:12px;letter-spacing:3px;color:var(--gold);font-weight:800;margin-top:6px}
+.pmail{font-size:10.5px;color:var(--dim);margin-top:7px;word-break:break-all}
+.pbal{margin-top:14px;padding:12px;border-radius:13px;background:#0a0a10;border:1px solid var(--line2)}
+.pbal small{display:block;font-size:8px;letter-spacing:.18em;color:var(--dim);font-weight:800}
+.pbal b{display:block;font-family:var(--display);font-size:25px;font-weight:800;color:var(--gold);margin-top:4px}
+.pbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.pbtns button{border:0;border-radius:11px;padding:12px;font-size:10.5px;font-weight:800;letter-spacing:.1em}
+.pdep{background:linear-gradient(135deg,#0f8f57,#28d17c);color:#04140d}
+.pwd{background:var(--grad);color:#fff}
+.panel{background:#0f0f16;border:1px solid var(--line);border-radius:15px;margin-top:11px;overflow:hidden}
+.prow{display:flex;justify-content:space-between;gap:12px;padding:13px 15px;border-bottom:1px solid var(--line);font-size:12px}
+.prow:last-child{border:0}
+.prow span:first-child{color:var(--muted);font-weight:600}
+.prow span:last-child{font-weight:800;text-align:right}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:12px}
+.stats div{background:#0f0f16;border:1px solid var(--line);border-radius:12px;padding:12px 6px;text-align:center}
+.stats b{display:block;font-family:var(--display);font-size:15px;font-weight:800;color:var(--red2)}
+.stats small{display:block;font-size:8px;color:var(--dim);margin-top:4px;letter-spacing:.1em;font-weight:800}
+
+/* footer */
+.foot{margin:28px -14px 0;padding:22px 18px 18px;background:#000;border-top:1px solid #1b1b24;border-radius:22px 22px 0 0}
+.foot-brand{display:flex;align-items:center;gap:9px}
+.foot-logo{width:28px;height:28px;border-radius:9px;object-fit:cover;border:1px solid #ffffff1a}
+.foot-word{font-family:var(--display);font-size:13px;font-weight:800;letter-spacing:.2em;color:#e6e6ef}
+.foot-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.foot-chips button{background:#14141c;border:1px solid var(--line2);border-radius:20px;padding:8px 12px;font-size:9.5px;font-weight:800;letter-spacing:.08em;color:var(--muted)}
+.foot-chips button:active{border-color:var(--red);color:var(--red2)}
+.foot-line{height:1px;background:#1b1b24;margin:14px 0 11px}
+.foot-bot{display:flex;align-items:center;justify-content:space-between;font-size:9px;color:#4b4b5a;letter-spacing:.1em;font-weight:700}
+.foot-dots{display:flex;gap:4px}
+.foot-dots i{width:4px;height:4px;border-radius:50%;background:#33333f}
+
+/* nav */
+.nav{height:66px;flex-shrink:0;display:flex;align-items:center;justify-content:space-around;
+background:#000;border-top:1px solid #1b1b24;padding-bottom:env(safe-area-inset-bottom);z-index:20}
+.nav button{background:none;border:0;color:#4e4e5e;display:flex;flex-direction:column;align-items:center;gap:4px;
+font-size:8.5px;font-weight:800;letter-spacing:.06em;min-width:56px;position:relative;padding:6px 0}
+.nav svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:.2s}
+.nav button.active{color:var(--red)}
+.nav button.active svg{filter:drop-shadow(0 0 8px #ff2d4699);transform:translateY(-1px)}
+.nav button.active:before{content:"";position:absolute;top:0;width:22px;height:2px;border-radius:2px;background:var(--red);box-shadow:0 0 10px var(--red)}
+
+/* sheets */
+.sbg{position:fixed;inset:0;background:#000000c4;backdrop-filter:blur(8px);z-index:70;opacity:0;pointer-events:none;transition:.26s}
+.sbg.show{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:71;max-height:88dvh;overflow-y:auto;scrollbar-width:none;
+background:#0d0d13;border-top:1px solid var(--line2);border-radius:24px 24px 0 0;padding:16px 16px 26px;
+transform:translateY(102%);transition:transform .36s cubic-bezier(.2,.9,.3,1);box-shadow:0 -24px 60px -26px #000}
+.sheet.show{transform:none}
+.sheet::-webkit-scrollbar{display:none}
+.grab{width:40px;height:4px;border-radius:4px;background:#2e2e3c;margin:0 auto 15px}
+.shead{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px}
+.shead strong{font-family:var(--display);font-size:15px;font-weight:800}
+.shead button{width:31px;height:31px;border-radius:10px;background:#14141c;border:1px solid var(--line2);color:var(--muted);font-size:15px;line-height:1}
+.dgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:11px}
+.dgrid button{background:#0f0f16;border:1px solid var(--line2);border-radius:11px;padding:12px 4px;
+font-family:var(--display);font-size:13px;font-weight:800;color:#e6e6ef}
+.dgrid button small{display:block;font-family:var(--font);font-size:8.5px;color:var(--dim);margin-top:3px;font-weight:700}
+.dgrid button.on{border-color:var(--green);background:#0a1a14;color:var(--green)}
+.plist{display:grid;gap:6px;margin-top:11px}
+.pitem{display:flex;align-items:center;gap:9px;background:#0f0f16;border:1px solid var(--line);border-radius:11px;padding:10px}
+.pitem .amt{font-family:var(--display);font-weight:800;font-size:12.5px;color:#e8c07a}
+.pitem .st{margin-left:auto;font-size:8px;font-weight:800;letter-spacing:.1em;padding:3px 8px;border-radius:20px;background:#2a2413;color:#e8c07a}
+.pitem .st.ok{background:#0f2b22;color:var(--green)}
+.pitem .st.no{background:#2c1017;color:var(--red2)}
+.back{display:inline-flex;align-items:center;gap:6px;margin:15px 0 2px;padding:8px 14px;border:1px solid var(--line2);
+background:#0f0f16;border-radius:20px;font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--muted)}
+.back:active{border-color:var(--red);color:var(--red2)}
+
+.toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%) translateY(10px);z-index:90;
+background:#1a1015f2;border:1px solid #ff2d4655;color:#fff;padding:11px 19px;border-radius:24px;
+font-size:12px;font-weight:600;max-width:88%;text-align:center;display:none;backdrop-filter:blur(12px)}
+.toast.show{display:block;animation:tin .28s cubic-bezier(.2,.9,.3,1) both}
+@keyframes tin{from{opacity:0;transform:translateX(-50%) translateY(16px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
+
+input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+input[type=number]{-moz-appearance:textfield}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.001s!important;animation-iteration-count:1!important}}
 </style>
 </head>
 <body>
 
-<header>
- <div class="logo">EMPIRE<span> CRICKET</span></div>
- <div class="header-actions">
-  <button class="icon-btn" onclick="showPage('notifications')">♧</button>
-  <div class="wallet" onclick="showPage('wallet')">🪙 <span id="walletHead">100</span></div>
- </div>
-</header>
+<!-- SPLASH -->
+<div id="splash" class="screen">
+  <div class="sp-ring"></div>
+  <img class="sp-logo" src="logo.jpg" alt="" onerror="this.style.display='none'">
+</div>
 
-<main>
-<section id="home" class="page active">
- <div class="hero">
-  <h2>WELCOME TO EMPIRE</h2>
-  <p>Play fantasy cricket. Build your winning team.</p>
-  <div class="hero-ball">🏏</div>
- </div>
- <div class="section-title">MATCHES</div>
- <div class="tabs" id="matchTabs">
-  <button class="tab active" onclick="filterMatches('All',this)">All</button>
-  <button class="tab" onclick="filterMatches('Live',this)">Live</button>
-  <button class="tab" onclick="filterMatches('Upcoming',this)">Upcoming</button>
-  <button class="tab" onclick="filterMatches('Completed',this)">Completed</button>
- </div>
- <div id="matchList"></div>
- <div class="section-title">MY FANTASY TEAMS</div>
- <div id="homeTeams"></div>
-</section>
-
-<section id="matches" class="page">
- <div class="section-title">All Matches</div>
- <div class="tabs">
-  <button class="tab active" onclick="filterMatches('All',this)">All</button>
-  <button class="tab" onclick="filterMatches('Live',this)">Live</button>
-  <button class="tab" onclick="filterMatches('Upcoming',this)">Upcoming</button>
-  <button class="tab" onclick="filterMatches('Completed',this)">Completed</button>
- </div>
- <div id="allMatchList"></div>
-</section>
-
-<section id="matchDetail" class="page">
- <button class="outline-btn" onclick="showPage('matches')">← Back</button>
- <div id="matchDetailContent"></div>
-</section>
-
-<section id="createTeam" class="page">
- <button class="outline-btn" onclick="showPage('matches')">← Back</button>
- <div class="section-title">Create Your Team</div>
- <div class="panel">
-  <div id="createMatchName" style="font-weight:bold"></div>
-  <div class="stat-grid" style="margin-top:13px">
-   <div class="stat"><strong id="selectedCount">0/11</strong><small>Players</small></div>
-   <div class="stat"><strong id="creditLeft">100</strong><small>Credits Left</small></div>
-   <div class="stat"><strong id="teamCount">0/7</strong><small>Max from one team</small></div>
+<!-- LOGIN -->
+<section id="login" class="screen">
+  <div class="lg-wrap">
+    <img class="lg-logo" src="logo.jpg" alt="" onerror="this.style.display='none'">
+    <div class="lg-word">EMPIRE</div>
+    <div class="lg-tag">Predict · Pool · Duel</div>
+    <div class="lg-form">
+      <button class="gbtn" onclick="googleLogin()"><span class="gmark">G</span> Continue with Google</button>
+      <button class="obtn" onclick="guestLogin()">Continue as Guest</button>
+      <button class="toggle-mail" onclick="toggleMail()">Use email instead</button>
+      <div class="mailbox hidden" id="mailbox">
+        <input class="inp" id="mailEmail" type="email" placeholder="Email address" autocomplete="email">
+        <input class="inp" id="mailPass" type="password" placeholder="Password (min 6 chars)" autocomplete="current-password">
+        <button class="obtn" onclick="mailLogin()">Sign in / Create account</button>
+      </div>
+      <div class="lg-err" id="lgErr"></div>
+    </div>
+    <div class="lg-note">By continuing you agree to the Terms &amp; Privacy Policy.<br>Demo platform · points only</div>
   </div>
-  <div class="progress"><div id="teamProgress" style="width:0%"></div></div>
-  <div class="muted">Select 11 players. Maximum 7 players from one team.</div>
- </div>
- <div class="tabs" id="roleTabs">
-  <button class="tab active" onclick="filterPlayers('ALL',this)">All</button>
-  <button class="tab" onclick="filterPlayers('WK',this)">WK</button>
-  <button class="tab" onclick="filterPlayers('BAT',this)">BAT</button>
-  <button class="tab" onclick="filterPlayers('AR',this)">AR</button>
-  <button class="tab" onclick="filterPlayers('BOWL',this)">BOWL</button>
- </div>
- <div class="panel" id="playerList"></div>
- <div class="panel">
-  <div class="section-title">Choose Captain</div>
-  <div id="captainSelect"></div>
-  <div class="section-title">Choose Vice Captain</div>
-  <div id="viceSelect"></div>
- </div>
- <button class="red-btn full" onclick="saveTeam()">SAVE TEAM</button>
 </section>
 
-<section id="contests" class="page">
- <div class="section-title">Available Contests</div>
- <div class="panel">
-  <span class="badge">PRACTICE</span>
-  <h2>Free Practice Contest</h2>
-  <div class="field-row"><span>Entry</span><b>Free</b></div>
-  <div class="field-row"><span>Prize</span><b>Practice Points</b></div>
-  <div class="field-row"><span>Spots</span><b>100</b></div>
-  <button class="red-btn full" onclick="joinPractice()">JOIN PRACTICE</button>
- </div>
- <div class="panel">
-  <h3>Head to Head</h3>
-  <p class="muted">Practice contest format – no cash entry.</p>
-  <button class="outline-btn" onclick="joinPractice()">Join Practice</button>
- </div>
+<!-- APP -->
+<section id="app" class="screen">
+  <header class="hdr">
+    <div class="hdr-brand">
+      <img class="hdr-logo" src="logo.jpg" alt="" onerror="this.style.display='none'">
+      <div class="hdr-word">EMPIRE</div>
+    </div>
+    <div class="chip-pts" onclick="go('profile')"><i></i><span id="headPts">0</span></div>
+  </header>
+  <main id="content"></main>
+  <nav class="nav">
+    <button data-nav="home" onclick="go('home')"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/></svg>HOME</button>
+    <button data-nav="matches" onclick="go('matches')"><svg viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M6 20V8l6-4 6 4v12"/><path d="M10 20v-5h4v5"/></svg>MATCHES</button>
+    <button data-nav="duel" onclick="go('duel')"><svg viewBox="0 0 24 24"><circle cx="8.5" cy="8" r="3.1"/><path d="M2.6 19.6a5.9 5.9 0 0 1 11.8 0"/><path d="M16.6 6.4v5.2M19.2 9H14"/></svg>DUEL</button>
+    <button data-nav="contest" onclick="go('contest')"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/></svg>CONTEST</button>
+    <button data-nav="profile" onclick="go('profile')"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg>PROFILE</button>
+  </nav>
 </section>
 
-<section id="myTeams" class="page">
- <div class="section-title">My Teams</div>
- <div id="teamList"></div>
-</section>
+<div class="sbg" id="sbg" onclick="closeSheet()"></div>
+<div class="sheet" id="sheet">
+  <div class="grab"></div>
+  <div class="shead"><strong id="sTitle">—</strong><button onclick="closeSheet()">×</button></div>
+  <div id="sBody"></div>
+</div>
+<div id="toast" class="toast"></div>
 
-<section id="leaderboard" class="page">
- <div class="section-title">Leaderboard</div>
- <div class="panel">
-  <div class="field-row"><b>Rank</b><b>Player</b><b>Points</b></div>
-  <div class="field-row"><span>1</span><b>EMPIRE Champion</b><b>125</b></div>
-  <div class="field-row"><span>2</span><b>Cricket Star</b><b>110</b></div>
-  <div class="field-row"><span>3</span><b>You</b><b id="myRankPoints">0</b></div>
- </div>
- <p class="muted">Demo leaderboard. Live points require verified match scoring.</p>
-</section>
-
-<section id="wallet" class="page">
- <div class="section-title">My Points Wallet</div>
- <div class="hero">
-  <p>Available Practice Points</p>
-  <h2><span id="walletBalance">100</span> Points</h2>
-  <p>Demo points only. No cash value.</p>
- </div>
- <div class="panel">
-  <h3>Transaction History</h3>
-  <div id="transactions"></div>
- </div>
-</section>
-
-<section id="profile" class="page">
- <div class="section-title">My Profile</div>
- <div class="panel" style="text-align:center;padding:25px">
-  <div class="avatar" style="width:65px;height:65px;margin:auto;font-size:22px">E</div>
-  <h3>EMPIRE Player</h3>
-  <p class="muted">Fantasy Cricket Member</p>
- </div>
- <div class="panel">
-  <div class="field-row"><span>My Teams</span><b id="profileTeams">0</b></div>
-  <div class="field-row"><span>Practice Points</span><b id="profilePoints">100</b></div>
-  <div class="field-row"><span>Account</span><b>Demo</b></div>
- </div>
- <button class="outline-btn full" onclick="resetDemo()">Reset Demo Data</button>
-</section>
-
-<section id="notifications" class="page">
- <div class="section-title">Notifications</div>
- <div class="panel">Welcome to EMPIRE Cricket!</div>
-</section>
-</main>
-
-<nav class="bottom-nav">
- <button class="nav-item active" onclick="showPage('home',this)"><b>⌂</b>Home</button>
- <button class="nav-item" onclick="showPage('matches',this)"><b>🏏</b>Matches</button>
- <button class="nav-item" onclick="showPage('myTeams',this)"><b>👥</b>My Teams</button>
- <button class="nav-item" onclick="showPage('contests',this)"><b>🏆</b>Contests</button>
- <button class="nav-item" onclick="showPage('profile',this)"><b>◉</b>Profile</button>
-</nav>
-
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script>
-const defaultMatches=[
- {id:1,a:"IND",b:"AUS",name:"India vs Australia",series:"International T20",status:"Live",time:"LIVE NOW",scoreA:"142/4",scoreB:"--"},
- {id:2,a:"RCB",b:"CSK",name:"RCB vs CSK",series:"T20 League",status:"Upcoming",time:"Today • 7:30 PM"},
- {id:3,a:"ENG",b:"PAK",name:"England vs Pakistan",series:"International ODI",status:"Upcoming",time:"Tomorrow • 2:00 PM"},
- {id:4,a:"MI",b:"KKR",name:"MI vs KKR",series:"T20 League",status:"Completed",time:"Match completed"}
-];
-const players=[
- ["WK","Rishabh Pant","IND",9.0],["WK","Alex Carey","AUS",8.5],
- ["BAT","Virat Kohli","IND",10],["BAT","Rohit Sharma","IND",9.5],
- ["BAT","Suryakumar Yadav","IND",9],["BAT","Travis Head","AUS",9],
- ["BAT","Steve Smith","AUS",8.5],["AR","Hardik Pandya","IND",9],
- ["AR","Ravindra Jadeja","IND",9],["AR","Glenn Maxwell","AUS",9],
- ["BOWL","Jasprit Bumrah","IND",9],["BOWL","Mohammed Siraj","IND",8.5],
- ["BOWL","Kuldeep Yadav","IND",8.5],["BOWL","Pat Cummins","AUS",9],
- ["BOWL","Mitchell Starc","AUS",9],["BOWL","Adam Zampa","AUS",8]
-].map((p,i)=>({id:i+1,role:p[0],name:p[1],team:p[2],credit:p[3]}));
+const firebaseConfig={apiKey:"AIzaSyDG2SH7_94bGuDDl13tYZ7vvlx3UDqb_O8",authDomain:"empire-aef49.firebaseapp.com",projectId:"empire-aef49",storageBucket:"empire-aef49.firebasestorage.app",messagingSenderId:"457423116847",appId:"1:457423116847:web:091748f50dc6b5a20104da"};
+firebase.initializeApp(firebaseConfig);
+const auth=firebase.auth(), db=firebase.firestore();
 
-let state=JSON.parse(localStorage.getItem("empire_demo")||"null")||{
- wallet:100,teams:[],transactions:[{text:"Welcome bonus",amount:100}]
-};
-let currentMatch=defaultMatches[0],selected=[],captain=null,vice=null;
-let playerFilter="ALL";
+let user=null,myId="----",pts=0,myName="Player",page="home";
+let matches=[],mUnsub=null,tick=null,openId=null,openData=null,poolData={A:0,B:0},pUnsub=null,pTick=null;
+let pick=null,stake=100,duelMode="standard",duelPick=null,duelFriend=null,duelPrice=1.8,duelStake=100;
+let dUA=null,dUB=null,duelRows=[],feedUnsub=null,depAmt=100,wdAmt=100;
+const BET={margin:.06,min:10,max:5000,fill:2000,cashFee:.10,duelFee:.02},PRICE={min:1.05,max:10};
 
-function persist(){
- localStorage.setItem("empire_demo",JSON.stringify(state));
- updateWallet();
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const clamp=(n,a,b)=>Math.min(Math.max(n,a),b);
+const num=n=>Number(n||0).toLocaleString("en-IN");
+const ini=s=>String(s||"?").trim().split(/\s+/).map(w=>w[0]).join("").slice(0,2).toUpperCase();
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("show"),2500)}
+
+/* ===== AUTH ===== */
+function toggleMail(){$("mailbox").classList.toggle("hidden")}
+function err(m){$("lgErr").textContent=m||""}
+
+async function newId(){
+  for(let i=0;i<15;i++){
+    const id=String(Math.floor(1000+Math.random()*9000));
+    const q=await db.collection("users").where("empireId","==",id).limit(1).get();
+    if(q.empty)return id;
+  }
+  return String(Math.floor(1000+Math.random()*9000));
 }
-function updateWallet(){
- ["walletHead","walletBalance","profilePoints"].forEach(id=>{
-  document.getElementById(id).textContent=state.wallet;
- });
- document.getElementById("profileTeams").textContent=state.teams.length;
- document.getElementById("teamCount").textContent="0/7";
- renderTransactions();
+async function loadProfile(u){
+  user=u;
+  const ref=db.collection("users").doc(u.uid);
+  const s=await ref.get();
+  if(!s.exists)await ref.set({uid:u.uid,empireId:await newId(),email:u.email||"",displayName:u.displayName||(u.email?u.email.split("@")[0]:"Guest"),points:0,createdAt:firebase.firestore.FieldValue.serverTimestamp()});
+  let f=await ref.get(),d=f.data();
+  if(!/^\d{4}$/.test(d.empireId||"")){await ref.update({empireId:await newId()});f=await ref.get();d=f.data()}
+  myId=d.empireId;pts=Number(d.points||0);myName=d.displayName||"Player";
+  paintPts();
 }
-function showPage(id,nav){
- document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
- document.getElementById(id).classList.add("active");
- document.querySelectorAll(".nav-item").forEach(n=>n.classList.remove("active"));
- if(nav)nav.classList.add("active");
- if(id==="home")renderMatches("home");
- if(id==="matches")renderMatches("all");
- if(id==="myTeams")renderTeams();
- updateWallet();
- window.scrollTo(0,0);
+function paintPts(){const h=$("headPts");if(h)h.textContent=num(pts)}
+
+auth.onAuthStateChanged(async u=>{
+  if(!u){user=null;return}
+  try{await loadProfile(u);await splashThenApp()}catch(e){console.error(e);showLogin()}
+});
+function showLogin(){
+  $("splash").classList.add("out");
+  $("app").classList.remove("active");
+  $("login").classList.add("active");
 }
-function matchCard(m){
- return `<div class="match-card">
- <div class="match-top"><span>${m.series}</span><span class="badge">${m.status}</span></div>
- <div class="teams">
- <div class="team"><div class="team-logo">${m.a}</div>${m.a}<div class="score">${m.scoreA||""}</div></div>
- <div class="vs">VS</div>
- <div class="team"><div class="team-logo">${m.b}</div>${m.b}<div class="score">${m.scoreB||""}</div></div>
- </div>
- <div class="match-bottom"><span>${m.time}</span>
- <button class="red-btn" onclick="openMatch(${m.id})">VIEW MATCH</button></div>
- </div>`;
+async function splashThenApp(){
+  $("login").classList.remove("active");
+  $("splash").classList.remove("out");
+  $("splash").classList.add("active");
+  await new Promise(r=>setTimeout(r,1500));
+  $("splash").classList.add("out");
+  $("app").classList.add("active");
+  go("home",false);
 }
-function renderMatches(target){
- const html=defaultMatches.map(matchCard).join("");
- document.getElementById("matchList").innerHTML=html;
- document.getElementById("allMatchList").innerHTML=html;
- renderHomeTeams();
+async function googleLogin(){
+  err("");
+  try{await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());localStorage.setItem("empireOn","1")}
+  catch(e){err(e.code==="auth/unauthorized-domain"?"Add this domain in Firebase Auth settings":e.message)}
 }
-function filterMatches(status,btn){
- document.querySelectorAll("#matchTabs .tab,#matches .tabs .tab").forEach(x=>x.classList.remove("active"));
- if(btn)btn.classList.add("active");
- const list=status==="All"?defaultMatches:defaultMatches.filter(m=>m.status===status);
- const html=list.length?list.map(matchCard).join(""):'<div class="empty">No matches available</div>';
- document.getElementById("matchList").innerHTML=html;
- document.getElementById("allMatchList").innerHTML=html;
+async function guestLogin(){
+  err("");
+  try{await auth.signInAnonymously();localStorage.setItem("empireOn","1")}
+  catch(e){err(e.message)}
 }
-function openMatch(id){
- currentMatch=defaultMatches.find(m=>m.id===id);
- document.getElementById("matchDetailContent").innerHTML=`
- <div class="hero" style="margin-top:15px">
- <p>${currentMatch.series}</p><h2>${currentMatch.a} vs ${currentMatch.b}</h2>
- <p>${currentMatch.time}</p></div>
- <div class="tabs">
- <button class="tab active">Overview</button><button class="tab" onclick="alert('Live commentary API pending')">Commentary</button>
- <button class="tab" onclick="alert('Scorecard API pending')">Scorecard</button>
- <button class="tab" onclick="alert('Stats API pending')">Stats</button>
- <button class="tab" onclick="alert('Match information API pending')">Info</button></div>
- <div class="panel"><h3>Match Centre</h3><p>${currentMatch.a} vs ${currentMatch.b}</p>
- <p class="muted">Live data will appear after Sportmonks API backend connection.</p></div>
- <button class="red-btn full" onclick="startTeam()">CREATE FANTASY TEAM</button>
- <button class="outline-btn full" style="margin-top:10px" onclick="showPage('contests')">VIEW PRACTICE CONTESTS</button>`;
- showPage("matchDetail");
+async function mailLogin(){
+  err("");
+  const em=$("mailEmail").value.trim(), pw=$("mailPass").value;
+  if(!em||!pw)return err("Enter email and password");
+  if(pw.length<6)return err("Password min 6 characters");
+  try{
+    try{await auth.signInWithEmailAndPassword(em,pw)}
+    catch(e){
+      if(e.code==="auth/user-not-found"||e.code==="auth/invalid-credential")await auth.createUserWithEmailAndPassword(em,pw);
+      else throw e;
+    }
+    localStorage.setItem("empireOn","1");
+  }catch(e){err(e.message)}
 }
-function startTeam(){
- selected=[];captain=null;vice=null;
- document.getElementById("createMatchName").textContent=currentMatch.name;
- renderPlayers();showPage("createTeam");
+function signOut(){auth.signOut().then(()=>{localStorage.clear();location.reload()})}
+
+async function addPts(d,desc){
+  pts=Math.max(0,pts+d);paintPts();
+  const ref=db.collection("users").doc(user.uid);
+  await ref.update({points:firebase.firestore.FieldValue.increment(d)});
+  await ref.collection("tx").add({desc,amount:d,at:firebase.firestore.FieldValue.serverTimestamp()});
 }
-function filterPlayers(role,btn){
- playerFilter=role;
- document.querySelectorAll("#roleTabs .tab").forEach(x=>x.classList.remove("active"));
- btn.classList.add("active");renderPlayers();
+async function addPtsTo(uid,d,desc){
+  if(!uid)return;
+  const ref=db.collection("users").doc(uid);
+  await ref.update({points:firebase.firestore.FieldValue.increment(d)});
+  await ref.collection("tx").add({desc,amount:d,at:firebase.firestore.FieldValue.serverTimestamp()});
 }
-function renderPlayers(){
- const list=playerFilter==="ALL"?players:players.filter(p=>p.role===playerFilter);
- document.getElementById("playerList").innerHTML=list.map(p=>{
- const yes=selected.some(x=>x.id===p.id);
- return `<div class="player-row">
- <div class="avatar">${p.team}</div>
- <div class="player-info"><strong>${p.name}</strong><small>${p.role} • ${p.team}</small></div>
- <div class="player-points">${p.credit}<small style="display:block">Credits</small></div>
- <button class="add-player ${yes?'selected':''}" onclick="togglePlayer(${p.id})">${yes?'✓':'+'}</button>
- </div>`;
- }).join("");
- document.getElementById("selectedCount").textContent=selected.length+"/11";
- let credits=selected.reduce((s,p)=>s+p.credit,0);
- document.getElementById("creditLeft").textContent=(100-credits).toFixed(1);
- document.getElementById("teamProgress").style.width=(selected.length/11*100)+"%";
- const capOptions=selected.map(p=>`<option value="${p.id}">${p.name}</option>`).join("");
- document.getElementById("captainSelect").innerHTML=`<select class="full" onchange="captain=Number(this.value)"><option value="">Select Captain</option>${capOptions}</select>`;
- document.getElementById("viceSelect").innerHTML=`<select class="full" onchange="vice=Number(this.value)"><option value="">Select Vice Captain</option>${capOptions}</select>`;
+
+/* ===== NAV ===== */
+function go(p,push=true){
+  killAll();page=p;
+  if(push)history.pushState({page:p},"","#"+p);
+  document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.nav===p||(p==="bet"&&b.dataset.nav==="matches")));
+  $("content").scrollTop=0;
+  if(p==="home")renderHome();
+  else if(p==="matches")renderMatches();
+  else if(p==="bet")renderBet();
+  else if(p==="duel")renderDuel();
+  else if(p==="contest")renderContest();
+  else if(p==="profile")renderProfile();
+  else if(p==="history")renderHistory();
+  else if(p==="wallet")renderWallet();
+  localStorage.setItem("empNav",JSON.stringify({page:p}));
 }
-function togglePlayer(id){
- const p=players.find(x=>x.id===id);
- const index=selected.findIndex(x=>x.id===id);
- if(index>=0){selected.splice(index,1);if(captain===id)captain=null;if(vice===id)vice=null;}
- else{
-  if(selected.length>=11)return alert("Maximum 11 players allowed");
-  if(selected.reduce((s,x)=>s+x.credit,0)+p.credit>100)return alert("Credit limit exceeded");
-  if(selected.filter(x=>x.team===p.team).length>=7)return alert("Maximum 7 players from one team");
-  selected.push(p);
- }
- renderPlayers();
+function killAll(){
+  if(mUnsub){mUnsub();mUnsub=null}if(tick){clearInterval(tick);tick=null}
+  if(pUnsub){pUnsub();pUnsub=null}if(pTick){clearInterval(pTick);pTick=null}
+  if(dUA){dUA();dUA=null}if(dUB){dUB();dUB=null}
+  if(feedUnsub){feedUnsub();feedUnsub=null}
 }
-function saveTeam(){
- if(selected.length!==11)return alert("Select exactly 11 players");
- if(!captain||!vice||captain===vice)return alert("Choose different Captain and Vice Captain");
- state.teams.push({id:Date.now(),match:currentMatch.name,players:[...selected],captain,vice});
- persist();alert("Team saved successfully!");
- showPage("myTeams");
+window.addEventListener("popstate",()=>{let s;try{s=JSON.parse(localStorage.getItem("empNav")||"null")}catch(e){}go(s?.page||"home",false)});
+function openSheet(t,h){$("sTitle").textContent=t;$("sBody").innerHTML=h;$("sbg").classList.add("show");$("sheet").classList.add("show")}
+function closeSheet(){$("sbg").classList.remove("show");$("sheet").classList.remove("show")}
+
+/* ===== FOOTER ===== */
+function foot(){return `<footer class="foot">
+  <div class="foot-brand"><img class="foot-logo" src="logo.jpg" alt="" onerror="this.style.display='none'"><div class="foot-word">EMPIRE</div></div>
+  <div class="foot-chips">
+    <button onclick="go('home')">HOME</button>
+    <button onclick="go('matches')">MATCHES</button>
+    <button onclick="go('duel')">DUEL</button>
+    <button onclick="go('contest')">CONTEST</button>
+    <button onclick="go('wallet')">WALLET</button>
+    <button onclick="location.href='admin.html'">ADMIN</button>
+  </div>
+  <div class="foot-line"></div>
+  <div class="foot-bot"><span>© 2026 EMPIRE · DEMO</span><span class="foot-dots"><i></i><i></i><i></i></span></div>
+</footer>`}
+
+/* ===== MATCH DATA ===== */
+function subscribeMatches(){
+  if(mUnsub)mUnsub();
+  mUnsub=db.collection("contests").onSnapshot(async s=>{
+    matches=s.docs.map(d=>({id:d.id,...d.data()}));
+    if(!matches.length&&!localStorage.getItem("empireSeeded")){localStorage.setItem("empireSeeded","1");await seed();return}
+    matches.sort((a,b)=>(a.closesAt||0)-(b.closesAt||0));
+    if(page==="home")paintHomeList();if(page==="matches")paintMatchList();
+  },()=>{});
+  if(tick)clearInterval(tick);tick=setInterval(paintTimers,1000);
 }
-function renderTeams(){
- const el=document.getElementById("teamList");
- if(!state.teams.length){el.innerHTML='<div class="empty">No teams created yet.<br>Create your first fantasy team.</div>';return;}
- el.innerHTML=state.teams.map((t,i)=>`<div class="panel">
- <b>Team ${i+1}</b><p class="muted">${t.match}</p>
- <div class="field-row"><span>Players</span><b>${t.players.length}/11</b></div>
- <div class="field-row"><span>Captain</span><b>${t.players.find(p=>p.id===t.captain)?.name||"-"}</b></div>
- <div class="field-row"><span>Vice Captain</span><b>${t.players.find(p=>p.id===t.vice)?.name||"-"}</b></div>
- <button class="outline-btn" onclick="viewTeam(${t.id})">View Team</button>
- </div>`).join("");
+function paintTimers(){document.querySelectorAll("[data-left]").forEach(el=>{
+  const t=Number(el.dataset.left)-Date.now();el.textContent=t>0?"closes "+mmss(t):"closed"})}
+function mmss(ms){const s=Math.max(0,Math.floor(ms/1000));return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
+
+function cardHTML(c){
+  return `<article class="card" onclick="openBet('${c.id}')">
+    <div class="c-top"><span class="c-live"><i></i>OPEN</span><span style="margin-left:auto">${c.status==="locked"?"LOCKED":"MARKET"}</span></div>
+    <div class="c-title">${esc(c.title)}</div>
+    <div class="c-teams">
+      <div class="c-team"><div class="c-badge">${esc(ini(c.a))}</div><div class="c-name">${esc(c.a)}</div></div>
+      <div class="c-vs">VS</div>
+      <div class="c-team b"><div class="c-badge">${esc(ini(c.b))}</div><div class="c-name">${esc(c.b)}</div></div>
+    </div>
+    <div class="c-foot"><span class="c-timer" data-left="${c.closesAt||0}">${c.closesAt&&c.closesAt>Date.now()?"closes "+mmss(c.closesAt-Date.now()):"closed"}</span>
+    <span class="c-go">BET NOW →</span></div>
+  </article>`;
 }
-function viewTeam(id){
- const t=state.teams.find(x=>x.id===id);
- alert(t.players.map(p=>p.name+" ("+p.role+")"+(p.id===t.captain?" - C":p.id===t.vice?" - VC":"")).join("\n"));
+
+function renderHome(){
+  $("content").innerHTML=`<div class="ctx">
+    <div class="hero">
+      <h1>Bet the Empire</h1>
+      <p>Admin-posted markets, live pools, instant payouts. Pick a side and stake your points.</p>
+      <div class="hero-btns"><button class="hb1" onclick="go('matches')">ALL MATCHES</button><button class="hb2" onclick="go('duel')">DUEL A FRIEND</button></div>
+    </div>
+    <div class="sec">LIVE MARKETS<i></i></div>
+    <div id="homeList"><div class="empty">Loading…</div></div>
+    ${foot()}
+  </div>`;
+  subscribeMatches();paintHomeList();
 }
-function renderHomeTeams(){
- const el=document.getElementById("homeTeams");
- el.innerHTML=state.teams.length?state.teams.map((t,i)=>`<div class="panel"><b>Team ${i+1}</b><p class="muted">${t.match}</p></div>`).join(""):'<div class="empty">Your created teams will appear here.</div>';
+function paintHomeList(){
+  const b=$("homeList");if(!b)return;
+  const open=matches.filter(c=>c.status!=="settled").slice(0,6);
+  b.innerHTML=open.length?open.map(cardHTML).join(""):`<div class="empty">No markets posted yet. Admin will add matches soon.</div>`;
 }
-function joinPractice(){
- if(!state.teams.length)return alert("Create a fantasy team first");
- alert("Joined free practice demo contest!");
+
+function renderMatches(){
+  $("content").innerHTML=`<div class="ctx">
+    <div class="sec" style="margin-top:20px">TODAY &amp; UPCOMING<i></i></div>
+    <div id="mList"><div class="empty">Loading…</div></div>
+    ${foot()}
+  </div>`;
+  subscribeMatches();paintMatchList();
 }
-function renderTransactions(){
- const el=document.getElementById("transactions");
- if(!el)return;
- el.innerHTML=state.transactions.map(t=>`<div class="field-row"><span>${t.text}</span><b>+${t.amount}</b></div>`).join("");
+function paintMatchList(){
+  const b=$("mList");if(!b)return;
+  const open=matches.filter(c=>c.status!=="settled");
+  b.innerHTML=open.length?open.map(cardHTML).join(""):`<div class="empty">No open matches right now.</div>`;
 }
-function resetDemo(){
- if(!confirm("Reset all local demo data?"))return;
- localStorage.removeItem("empire_demo");location.reload();
+
+/* ===== BET ===== */
+function openBet(id){
+  const c=matches.find(x=>x.id===id);if(!c)return toast("Not found");
+  openId=id;openData=c;pick=null;go("bet");
 }
-renderMatches("home");updateWallet();
+function renderBet(){
+  const c=openData;if(!c)return go("matches");
+  $("content").innerHTML=`<div class="ctx">
+    <button class="back" onclick="go('matches')">← Matches</button>
+    <div class="c-title" style="margin-top:14px;font-size:18px">${esc(c.title)}</div>
+    <div class="note" style="margin-top:6px">Odds move with the pool and lock when you bet.</div>
+    <div class="tiles">
+      <div class="tile" id="tA" onclick="pickSide('A')"><div class="c-badge">${esc(ini(c.a))}</div><strong>${esc(c.a)}</strong><div class="odds" id="oA">—</div></div>
+      <div class="tile" id="tB" onclick="pickSide('B')"><div class="c-badge">${esc(ini(c.b))}</div><strong>${esc(c.b)}</strong><div class="odds" id="oB">—</div></div>
+    </div>
+    <div class="pool"><span>Pool <b id="poolT">0</b> pts <span class="tagf" id="autoTag">AUTO ${num(BET.fill)}</span></span><span id="stateT">—</span></div>
+    <div class="stk">
+      <div class="stk-top"><span>Stake</span><span>Return <b id="retT">—</b></span></div>
+      <div class="stk-line">
+        <input class="stk-in" id="stakeIn" type="number" value="${stake}" min="${BET.min}" step="10" oninput="stake=Number(this.value)||0;paintSlip()">
+        <div class="quick"><button onclick="bump(50)">+50</button><button onclick="bump(100)">+100</button><button onclick="bump(500)">+500</button></div>
+      </div>
+    </div>
+    <button class="cta" id="placeBtn" onclick="placeBet()">PLACE BET</button>
+    <p class="note">Points are held from your balance. Cash out any time before settlement.</p>
+    <div class="sec">YOUR SLIPS<i></i></div>
+    <div id="mySlips"><div class="empty">Loading…</div></div>
+    <div class="row2" style="margin-top:13px">
+      <button class="dec" style="border-radius:11px;padding:11px;font-size:11px;font-weight:800" onclick="go('history')">BET HISTORY</button>
+      <button class="dec" style="border-radius:11px;padding:11px;font-size:11px;font-weight:800" onclick="duelFor('${c.id}')">DUEL A FRIEND</button>
+    </div>
+    ${foot()}
+  </div>`;
+  loadPool();subscribePool();loadSlips();
+}
+function pickSide(s){pick=s;$("tA").classList.toggle("on",s==="A");$("tB").classList.toggle("on",s==="B");paintSlip()}
+function bump(v){stake=Math.round(stake)+v;$("stakeIn").value=stake;paintSlip()}
+function totals(){const a=Number(poolData.A||0),b=Number(poolData.B||0),real=a+b,fill=Math.max(0,BET.fill-real);return {a:a+fill/2,b:b+fill/2,real,fill}}
+function oddsOf(s){const t=totals();return clamp((t.a+t.b)*(1-BET.margin)/(s==="A"?t.a:t.b),1.01,25)}
+function isOpen(){if(!openData)return false;if(openData.status==="locked"||openData.status==="settled")return false;if(openData.closesAt&&Date.now()>openData.closesAt)return false;return true}
+function paintSlip(){
+  const r=$("retT");if(r)r.textContent=pick?"+"+Math.round(stake*oddsOf(pick))+" pts":"—";
+  const b=$("placeBtn");if(b){const o=isOpen();b.disabled=!o;b.textContent=!o?"MARKET CLOSED":(pick?"PLACE BET • "+oddsOf(pick).toFixed(2):"PLACE BET")}
+}
+function paintPool(){
+  if($("oA"))$("oA").textContent=oddsOf("A").toFixed(2);
+  if($("oB"))$("oB").textContent=oddsOf("B").toFixed(2);
+  const t=totals();
+  if($("poolT"))$("poolT").textContent=Math.round(t.real+t.fill);
+  if($("autoTag"))$("autoTag").style.display=t.fill>0?"inline-block":"none";
+  if($("stateT"))$("stateT").textContent=!isOpen()?"closed":(openData?.closesAt?"closes "+mmss(openData.closesAt-Date.now()):"open");
+  paintSlip();
+}
+async function loadPool(){
+  try{const ref=db.collection("pools").doc(openId);const s=await ref.get();
+    if(!s.exists){await ref.set({A:0,B:0});poolData={A:0,B:0}}else poolData=s.data();paintPool()}catch(e){paintPool()}
+}
+function subscribePool(){
+  if(pUnsub)pUnsub();
+  pUnsub=db.collection("pools").doc(openId).onSnapshot(s=>{if(s.exists){poolData=s.data();paintPool();loadSlips()}},()=>{});
+  if(pTick)clearInterval(pTick);pTick=setInterval(paintPool,1000);
+}
+async function placeBet(){
+  if(!user)return toast("Sign in first");
+  if(!isOpen())return toast("Market closed");
+  if(!pick)return toast("Pick a team first");
+  const st=Math.round(stake);
+  if(!st||st<BET.min)return toast("Minimum "+BET.min+" points");
+  if(st>BET.max)return toast("Maximum "+BET.max+" points");
+  if(st>pts)return openDeposit("Not enough points");
+  const odds=oddsOf(pick),side=pick,team=side==="A"?openData.a:openData.b,cid=openId,cname=openData.a+" vs "+openData.b;
+  try{
+    await db.runTransaction(async tx=>{
+      const uRef=db.collection("users").doc(user.uid),pRef=db.collection("pools").doc(cid),cRef=db.collection("contests").doc(cid);
+      const uS=await tx.get(uRef),pS=await tx.get(pRef),cS=await tx.get(cRef);
+      if(Number(uS.data().points||0)<st)throw new Error("Not enough points");
+      const cd=cS.data();if(!cd||cd.status==="locked"||cd.status==="settled")throw new Error("Market closed");
+      const p=pS.exists?pS.data():{A:0,B:0};
+      tx.set(pRef,{A:(p.A||0)+(side==="A"?st:0),B:(p.B||0)+(side==="B"?st:0)},{merge:true});
+      tx.update(uRef,{points:firebase.firestore.FieldValue.increment(-st)});
+      tx.set(db.collection("bets").doc(),{uid:user.uid,empireId:myId,name:myName,contestId:cid,contestName:cname,side,teamName:team,stake:st,odds,status:"pending",createdAt:firebase.firestore.FieldValue.serverTimestamp()});
+    });
+    pts-=st;paintPts();pick=null;$("tA").classList.remove("on");$("tB").classList.remove("on");
+    toast("Bet placed at "+odds.toFixed(2));loadSlips();
+  }catch(e){toast(e.message||"Bet failed")}
+}
+async function loadSlips(){
+  const b=$("mySlips");if(!b||!user)return;
+  try{
+    const s=await db.collection("bets").where("contestId","==",openId).get();
+    const mine=s.docs.map(d=>({id:d.id,...d.data()})).filter(x=>x.uid===user.uid).sort((x,y)=>(y.createdAt?.seconds||0)-(x.createdAt?.seconds||0));
+    if(!mine.length){b.innerHTML=`<div class="empty">No slip on this market yet.</div>`;return}
+    b.innerHTML=mine.map(x=>`<div class="slip">
+      <div class="slip-top"><span class="slip-k">MATCH PICK</span><span class="pill ${x.status}">${x.status}</span></div>
+      <div class="slip-team">${esc(x.teamName)}</div>
+      <div class="slip-grid">
+        <div><small>STAKE</small><b>${x.stake}</b></div>
+        <div><small>ODDS</small><b>${Number(x.odds).toFixed(2)}</b></div>
+        <div><small>${x.status==="pending"?"TO RETURN":"PAID"}</small><b class="g">${x.status==="pending"?Math.round(x.stake*Number(x.odds)):(x.payout||"—")}</b></div>
+      </div>
+      ${x.status==="pending"?`<button class="slip-cash" onclick="cashOut('${x.id}')">CASH OUT</button>`:""}
+    </div>`).join("");
+  }catch(e){b.innerHTML=`<div class="empty">Cannot load slips.</div>`}
+}
+async function cashOut(id){
+  try{
+    await db.runTransaction(async tx=>{
+      const bRef=db.collection("bets").doc(id),pRef=db.collection("pools").doc(openId);
+      const bS=await tx.get(bRef),b=bS.data();
+      if(b.status!=="pending")throw new Error("Already settled");
+      const pay=Math.round(b.stake*oddsOf(b.side)*(1-BET.cashFee));
+      tx.update(bRef,{status:"cashed",payout:pay});
+      tx.set(pRef,{A:Math.max(0,(poolData.A||0)-(b.side==="A"?b.stake:0)),B:Math.max(0,(poolData.B||0)-(b.side==="B"?b.stake:0))},{merge:true});
+      tx.update(db.collection("users").doc(user.uid),{points:firebase.firestore.FieldValue.increment(pay)});
+    });
+    const s=await db.collection("bets").doc(id).get();
+    pts+=Number(s.data().payout||0);paintPts();toast("Cashed out");loadSlips();
+  }catch(e){toast(e.message||"Failed")}
+}
+
+/* ===== DUEL ===== */
+function duelFor(id){const c=matches.find(x=>x.id===id);if(c){openData=c;openId=id}go("duel")}
+function renderDuel(){
+  const list=matches.filter(c=>c.status!=="settled");
+  const sel=openData&&list.some(c=>c.id===openData.id)?openData:(list[0]||null);
+  if(sel){openData=sel;openId=sel.id}
+  $("content").innerHTML=`<div class="ctx">
+    <div class="sec" style="margin-top:20px">PRIVATE HEAD-TO-HEAD<i></i></div>
+    <div class="note" style="margin-top:0">Invite by EMPIRE ID. Equal stake, or set your own price and your friend stakes the mirror amount. Winner takes the pot minus 2%.</div>
+    <div class="seg">
+      <button id="segStd" class="${duelMode==="standard"?"on":""}" onclick="setMode('standard')">EQUAL STAKE</button>
+      <button id="segCus" class="${duelMode==="custom"?"on":""}" onclick="setMode('custom')">CUSTOM PRICE</button>
+    </div>
+    <div class="box">
+      <span class="lbl">MARKET</span>
+      <div class="mpick">${list.length?list.map(c=>`<button class="mchip ${sel&&c.id===sel.id?"on":""}" onclick="pickMarket('${c.id}')">${esc(c.a)} v ${esc(c.b)}</button>`).join(""):`<span style="font-size:11px;color:var(--dim)">No open markets</span>`}</div>
+      <span class="lbl" style="margin-top:12px">FRIEND ID</span>
+      <input class="in code" id="fid" inputmode="numeric" maxlength="4" placeholder="4-digit ID" oninput="findFriend()">
+      <div id="finfo"></div>
+      ${sel?`<span class="lbl" style="margin-top:12px">YOUR PICK</span>
+      <div class="tiles" style="margin-top:0;gap:7px">
+        <div class="tile" id="dA" onclick="dPick('A')" style="padding:13px 8px"><strong>${esc(sel.a)}</strong></div>
+        <div class="tile" id="dB" onclick="dPick('B')" style="padding:13px 8px"><strong>${esc(sel.b)}</strong></div>
+      </div>
+      <span class="lbl" style="margin-top:12px">${duelMode==="custom"?"YOUR PRICE / STAKE":"STAKE"}</span>
+      ${duelMode==="custom"?`<div class="row2">
+        <input class="in" id="dprice" type="number" value="${duelPrice}" min="${PRICE.min}" max="${PRICE.max}" step="0.05" oninput="duelPrice=Number(this.value)||1.05;paintMirror()">
+        <input class="in" id="dstake" type="number" value="${duelStake}" min="${BET.min}" step="10" oninput="duelStake=Number(this.value)||0;paintMirror()">
+      </div><div class="mirror" id="mirror"></div>`:`<div class="row2"><input class="in" id="dstake" type="number" value="${duelStake}" min="${BET.min}" step="10" oninput="duelStake=Number(this.value)||0"></div>`}
+      <button class="cta" style="margin-top:12px" onclick="createDuel()">SEND INVITE</button>
+      <p class="note" style="margin-bottom:0">Your stake is held until your friend answers. Decline = full refund.</p>`:``}
+    </div>
+    <div class="sec">MY DUELS<i></i></div>
+    <div class="dlist" id="dlist"><div class="empty">Loading duels…</div></div>
+    ${foot()}
+  </div>`;
+  paintMirror();subscribeDuels();
+}
+function setMode(m){duelMode=m;$("segStd").classList.toggle("on",m==="standard");$("segCus").classList.toggle("on",m==="custom");renderDuel()}
+function pickMarket(id){openId=id;openData=matches.find(c=>c.id===id);duelPick=null;renderDuel()}
+function dPick(s){duelPick=s;$("dA").classList.toggle("on",s==="A");$("dB").classList.toggle("on",s==="B")}
+function mirrorStake(){
+  if(duelMode==="standard")return Math.round(duelStake);
+  const p=clamp(Number(duelPrice)||1.05,PRICE.min,PRICE.max);
+  return Math.max(1,Math.round((Number(duelStake)||0)*(p-1)));
+}
+function paintMirror(){const m=$("mirror");if(m)m.innerHTML=`<span>Friend must stake</span><b>${mirrorStake()} pts</b>`}
+async function findFriend(){
+  const el=$("fid"),v=(el.value||"").replace(/\D/g,"").slice(0,4);el.value=v;
+  const b=$("finfo");duelFriend=null;
+  if(v.length<4){b.innerHTML="";return}
+  if(v===myId){b.innerHTML=`<div class="warnrow">That is your own ID</div>`;return}
+  b.innerHTML=`<div class="warnrow">Searching…</div>`;
+  try{
+    const q=await db.collection("users").where("empireId","==",v).limit(1).get();
+    if(q.empty){b.innerHTML=`<div class="warnrow">No player with that ID</div>`;return}
+    const d=q.docs[0];duelFriend={uid:d.id,id:v,name:d.data().displayName||"Player "+v};
+    b.innerHTML=`<div class="okrow">✓ ${esc(duelFriend.name)} · ID ${v}</div>`;
+  }catch(e){b.innerHTML=`<div class="warnrow">Lookup failed</div>`}
+}
+async function createDuel(){
+  if(!user)return toast("Sign in first");
+  const c=openData;if(!c)return toast("Pick a market");
+  if(!duelFriend)return toast("Enter a valid friend ID");
+  if(!duelPick)return toast("Pick a team");
+  const st=Math.round(duelStake);
+  if(!st||st<BET.min)return toast("Minimum "+BET.min+" points");
+  if(st>pts)return openDeposit("Not enough points");
+  let price=null,friendStake=st;
+  if(duelMode==="custom"){price=Math.round(clamp(Number(duelPrice)||1.05,PRICE.min,PRICE.max)*100)/100;friendStake=Math.max(1,Math.round(st*(price-1)))}
+  const f=duelFriend;
+  try{
+    await db.runTransaction(async tx=>{
+      const uRef=db.collection("users").doc(user.uid);const uS=await tx.get(uRef);
+      if(Number(uS.data().points||0)<st)throw new Error("Not enough points");
+      tx.update(uRef,{points:firebase.firestore.FieldValue.increment(-st)});
+      tx.set(db.collection("duels").doc(),{contestId:c.id,contestName:c.a+" vs "+c.b,fromUid:user.uid,fromId:myId,fromName:myName,toUid:f.uid,toId:f.id,toName:f.name,fromSide:duelPick,stake:st,customPrice:price,friendStake,mode:price?"custom":"standard",status:"pending",createdAt:firebase.firestore.FieldValue.serverTimestamp()});
+    });
+    pts-=st;paintPts();duelFriend=null;duelPick=null;toast("Invite sent to "+f.name);renderDuel();
+  }catch(e){toast(e.message||"Failed")}
+}
+function subscribeDuels(){
+  if(dUA)dUA();if(dUB)dUB();duelRows=[];
+  if(!user){paintDuels();return}
+  let a=[],b=[];
+  const merge=()=>{const m=new Map();[...a,...b].forEach(x=>m.set(x.id,x));duelRows=[...m.values()];paintDuels()};
+  dUA=db.collection("duels").where("fromUid","==",user.uid).onSnapshot(s=>{a=s.docs.map(d=>({id:d.id,...d.data()}));merge()},()=>{});
+  dUB=db.collection("duels").where("toUid","==",user.uid).onSnapshot(s=>{b=s.docs.map(d=>({id:d.id,...d.data()}));merge()},()=>{});
+}
+function paintDuels(){
+  const b=$("dlist");if(!b)return;
+  if(!user||!duelRows.length){b.innerHTML=`<div class="empty">No duels yet. Send an invite above.</div>`;return}
+  const me=user.uid,sn=(x,y)=>(y.createdAt?.seconds||0)-(x.createdAt?.seconds||0);
+  const inc=duelRows.filter(c=>c.toUid===me&&c.status==="pending").sort(sn);
+  const out=duelRows.filter(c=>c.fromUid===me&&c.status==="pending").sort(sn);
+  const act=duelRows.filter(c=>c.status==="accepted"&&(c.fromUid===me||c.toUid===me)).sort(sn);
+  const done=duelRows.filter(c=>["settled","declined","void"].includes(c.status)&&(c.fromUid===me||c.toUid===me)).sort(sn).slice(0,8);
+  let h="";
+  inc.forEach(c=>{const t=c.fromSide==="A"?(c.contestName||"").split(" vs ")[0]:(c.contestName||"").split(" vs ")[1]||"";
+    h+=`<div class="dcard in ${c.mode==="custom"?"cus":""}"><div class="dtop">From <b>${esc(c.fromName)}</b> · ${esc(c.fromId)}<span class="tag pend">INVITE</span></div>
+    <div class="dmatch">${esc(c.contestName)}</div>
+    <div class="dmid"><span class="side ${c.fromSide==="B"?"b":""}">${esc(t)}</span>${c.mode==="custom"?`<span class="tag pr">PRICE ${Number(c.customPrice).toFixed(2)}</span>`:""}<span class="pot">${c.friendStake} pts</span></div>
+    <div class="dacts"><button class="acc" onclick="acceptDuel('${c.id}')">ACCEPT · ${c.friendStake}</button><button class="dec" onclick="declineDuel('${c.id}')">Decline</button></div></div>`});
+  out.forEach(c=>{const t=c.fromSide==="A"?(c.contestName||"").split(" vs ")[0]:(c.contestName||"").split(" vs ")[1]||"";
+    h+=`<div class="dcard ${c.mode==="custom"?"cus":""}"><div class="dtop">To <b>${esc(c.toName)}</b> · ${esc(c.toId)}<span class="tag pend">WAITING</span></div>
+    <div class="dmatch">${esc(c.contestName)}</div>
+    <div class="dmid"><span class="side ${c.fromSide==="B"?"b":""}">${esc(t)}</span>${c.mode==="custom"?`<span class="tag pr">PRICE ${Number(c.customPrice).toFixed(2)}</span>`:""}<span class="pot">${c.stake} pts</span></div>
+    <div class="dacts"><button class="dec" onclick="cancelDuel('${c.id}')">Cancel &amp; refund</button></div></div>`});
+  act.forEach(c=>{const mine=c.fromUid===me,side=mine?c.fromSide:c.toSide;
+    const t=side==="A"?(c.contestName||"").split(" vs ")[0]:(c.contestName||"").split(" vs ")[1]||"";
+    h+=`<div class="dcard"><div class="dtop">vs <b>${esc(mine?c.toName:c.fromName)}</b><span class="tag live">ACCEPTED</span></div>
+    <div class="dmatch">${esc(c.contestName)}</div>
+    <div class="dmid"><span class="side ${side==="B"?"b":""}">${esc(t)}</span><span class="pot">pot ${Number(c.stake)+Number(c.friendStake)}</span></div></div>`});
+  done.forEach(c=>{const mine=c.fromUid===me,won=c.status==="settled"&&c.winnerUid===me;
+    const tg=c.status==="settled"?(won?"WON":"LOST"):(c.status==="void"?"VOID":"DECLINED");
+    h+=`<div class="dcard"><div class="dtop">vs <b>${esc(mine?c.toName:c.fromName)}</b><span class="tag ${won?"live":"no"}">${tg}</span></div>
+    <div class="dmatch">${esc(c.contestName)}</div><div class="dmid">${won?"+"+(c.payout||0)+" pts profit":" "+c.stake+" pts"}</div></div>`});
+  b.innerHTML=h;
+}
+async function acceptDuel(id){
+  if(!user)return;
+  try{
+    const pre=await db.collection("duels").doc(id).get();if(!pre.exists)return toast("Not found");
+    const d=pre.data();if(d.status!=="pending")return toast("Already answered");
+    const need=Number(d.friendStake||0);
+    await db.runTransaction(async tx=>{
+      const dRef=db.collection("duels").doc(id),uRef=db.collection("users").doc(user.uid);
+      const dS=await tx.get(dRef),uS=await tx.get(uRef);const c=dS.data();
+      if(!c||c.status!=="pending")throw new Error("No longer available");
+      if(Number(uS.data().points||0)<need)throw new Error("Not enough points");
+      tx.update(dRef,{status:"accepted",toUid:user.uid,toId:myId,toName:myName,toSide:c.fromSide==="A"?"B":"A"});
+      tx.update(uRef,{points:firebase.firestore.FieldValue.increment(-need)});
+    });
+    pts-=need;paintPts();toast("Duel accepted · "+need+" held");
+  }catch(e){toast(e.message||"Failed")}
+}
+async function declineDuel(id){
+  try{const s=await db.collection("duels").doc(id).get();if(!s.exists)return;const c=s.data();
+    if(c.status!=="pending")return toast("Already answered");
+    await db.collection("duels").doc(id).update({status:"declined"});
+    if(c.fromUid)await addPtsTo(c.fromUid,Number(c.stake||0),"Duel declined — refund");toast("Declined");
+  }catch(e){toast("Failed")}
+}
+async function cancelDuel(id){
+  try{const s=await db.collection("duels").doc(id).get();if(!s.exists)return;const c=s.data();
+    if(c.status!=="pending")return toast("Already answered");
+    await db.collection("duels").doc(id).update({status:"declined"});
+    await addPts(Number(c.stake||0),"Duel cancelled — refund");toast("Cancelled — refunded");
+  }catch(e){toast("Failed")}
+}
+
+/* ===== CONTEST FEED ===== */
+function renderContest(){
+  $("content").innerHTML=`<div class="ctx">
+    <div class="sec" style="margin-top:20px">LIVE BETS FEED<i></i></div>
+    <div class="note" style="margin-top:0">Every bet placed on EMPIRE, live.</div>
+    <div class="feed" id="feed"><div class="empty">Loading feed…</div></div>
+    ${foot()}
+  </div>`;
+  if(feedUnsub)feedUnsub();
+  feedUnsub=db.collection("bets").orderBy("createdAt","desc").limit(40).onSnapshot(s=>{
+    const b=$("feed");if(!b)return;
+    if(!s.docs.length){b.innerHTML=`<div class="empty">No bets yet. Be the first.</div>`;return}
+    b.innerHTML=s.docs.map(d=>{
+      const x=d.data();
+      const st=x.status==="won"?"WIN":x.status==="lost"?"LOST":x.status==="cashed"?"CASHED":"LIVE";
+      return `<div class="fitem">
+        <div class="fava">${esc(ini(x.name||x.empireId||"P"))}</div>
+        <div class="fmain"><b>${esc(x.name||"Player")} · ID ${esc(x.empireId||"")}</b>
+        <small>${esc(x.contestName||"")} → ${esc(x.teamName||"")}</small></div>
+        <div class="famt"><b>${num(x.stake)}</b><small>${st}</small></div>
+      </div>`;
+    }).join("");
+  },()=>{const b=$("feed");if(b)b.innerHTML=`<div class="empty">Cannot load feed.</div>`});
+}
+
+/* ===== PROFILE ===== */
+function renderProfile(){
+  $("content").innerHTML=`<div class="ctx">
+    <div class="pcard">
+      <div class="pava">${esc(ini(myName))}</div>
+      <div class="pname">${esc(myName)}</div>
+      <div class="pid">ID ${esc(myId)}</div>
+      <div class="pmail">${esc(user?.email||"Guest session")}</div>
+      <div class="pbal"><small>AVAILABLE POINTS</small><b id="pPts">${num(pts)}</b></div>
+      <div class="pbtns"><button class="pdep" onclick="openDeposit()">DEPOSIT</button><button class="pwd" onclick="openWithdraw()">WITHDRAW</button></div>
+    </div>
+    <div class="stats">
+      <div><b id="stBets">0</b><small>BETS</small></div>
+      <div><b id="stWon">0</b><small>WON</small></div>
+      <div><b id="stDuels">0</b><small>DUELS</small></div>
+    </div>
+    <div class="panel">
+      <div class="prow" onclick="copyId()"><span>Copy my EMPIRE ID</span><span>›</span></div>
+      <div class="prow" onclick="go('wallet')"><span>Wallet &amp; requests</span><span>›</span></div>
+      <div class="prow" onclick="go('history')"><span>Bet history</span><span>›</span></div>
+      <div class="prow" onclick="go('duel')"><span>My duels</span><span>›</span></div>
+      <div class="prow" onclick="location.href='admin.html'"><span>Admin panel</span><span>›</span></div>
+      <div class="prow" onclick="rename()"><span>Edit display name</span><span>›</span></div>
+      <div class="prow" onclick="signOut()"><span style="color:var(--red2)">Sign out</span><span>›</span></div>
+    </div>
+    ${foot()}
+  </div>`;
+  loadStats();
+}
+async function loadStats(){
+  if(!user)return;
+  try{
+    const s=await db.collection("bets").where("uid","==",user.uid).get();
+    const all=s.docs.map(d=>d.data());
+    if($("stBets"))$("stBets").textContent=all.length;
+    if($("stWon"))$("stWon").textContent=all.filter(x=>x.status==="won").length;
+  }catch(e){}
+  try{
+    const d=await db.collection("duels").where("fromUid","==",user.uid).get();
+    if($("stDuels"))$("stDuels").textContent=d.docs.length;
+  }catch(e){}
+}
+function copyId(){navigator.clipboard?navigator.clipboard.writeText(myId).then(()=>toast("ID copied")).catch(()=>toast(myId)):toast(myId)}
+async function rename(){
+  const v=prompt("Display name",myName);if(v===null)return;
+  const n=v.trim().slice(0,24);if(!n)return toast("Empty");
+  try{await db.collection("users").doc(user.uid).update({displayName:n});myName=n;renderProfile();toast("Updated")}catch(e){toast("Failed")}
+}
+
+/* ===== WALLET / DEPOSIT / WITHDRAW ===== */
+function renderWallet(){
+  $("content").innerHTML=`<div class="ctx">
+    <button class="back" onclick="go('profile')">← Back</button>
+    <div class="pcard">
+      <div class="pbal"><small>AVAILABLE POINTS</small><b>${num(pts)}</b></div>
+      <div class="pbtns"><button class="pdep" onclick="openDeposit()">DEPOSIT</button><button class="pwd" onclick="openWithdraw()">WITHDRAW</button></div>
+    </div>
+    <div class="sec">MY REQUESTS<i></i></div>
+    <div id="reqs"><div class="empty">Loading…</div></div>
+    ${foot()}
+  </div>`;
+  loadReqs();
+}
+async function loadReqs(){
+  const b=$("reqs");if(!b||!user)return;
+  try{
+    const s=await db.collection("deposits").where("uid","==",user.uid).get();
+    const rows=s.docs.map(d=>({id:d.id,...d.data()})).sort((x,y)=>(y.createdAt?.seconds||0)-(x.createdAt?.seconds||0)).slice(0,25);
+    if(!rows.length){b.innerHTML=`<div class="empty">No requests yet.</div>`;return}
+    b.innerHTML=`<div class="plist">`+rows.map(d=>`<div class="pitem"><span class="amt">₹${num(d.amount)}</span>
+      <span style="font-size:10px;color:var(--dim)">${d.createdAt?.toDate?d.createdAt.toDate().toLocaleDateString():"—"}</span>
+      <span class="st ${d.status==="approved"?"ok":d.status==="rejected"?"no":""}">${d.status}</span></div>`).join("")+`</div>`;
+  }catch(e){b.innerHTML=`<div class="empty">Cannot load.</div>`}
+}
+function openDeposit(msg){
+  if(msg)toast(msg);
+  openSheet("Add points",`
+    <div class="note" style="margin:0 0 4px">1 point = ₹1. Minimum ₹50.</div>
+    <div class="dgrid" id="dg"></div>
+    <div class="row2"><input class="in" id="dcustom" type="number" placeholder="Other amount" min="50" step="50" oninput="setDep(this.value)"></div>
+    <button class="cta alt" onclick="doDeposit()">DEPOSIT <span id="dsum">₹100</span></button>
+    <div id="dpending"></div>`);
+  depAmt=100;paintDepGrid();loadDepPending();
+}
+function paintDepGrid(){
+  const g=$("dg");if(!g)return;
+  g.innerHTML=[100,250,500,1000,2000,5000].map(v=>`<button class="${depAmt===v?"on":""}" onclick="setDep(${v})">₹${v}<small>${v} pts</small></button>`).join("");
+  if($("dsum"))$("dsum").textContent="₹"+depAmt;
+}
+function setDep(v){depAmt=Math.round(Number(v)||0);if($("dcustom"))$("dcustom").value="";paintDepGrid()}
+async function doDeposit(){
+  if(!user)return toast("Sign in first");
+  const amt=Math.round(depAmt);
+  if(!amt||amt<50)return toast("Minimum ₹50");
+  closeSheet();
+  try{
+    if(amt<=5000){await addPts(amt,"Deposit ₹"+amt);toast("+"+amt+" points added")}
+    else{await db.collection("deposits").add({uid:user.uid,empireId:myId,amount:amt,status:"processing",createdAt:firebase.firestore.FieldValue.serverTimestamp()});toast("₹"+num(amt)+" submitted")}
+    page==="wallet"?renderWallet():renderProfile();
+  }catch(e){toast("Deposit failed")}
+}
+async function loadDepPending(){
+  const b=$("dpending");if(!b||!user)return;
+  try{
+    const s=await db.collection("deposits").where("uid","==",user.uid).get();
+    const rows=s.docs.map(d=>d.data()).filter(d=>d.status==="processing").slice(0,5);
+    if(!rows.length)return;
+    b.innerHTML=`<div class="plist">`+rows.map(d=>`<div class="pitem"><span class="amt">₹${num(d.amount)}</span><span class="st">processing</span></div>`).join("")+`</div>`;
+  }catch(e){}
+}
+function openWithdraw(){
+  wdAmt=100;
+  openSheet("Withdraw points",`
+    <div class="stk">
+      <div class="stk-top"><span>Amount</span><span>Balance <b>${num(pts)}</b></span></div>
+      <div class="stk-line">
+        <input class="stk-in" id="wamt" type="number" value="100" min="100" step="50" oninput="wdAmt=Number(this.value)||0;$('wsum').textContent='₹'+wdAmt">
+        <div class="quick"><button onclick="wdAmt=100;$('wamt').value=100;$('wsum').textContent='₹100'">100</button><button onclick="wdAmt=500;$('wamt').value=500;$('wsum').textContent='₹500'">500</button></div>
+      </div>
+    </div>
+    <button class="cta" onclick="doWithdraw()">WITHDRAW <span id="wsum">₹100</span></button>
+    <div class="note">Minimum ₹100. Demo withdrawal — deducted instantly.</div>`);
+}
+async function doWithdraw(){
+  const amt=Math.round(wdAmt);
+  if(!amt||amt<100)return toast("Minimum ₹100");
+  if(amt>pts)return toast("Not enough points");
+  closeSheet();
+  try{await addPts(-amt,"Withdraw ₹"+amt);toast("₹"+num(amt)+" requested");page==="wallet"?renderWallet():renderProfile()}catch(e){toast("Failed")}
+}
+
+/* ===== HISTORY ===== */
+async function renderHistory(){
+  $("content").innerHTML=`<div class="ctx">
+    <button class="back" onclick="go('profile')">← Back</button>
+    <div class="sec" style="margin-top:16px">BET HISTORY<i></i></div>
+    <div id="hlist"><div class="empty">Loading…</div></div>
+    ${foot()}
+  </div>`;
+  const b=$("hlist");
+  try{
+    const s=await db.collection("bets").where("uid","==",user.uid).get();
+    const rows=s.docs.map(d=>({id:d.id,...d.data()})).sort((x,y)=>(y.createdAt?.seconds||0)-(x.createdAt?.seconds||0));
+    if(!rows.length){b.innerHTML=`<div class="empty">No bets yet.</div>`;return}
+    b.innerHTML=rows.map(x=>`<div class="slip">
+      <div class="slip-top"><span class="slip-k">${esc(x.contestName)}</span><span class="pill ${x.status}">${x.status}</span></div>
+      <div class="slip-team">${esc(x.teamName)}</div>
+      <div class="slip-grid"><div><small>STAKE</small><b>${x.stake}</b></div><div><small>ODDS</small><b>${Number(x.odds||0).toFixed(2)}</b></div><div><small>RETURN</small><b class="g">${x.payout||"—"}</b></div></div>
+    </div>`).join("");
+  }catch(e){b.innerHTML=`<div class="empty">Cannot load history.</div>`}
+}
+
+/* ===== SEED ===== */
+async function seed(){
+  const d=[{title:"India vs Australia · T20",a:"India",b:"Australia"},{title:"Sri Lanka vs New Zealand · ODI",a:"Sri Lanka",b:"New Zealand"}];
+  for(const x of d)await db.collection("contests").add({...x,status:"open",closesAt:Date.now()+90*60000,createdAt:firebase.firestore.FieldValue.serverTimestamp()});
+}
+
+/* ===== BOOT ===== */
+(function(){
+  if(!localStorage.getItem("empireOn")){
+    $("splash").classList.add("active");
+    setTimeout(()=>{$("splash").classList.add("out");$("login").classList.add("active")},1600);
+  }
+})();
 </script>
 </body>
 </html>
