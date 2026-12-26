@@ -93,10 +93,11 @@ display:flex;justify-content:center;align-items:center;gap:12px;box-shadow:0 14p
 #app{height:100dvh;overflow:hidden}
 .header{
 height:66px;flex-shrink:0;padding:0 14px;display:flex;align-items:center;justify-content:space-between;
-border-bottom:1px solid #131f27;background:linear-gradient(#080d12f2,#080d12cc);backdrop-filter:blur(16px);position:relative;
+border-bottom:1px solid #111;background:#000;position:relative;
 }
-.header:after{content:"";position:absolute;bottom:-1px;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,#e9c48966,transparent)}
+.header:after{display:none}
 .logo-area{display:flex;align-items:center;gap:9px;min-width:0}
+.logo-img{height:30px;width:auto;display:block;object-fit:contain;filter:drop-shadow(0 4px 14px #e9c48926)}
 .logo-mark{
 font-size:22px;line-height:1;width:34px;height:34px;display:grid;place-items:center;border-radius:11px;
 background:linear-gradient(160deg,#2a1e0a,#12181d);border:1px solid #e9c48944;color:var(--gold);
@@ -249,7 +250,8 @@ padding:9px 12px;margin:12px 0;display:flex;justify-content:space-between;align-
 box-shadow:inset 0 1px 0 #ffffff10,0 10px 26px -18px #0f2a3d;
 }
 .predict-wallet small{display:block;color:#7fa2b8;font-size:8.5px;letter-spacing:.14em;font-weight:800}
-.predict-balance{font-family:var(--display);font-size:17px;font-weight:800;color:var(--green)}
+.predict-balance{font-family:var(--display);font-size:17px;font-weight:800;color:var(--green);cursor:pointer;padding:2px 4px;border-radius:8px;transition:.2s}
+.predict-balance:active{background:#ffffff14}
 .predict-id{font-family:var(--display);font-size:14px;font-weight:800;letter-spacing:3px;color:var(--gold)}
 .wallet-plus{width:25px;height:25px;border:0;border-radius:50%;background:linear-gradient(160deg,#4ce3a6,#25a878);color:#04150e;font-size:15px;font-weight:800;line-height:1;box-shadow:0 4px 12px -4px #3ddc9a88}
 .predict-title{font-size:15px;font-weight:800;margin:18px 0 10px;letter-spacing:-.2px;display:flex;align-items:center;gap:7px}
@@ -284,6 +286,19 @@ font-size:16px;font-weight:800;font-family:var(--display);outline:none;transitio
 .stake-chips button{background:#111d25;border:1px solid #22323c;color:#a9b6c0;border-radius:9px;padding:0 10px;font-size:11.5px;font-weight:800}
 .stake-chips button:active{border-color:#3ddc9a;color:#3ddc9a}
 
+/* WALLET SHEET */
+.wallet-bal{background:#070d11;border:1px solid #1a2730;border-radius:12px;padding:13px;text-align:center;margin-bottom:13px}
+.wallet-bal small{display:block;font-size:8.5px;letter-spacing:.16em;color:#66737e;font-weight:800}
+.wallet-bal b{display:block;font-family:var(--display);font-size:27px;font-weight:800;color:var(--green);margin-top:4px}
+.wallet-opts{display:grid;gap:9px}
+.wallet-opt{display:flex;align-items:center;gap:12px;text-align:left;background:#0b1319;border:1px solid #22323c;border-radius:14px;padding:14px}
+.wallet-opt span{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-size:16px;font-weight:800;flex-shrink:0}
+.wallet-opt strong{display:block;font-size:13.5px;font-weight:800}
+.wallet-opt small{display:block;font-size:10.5px;color:#66737e;margin-top:3px}
+.wallet-opt.dep span{background:#0c2b21;color:var(--green);border:1px solid #1c5c46}
+.wallet-opt.wd span{background:#1a1206;color:var(--gold);border:1px solid #e9c48955}
+.wallet-opt:active{transform:scale(.98);border-color:#e9c48988}
+
 /* PREMIUM PLACE BET */
 .predict-action{
 width:100%;padding:17px;border:0;border-radius:15px;margin-top:14px;
@@ -309,6 +324,31 @@ box-shadow:inset 0 0 0 1px #22323c;letter-spacing:.14em;
 .mybet .amt{margin-left:auto;font-weight:800;font-family:var(--display)}
 .mybet button{background:linear-gradient(180deg,#1d5d87,#123f5d);border:0;color:#e6f4fd;border-radius:8px;padding:5px 10px;font-size:11px;font-weight:700}
 .mybet .st{font-size:9.5px;color:#66737e;text-transform:uppercase;letter-spacing:.08em;font-weight:800}
+
+/* YOUR BET PREMIUM */
+.yb-wrap{display:grid;gap:10px}
+.yb-card{
+position:relative;overflow:hidden;border-radius:16px;padding:14px;
+background:linear-gradient(155deg,#1a1408,#0b1016 55%,#101a12);
+box-shadow:0 16px 40px -26px #000;
+}
+.yb-card:before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;background:linear-gradient(150deg,#e9c48977,#ffffff08 45%,#e9c48922);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.yb-card:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 42%,#e9c48918 50%,transparent 58%);transform:translateX(-110%);animation:btnShine 4.2s ease-in-out infinite}
+.yb-top{display:flex;align-items:center;justify-content:space-between;gap:8px;position:relative}
+.yb-kicker{font-size:8px;letter-spacing:.2em;font-weight:800;color:#a98d5f}
+.yb-status{font-size:8px;letter-spacing:.14em;font-weight:800;padding:3px 8px;border-radius:20px;background:#3a2c14;color:#e0b878;text-transform:uppercase}
+.yb-status.won{background:#0c2b21;color:var(--green)}
+.yb-status.lost{background:#3a1c22;color:#e39199}
+.yb-status.cashed{background:#123049;color:#8fc9f0}
+.yb-status.void{background:#1a242c;color:#8f9ca6}
+.yb-team{font-family:var(--display);font-size:17px;font-weight:800;letter-spacing:-.3px;margin-top:9px;background:linear-gradient(120deg,#fff3dd,#e9c489 60%,#c99b52);-webkit-background-clip:text;background-clip:text;color:transparent;position:relative}
+.yb-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin-top:12px;position:relative}
+.yb-grid div{background:#080f14aa;border:1px solid #1c2b34;border-radius:10px;padding:8px 9px}
+.yb-grid small{display:block;font-size:7.5px;letter-spacing:.12em;color:#5f6c77;font-weight:800}
+.yb-grid b{display:block;font-family:var(--display);font-size:13.5px;font-weight:800;margin-top:3px;color:#e3ecf2}
+.yb-grid b.g{color:var(--gold)}
+.yb-cash{margin-top:11px;width:100%;border:0;border-radius:10px;padding:10px;font-size:10.5px;font-weight:800;letter-spacing:.12em;background:linear-gradient(180deg,#1d5d87,#123f5d);color:#e6f4fd;position:relative}
+
 .admin-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .admin-row button{background:#0e1820;border:1px solid #22323c;color:#8f9ca6;border-radius:9px;padding:7px 10px;font-size:10.5px;font-weight:700}
 .admin-row button:active{border-color:#e9c48988;color:#e9c489}
@@ -522,10 +562,9 @@ input[type=number]{-moz-appearance:textfield}
 .match-layout{grid-template-columns:minmax(0,1fr) 1px 96px;gap:8px}
 .top-tabs button{font-size:12px}
 .predict-id{font-size:12.5px}
-.logo-text{font-size:16.5px;letter-spacing:1px}
+.logo-img{height:26px}
 .header-right{gap:5px}
 .search-button{padding:8px 10px}
-.logo-mark{width:30px;height:30px;font-size:19px}
 .pf-name{font-size:16px}
 .bh-title{font-size:19px}
 }
@@ -561,7 +600,7 @@ input[type=number]{-moz-appearance:textfield}
 
 <section id="app" class="screen">
 <header class="header">
-<div class="logo-area"><div class="logo-mark">♜</div><div class="logo-text">EMPIRE</div></div>
+<div class="logo-area"><img class="logo-img" src="logo.png" alt="EMPIRE"></div>
 <div class="header-right">
 <button class="search-button" onclick="openSearch()"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>Search</button>
 <button class="header-icon" onclick="navigate('Profile')"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg><i class="hdr-dot"></i></button>
@@ -598,6 +637,28 @@ input[type=number]{-moz-appearance:textfield}
 <div class="dep-amount"><span>₹</span><input id="depCustom" type="number" placeholder="Other amount" min="50" step="50" oninput="setDepositAmount(this.value)"></div>
 <button class="dep-btn" onclick="confirmDeposit()">DEPOSIT <span id="depSum">₹100</span></button>
 <p class="predict-note">Minimum ₹50. No real payment — points are added directly.</p>
+</div></div>
+
+<div class="modal" id="walletModal"><div class="modal-box">
+<div class="modal-head"><strong>My Wallet</strong><button onclick="closeWalletActions()">×</button></div>
+<div class="wallet-bal"><small>AVAILABLE POINTS</small><b id="walletBal">0</b></div>
+<div class="wallet-opts">
+<button class="wallet-opt dep" onclick="closeWalletActions();openDeposit()"><span>＋</span><div><strong>Deposit</strong><small>Add points to your ID</small></div></button>
+<button class="wallet-opt wd" onclick="closeWalletActions();openWithdraw()"><span>↑</span><div><strong>Withdraw</strong><small>Take points out</small></div></button>
+</div>
+</div></div>
+
+<div class="modal" id="withdrawModal"><div class="modal-box">
+<div class="modal-head"><strong>Withdraw Points</strong><button onclick="closeWithdraw()">×</button></div>
+<div class="stake-box">
+<div class="stake-head"><span>Amount</span><span>Balance <b id="wdBal">0</b></span></div>
+<div class="stake-row">
+<input class="stake-input" id="wdAmount" type="number" value="100" min="100" step="50" oninput="wdAmount=Number(this.value)||0;paintWithdraw()">
+<div class="stake-chips"><button onclick="setWd(100)">100</button><button onclick="setWd(500)">500</button><button onclick="setWd(1000)">1K</button></div>
+</div>
+</div>
+<button class="predict-action" onclick="confirmWithdraw()">WITHDRAW <span id="wdSum">₹100</span></button>
+<p class="predict-note">Minimum ₹100. Demo withdrawal — points are deducted instantly.</p>
 </div></div>
 
 <div class="modal" id="inviteModal"><div class="modal-box">
@@ -659,6 +720,7 @@ let betPick=null,betStake=100,poolData={A:0,B:0,locked:false,settled:null};
 let poolUnsub=null,roomUnsub=null,roomCode=null,roomData=null,roomPick=null,roomStake=100;
 let poolTicker=null;
 let depAmount=100;
+let wdAmount=100;
 
 /* CHALLENGE STATE */
 let chUnsub=null,chData=[],chFriend=null,chPick=null,chStake=100;
@@ -744,13 +806,41 @@ async function empireLogout(){
   catch(e){toast(e.message)}
 }
 
-/* ---------- WALLET (only inside Predict) ---------- */
+/* ---------- WALLET ---------- */
 function updateEmpireWallet(){
   const d=document.getElementById("predictBalanceDisplay");if(d)d.textContent=empirePoints;
   const u=document.getElementById("depositUid");if(u)u.textContent=empireUserId;
+  const w=document.getElementById("walletBal");if(w)w.textContent=empirePoints;
+  const wb=document.getElementById("wdBal");if(wb)wb.textContent=empirePoints;
 }
-function closeEmpireWallet(){
-  const m=document.getElementById("walletModal");if(m)m.classList.remove("show");
+
+function openWalletActions(){
+  updateEmpireWallet();
+  document.getElementById("walletModal").classList.add("show");
+}
+function closeWalletActions(){document.getElementById("walletModal").classList.remove("show")}
+
+function openWithdraw(){
+  wdAmount=100;
+  const el=document.getElementById("wdAmount");if(el)el.value=wdAmount;
+  updateEmpireWallet();
+  paintWithdraw();
+  document.getElementById("withdrawModal").classList.add("show");
+}
+function closeWithdraw(){document.getElementById("withdrawModal").classList.remove("show")}
+function setWd(v){wdAmount=v;document.getElementById("wdAmount").value=v;paintWithdraw()}
+function paintWithdraw(){const s=document.getElementById("wdSum");if(s)s.textContent="₹"+wdAmount}
+
+async function confirmWithdraw(){
+  if(!empireCurrentUser)return toast("Login first");
+  const amt=Math.round(wdAmount);
+  if(!amt||amt<100)return toast("Minimum ₹100");
+  if(amt>empirePoints)return toast("Not enough points");
+  closeWithdraw();
+  try{
+    await creditPoints(-amt,"Withdraw ₹"+amt+" (demo)");
+    toast("₹"+amt+" withdrawal requested");
+  }catch(e){toast("Withdraw failed: "+e.message)}
 }
 
 async function creditPoints(delta,description){
@@ -981,8 +1071,8 @@ async function renderPredict(){
   <div class="predict-wallet">
     <div><small>MY EMPIRE ID</small><div class="predict-id">${escapeHTML(empireUserId)}</div></div>
     <div style="display:flex;align-items:center;gap:8px">
-      <div class="predict-balance" id="predictBalanceDisplay">${empirePoints}</div>
-      <button class="wallet-plus" onclick="openDeposit()">+</button>
+      <div class="predict-balance" id="predictBalanceDisplay" onclick="openWalletActions()">${empirePoints}</div>
+      <button class="wallet-plus" onclick="openWalletActions()">+</button>
     </div>
   </div>
   <div class="predict-title">🏆 Who will win this match?</div>
@@ -1005,7 +1095,7 @@ async function renderPredict(){
   <button class="predict-action" id="placeBetBtn" onclick="placeBet()">PLACE BET</button>
   <p class="predict-note">Points are deducted from your EMPIRE ID. Odds move with the pool and lock the moment you bet. Odds include a 6% margin.</p>
   <div id="betBanner"></div>
-  <div class="predict-title">My Match Prediction</div>
+  <div class="predict-title">✦ Your Bet</div>
   <div id="myPrediction"><div class="section-note">Loading...</div></div>
   <button class="bh-link" onclick="navigate('BetHistory')">BET HISTORY →</button>
 
@@ -1145,7 +1235,17 @@ async function loadMyBets(){
       .filter(b=>b.uid===empireCurrentUser.uid)
       .sort((x,y)=>(y.createdAt?.seconds||0)-(x.createdAt?.seconds||0));
     if(!mine.length){el.innerHTML=`<div class="section-note">No bet placed for this match yet.</div>`;return}
-    el.innerHTML=mine.map(b=>`<div class="mybet"><span>${escapeHTML(b.teamName)} @ ${Number(b.odds).toFixed(2)}</span><span class="st">${b.status}</span><span class="amt">${b.status==="pending"?b.stake+" pts":(b.payout?b.payout+" pts":"—")}</span>${b.status==="pending"&&!poolData.settled?`<button onclick="cashOutBet('${b.id}')">Cash out</button>`:""}</div>`).join("");
+    el.innerHTML=`<div class="yb-wrap">`+mine.map(b=>`
+      <div class="yb-card ${b.status}">
+        <div class="yb-top"><span class="yb-kicker">MATCH PREDICTION</span><span class="yb-status ${b.status}">${b.status}</span></div>
+        <div class="yb-team">${escapeHTML(b.teamName)}</div>
+        <div class="yb-grid">
+          <div><small>STAKE</small><b>${b.stake}</b></div>
+          <div><small>ODDS</small><b>${Number(b.odds).toFixed(2)}</b></div>
+          <div><small>${b.status==="pending"?"TO RETURN":"PAYOUT"}</small><b class="g">${b.status==="pending"?Math.round(b.stake*Number(b.odds)):(b.payout||"—")}</b></div>
+        </div>
+        ${b.status==="pending"&&!poolData.settled?`<button class="yb-cash" onclick="cashOutBet('${b.id}')">CASH OUT</button>`:""}
+      </div>`).join("")+`</div>`;
   }catch(e){el.innerHTML=`<div class="section-note">Unable to load your bets.</div>`}
 }
 
@@ -1264,7 +1364,7 @@ async function loadBetHistory(){
           <div class="bh-match">${escapeHTML(b.matchName||"Match")}</div>
           <span class="bh-badge ${st}">${st.toUpperCase()}</span>
         </div>
-        <div class="bh-team ${isB?"b":""}">${isB?"◆":"◆"} ${escapeHTML(b.teamName||"—")}</div>
+        <div class="bh-team ${isB?"b":""}">◆ ${escapeHTML(b.teamName||"—")}</div>
         <div class="bh-grid">
           <div><small>STAKE</small><b>${b.stake}</b></div>
           <div><small>ODDS</small><b>${Number(b.odds||0).toFixed(2)}</b></div>
@@ -1573,7 +1673,7 @@ function renderInfo(){
 <div class="info-row"><span>Format</span><span>${m.type.includes("Test")?"Test":"Limited Overs"}</span></div></div>`;
 }
 
-/* ---------- PROFILE (no wallet / no amounts) ---------- */
+/* ---------- PROFILE (no wallet / no bet history) ---------- */
 function renderProfile(){
   const initial=escapeHTML((empireDisplayName||"P").trim().charAt(0).toUpperCase()||"P");
   const email=empireCurrentUser?.email||"Not signed in with Google";
@@ -1596,7 +1696,6 @@ function renderProfile(){
 </div>
 <div class="panel">
   <div class="list-item" onclick="copyEmpireId()"><div class="list-avatar">🔗</div><div class="list-main"><strong>Copy my EMPIRE ID</strong><small>Share so friends can invite you</small></div><span class="list-arrow">›</span></div>
-  <div class="list-item" onclick="navigate('BetHistory')"><div class="list-avatar">🧾</div><div class="list-main"><strong>Bet history</strong><small>All your predictions</small></div><span class="list-arrow">›</span></div>
   <div class="list-item" onclick="navigate('More')"><div class="list-avatar">☰</div><div class="list-main"><strong>More</strong><small>Fixtures, players, news, settings</small></div><span class="list-arrow">›</span></div>
   <div class="list-item" onclick="empireLogout()"><div class="list-avatar">⏻</div><div class="list-main"><strong>Sign out</strong><small>Sign out of this account</small></div><span class="list-arrow">›</span></div>
 </div>
