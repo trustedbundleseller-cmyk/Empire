@@ -9,13 +9,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
 <style>
 :root{
- --bg:#080f13;--surface:#10191f;--card:#141f27;
- --line:#26333c;--text:#e5e9ed;--muted:#89939c;
- --blue:#78b9eb;--bluebg:#183247;
- --red:#ee7c85;--green:#55c99a;--gold:#e8b77c;
- --font:'Roboto',Arial,sans-serif;
+--bg:#080f13;--surface:#10191f;--card:#141f27;
+--line:#26333c;--text:#e5e9ed;--muted:#89939c;
+--blue:#78b9eb;--bluebg:#183247;
+--red:#ee7c85;--green:#55c99a;--gold:#e8b77c;
+--font:'Roboto',Arial,sans-serif;
 }
 *{box-sizing:border-box}
 html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-family:var(--font)}
@@ -52,9 +53,7 @@ button{cursor:pointer;color:inherit}
 .logo-area{display:flex;align-items:center;gap:8px;min-width:0}
 .logo-mark{color:var(--gold);font-size:27px;font-weight:800}
 .logo-text{font-size:21px;font-weight:800;letter-spacing:-1px}
-.header-id{font-size:11px;color:var(--gold);background:#1b2a32;border:1px solid #30434e;border-radius:12px;padding:5px 7px;white-space:nowrap}
 .header-right{display:flex;align-items:center;gap:8px}
-.header-points{background:#14232c;border:1px solid #263b49;border-radius:20px;padding:7px 11px;color:var(--green);font-size:15px;font-weight:800;min-width:40px;text-align:center}
 .search-button{background:transparent;border:1px solid #293740;border-radius:30px;color:#d7dfe5;padding:9px 11px}
 .header-icon{background:none;border:0;font-size:24px}
 .top-tabs{height:52px;flex-shrink:0;display:flex;justify-content:space-around;align-items:stretch;border-bottom:1px solid var(--line)}
@@ -164,6 +163,9 @@ button{cursor:pointer;color:inherit}
 .predict-note{font-size:11px;color:var(--muted);line-height:1.6;margin:12px 2px}
 .predict-friend{display:flex;gap:8px;align-items:center}
 .predict-friend input{flex:1;min-width:0}
+.wallet-add{background:#192b37;border:1px solid #385064;color:var(--blue);padding:13px;border-radius:10px;width:100%;font-weight:700;margin-top:14px}
+.wallet-amount{width:100%;padding:13px;border:1px solid var(--line);border-radius:10px;background:#202e37;color:white;font-size:16px;margin-top:10px}
+.wallet-history{padding:12px;border-bottom:1px solid var(--line);font-size:12px}
 
 /* OTHER PAGES */
 .list-item{padding:14px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:13px}
@@ -189,7 +191,7 @@ button{cursor:pointer;color:inherit}
 .video-thumb{height:150px;background:linear-gradient(140deg,#234b6b,#142433);display:grid;place-items:center;font-size:42px}
 .video-description{padding:14px;font-weight:600}
 .video-description small{display:block;color:var(--muted);margin-top:6px;font-weight:400}
-.modal{display:none;position:fixed;inset:0;background:#000b;z-index:80;align-items:flex-start;justify-content:center;padding:70px 15px}
+.modal{display:none;position:fixed;inset:0;background:#000b;z-index:80;align-items:flex-start;justify-content:center;padding:70px 15px;overflow-y:auto}
 .modal.show{display:flex}
 .modal-box{width:100%;max-width:500px;background:var(--card);border:1px solid var(--line);border-radius:15px;padding:17px}
 .modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}
@@ -199,572 +201,628 @@ button{cursor:pointer;color:inherit}
 .toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#253b49;color:white;padding:12px 20px;border-radius:25px;z-index:100;display:none;font-size:13px;max-width:90%;text-align:center}
 .toast.show{display:block}
 @media(max-width:380px){
- .team-name{font-size:13px}
- .match-layout{grid-template-columns:minmax(0,1fr) 1px 95px;gap:8px}
- .top-tabs button{font-size:12px}
- .predict-id{font-size:17px}
- .logo-text{font-size:18px}
- .header-id{font-size:10px;padding:4px 5px}
- .header-right{gap:5px}
- .search-button{padding:8px}
+.team-name{font-size:13px}
+.match-layout{grid-template-columns:minmax(0,1fr) 1px 95px;gap:8px}
+.top-tabs button{font-size:12px}
+.predict-id{font-size:17px}
+.logo-text{font-size:18px}
+.header-right{gap:5px}
+.search-button{padding:8px}
 }
 </style>
 </head>
 <body>
 
 <section id="login" class="screen active">
- <div class="login-heading">
-  <div class="explore-title">Explore</div>
-  <div class="explore-subtitle">Infinite Cricket</div>
- </div>
- <div class="login-visual">
-  <div class="visual-card">
-   <div class="visual-caption">Third half-century of the season<br>for Virat Kohli: 52* (38) 👏👏</div>
-   <div class="visual-live"><span>🇮🇳 IND</span><span style="color:#ff8790">● Live</span><span>SA 🇿🇦</span></div>
-   <div class="visual-player">
-    <div class="player-art">🏏</div>
-    <div><div class="visual-player-name">Virat Kohli</div><div class="visual-score">52* <small style="font-size:15px">(38)</small></div></div>
-   </div>
-   <div class="visual-stats"><div>3<small>Fours</small></div><div>2<small>Sixes</small></div><div>130.38<small>Strike rate</small></div></div>
-  </div>
- </div>
- <div class="login-actions">
-  <button class="google-btn" onclick="googleLogin()"><span class="google-logo">G</span> Continue with Google</button>
-  <button class="skip-btn" onclick="enterApp()">Skip for now</button>
-  <div class="terms">By continuing, you agree to our <u>Terms of Service</u> and <u>Privacy Policy</u>.</div>
- </div>
+<div class="login-heading">
+<div class="explore-title">Explore</div>
+<div class="explore-subtitle">Infinite Cricket</div>
+</div>
+<div class="login-visual">
+<div class="visual-card">
+<div class="visual-caption">Third half-century of the season<br>for Virat Kohli: 52* (38) 👏👏</div>
+<div class="visual-live"><span>🇮🇳 IND</span><span style="color:#ff8790">● Live</span><span>SA 🇿🇦</span></div>
+<div class="visual-player">
+<div class="player-art">🏏</div>
+<div><div class="visual-player-name">Virat Kohli</div><div class="visual-score">52* <small style="font-size:15px">(38)</small></div></div>
+</div>
+<div class="visual-stats"><div>3<small>Fours</small></div><div>2<small>Sixes</small></div><div>130.38<small>Strike rate</small></div></div>
+</div>
+</div>
+<div class="login-actions">
+<button class="google-btn" onclick="googleLogin()"><span class="google-logo">G</span> Continue with Google</button>
+<button class="skip-btn" onclick="enterApp()">Skip for now</button>
+<div class="terms">By continuing, you agree to our <u>Terms of Service</u> and <u>Privacy Policy</u>.</div>
+</div>
 </section>
 
 <section id="app" class="screen">
- <header class="header">
-  <div class="logo-area">
-   <div class="logo-mark">♜</div>
-   <div class="logo-text">EMPIRE</div>
-   <div class="header-id" id="headerUserId">ID 0000</div>
-  </div>
-  <div class="header-right">
-   <button class="header-points" id="headerPoints" onclick="openEmpireWallet()">500</button>
-   <button class="search-button" onclick="openSearch()">⌕ Search</button>
-   <button class="header-icon" onclick="navigate('More')">☰</button>
-  </div>
- </header>
- <div id="topTabs" class="top-tabs">
-  <button onclick="setMatchFilter('live',this)">Live</button>
-  <button class="active" onclick="setMatchFilter('all',this)">For you</button>
-  <button onclick="setMatchFilter('upcoming',this)">Upcoming</button>
-  <button onclick="setMatchFilter('finished',this)">Finished</button>
- </div>
- <main id="content"></main>
- <nav class="bottom-nav">
-  <button onclick="bottomNavigate('Home',this)"><span class="nav-icon">◆</span>Home</button>
-  <button onclick="bottomNavigate('Series',this)"><span class="nav-icon">🏆</span>Series</button>
-  <button class="active" onclick="bottomNavigate('Matches',this)"><span class="nav-icon">♜</span>Matches</button>
-  <button onclick="bottomNavigate('Social',this)"><span class="nav-icon">♟</span><span class="new-tag">NEW</span>Social</button>
-  <button onclick="bottomNavigate('Videos',this)"><span class="nav-icon">▷</span>Videos</button>
- </nav>
+<header class="header">
+<div class="logo-area">
+<div class="logo-mark">♜</div>
+<div class="logo-text">EMPIRE</div>
+</div>
+<div class="header-right">
+<button class="search-button" onclick="openSearch()">⌕ Search</button>
+<button class="header-icon" onclick="navigate('More')">☰</button>
+</div>
+</header>
+
+<div id="topTabs" class="top-tabs">
+<button onclick="setMatchFilter('live',this)">Live</button>
+<button class="active" onclick="setMatchFilter('all',this)">For you</button>
+<button onclick="setMatchFilter('upcoming',this)">Upcoming</button>
+<button onclick="setMatchFilter('finished',this)">Finished</button>
+</div>
+
+<main id="content"></main>
+
+<nav class="bottom-nav">
+<button onclick="bottomNavigate('Home',this)"><span class="nav-icon">◆</span>Home</button>
+<button onclick="bottomNavigate('Series',this)"><span class="nav-icon">🏆</span>Series</button>
+<button class="active" onclick="bottomNavigate('Matches',this)"><span class="nav-icon">♜</span>Matches</button>
+<button onclick="bottomNavigate('Social',this)"><span class="nav-icon">♟</span><span class="new-tag">NEW</span>Social</button>
+<button onclick="bottomNavigate('Videos',this)"><span class="nav-icon">▷</span>Videos</button>
+</nav>
 </section>
 
 <div class="modal" id="searchModal">
- <div class="modal-box">
-  <div class="modal-head"><strong>Search EMPIRE</strong><button onclick="closeSearch()">×</button></div>
-  <input id="searchInput" class="search-input" placeholder="Search teams, matches, players..." oninput="performSearch()">
-  <div id="searchResults"></div>
- </div>
+<div class="modal-box">
+<div class="modal-head"><strong>Search EMPIRE</strong><button onclick="closeSearch()">×</button></div>
+<input id="searchInput" class="search-input" placeholder="Search teams, matches, players..." oninput="performSearch()">
+<div id="searchResults"></div>
+</div>
 </div>
 
-<!-- WALLET -->
 <div class="modal" id="walletModal">
- <div class="modal-box">
-  <div class="modal-head">
-   <strong>EMPIRE Wallet</strong>
-   <button onclick="closeEmpireWallet()">×</button>
-  </div>
-  <div style="background:linear-gradient(120deg,#183c52,#142733);padding:22px;border-radius:14px;text-align:center">
-   <small style="color:#b3c5d0">YOUR FREE POINTS</small>
-   <div id="walletBalance" style="font-size:36px;font-weight:800;color:#55c99a;margin-top:8px">500</div>
-   <small style="color:#b3c5d0">Points</small>
-  </div>
-  <div style="margin-top:18px">
-   <strong>Your EMPIRE ID</strong>
-   <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;background:#202e37;padding:13px;border-radius:10px">
-    <strong id="walletUserId" style="font-size:22px;letter-spacing:3px;color:var(--gold)">0000</strong>
-    <button class="primary-btn" onclick="copyEmpireId()">Copy ID</button>
-   </div>
-  </div>
-  <div class="predict-note">
-   Points are free entertainment points. They cannot be purchased, transferred for money, redeemed or withdrawn.
-  </div>
- </div>
+<div class="modal-box">
+<div class="modal-head"><strong>EMPIRE Wallet</strong><button onclick="closeEmpireWallet()">×</button></div>
+<div style="background:linear-gradient(120deg,#183c52,#142733);padding:22px;border-radius:14px;text-align:center">
+<small style="color:#b3c5d0">YOUR FREE POINTS</small>
+<div id="walletBalance" style="font-size:36px;font-weight:800;color:#55c99a;margin-top:8px">500</div>
+<small style="color:#b3c5d0">Points</small>
+</div>
+<div style="margin-top:18px">
+<strong>Your EMPIRE ID</strong>
+<div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;background:#202e37;padding:13px;border-radius:10px">
+<strong id="walletUserId" style="font-size:22px;letter-spacing:3px;color:var(--gold)">0000</strong>
+<button class="primary-btn" onclick="copyEmpireId()">Copy ID</button>
+</div>
+</div>
+<div class="predict-note">Free entertainment points only. They have no cash value and cannot be purchased, transferred, redeemed or withdrawn.</div>
+<div class="panel" style="padding:13px;margin-top:10px">
+<strong>Points activity</strong>
+<div id="walletHistory" class="section-note">No activity yet.</div>
+</div>
+</div>
 </div>
 
 <div id="toast" class="toast"></div>
 
 <script>
 const matches=[
- {id:1,series:"Sri Lanka tour of India 2026",icon:"🇱🇰",type:"3rd T20I",a:"India",af:"🇮🇳",b:"Sri Lanka",bf:"🇱🇰",state:"Tomorrow",time:"07:00 PM",kind:"upcoming",venue:"Demo International Stadium",date:"27 December 2026"},
- {id:2,series:"Sri Lanka tour of India 2026",icon:"🇱🇰",type:"2nd T20I",a:"IND",af:"🇮🇳",b:"SL",bf:"🇱🇰",as:"191-8",ao:"20.0",bs:"161-7",bo:"20.0",state:"IND Won",time:"by 30 runs",kind:"finished",venue:"Demo Stadium",date:"25 December 2026",winner:"IND"},
- {id:3,series:"New Zealand tour of Australia 2026",icon:"🇳🇿",type:"3rd Test",a:"AUS",af:"🇦🇺",b:"NZ",bf:"🇳🇿",as:"81-3",ao:"29.0",bs:"Yet to bat",state:"Tea Break",time:"Day 1: Session 2",kind:"live",venue:"Demo Ground",date:"26 December 2026"},
- {id:4,series:"Demo Premier League 2026",icon:"🏆",type:"Match 12 • T20",a:"India",af:"🇮🇳",b:"Australia",bf:"🇦🇺",as:"186-4",ao:"19.2",bs:"Yet to bat",state:"● LIVE",time:"India batting",kind:"live",venue:"Demo Stadium",date:"26 December 2026"}
+{id:1,series:"Sri Lanka tour of India 2026",icon:"🇱🇰",type:"3rd T20I",a:"India",af:"🇮🇳",b:"Sri Lanka",bf:"🇱🇰",state:"Tomorrow",time:"07:00 PM",kind:"upcoming",venue:"Demo International Stadium",date:"27 December 2026"},
+{id:2,series:"Sri Lanka tour of India 2026",icon:"🇱🇰",type:"2nd T20I",a:"IND",af:"🇮🇳",b:"SL",bf:"🇱🇰",as:"191-8",ao:"20.0",bs:"161-7",bo:"20.0",state:"IND Won",time:"by 30 runs",kind:"finished",venue:"Demo Stadium",date:"25 December 2026",winner:"IND"},
+{id:3,series:"New Zealand tour of Australia 2026",icon:"🇳🇿",type:"3rd Test",a:"AUS",af:"🇦🇺",b:"NZ",bf:"🇳🇿",as:"81-3",ao:"29.0",bs:"Yet to bat",state:"Tea Break",time:"Day 1: Session 2",kind:"live",venue:"Demo Ground",date:"26 December 2026"},
+{id:4,series:"Demo Premier League 2026",icon:"🏆",type:"Match 12 • T20",a:"India",af:"🇮🇳",b:"Australia",bf:"🇦🇺",as:"186-4",ao:"19.2",bs:"Yet to bat",state:"● LIVE",time:"India batting",kind:"live",venue:"Demo Stadium",date:"26 December 2026"}
 ];
 
-let matchFilter="all",currentMatch=null,currentPage="Matches";
+let matchFilter="all";
+let currentMatch=null;
+let currentPage="Matches";
+let activeMatchTab="commentary";
 let selectedPrediction="";
+let currentPlayer=null;
+let currentPageData={};
 
 let empireUserId=localStorage.getItem("empireUserId");
 if(!empireUserId){
- empireUserId=String(Math.floor(1000+Math.random()*9000));
- localStorage.setItem("empireUserId",empireUserId);
+empireUserId=String(Math.floor(1000+Math.random()*9000));
+localStorage.setItem("empireUserId",empireUserId);
 }
 let empirePoints=Number(localStorage.getItem("empirePoints")||500);
 
 function saveEmpirePoints(){
- localStorage.setItem("empirePoints",String(empirePoints));
- updateEmpireWallet();
+localStorage.setItem("empirePoints",String(empirePoints));
+updateEmpireWallet();
 }
+
 function updateEmpireWallet(){
- const header=document.getElementById("headerPoints");
- const balance=document.getElementById("walletBalance");
- const id=document.getElementById("walletUserId");
- const headerId=document.getElementById("headerUserId");
- if(header)header.textContent=empirePoints;
- if(balance)balance.textContent=empirePoints;
- if(id)id.textContent=empireUserId;
- if(headerId)headerId.textContent="ID "+empireUserId;
+const balance=document.getElementById("walletBalance");
+const id=document.getElementById("walletUserId");
+if(balance)balance.textContent=empirePoints;
+if(id)id.textContent=empireUserId;
 }
+
 function openEmpireWallet(){
- updateEmpireWallet();
- document.getElementById("walletModal").classList.add("show");
+updateEmpireWallet();
+renderWalletHistory();
+document.getElementById("walletModal").classList.add("show");
 }
+
 function closeEmpireWallet(){
- document.getElementById("walletModal").classList.remove("show");
+document.getElementById("walletModal").classList.remove("show");
 }
+
+function renderWalletHistory(){
+const el=document.getElementById("walletHistory");
+if(!el)return;
+const history=JSON.parse(localStorage.getItem("empirePointHistory")||"[]");
+el.innerHTML=history.length?history.slice(0,10).map(h=>`<div class="wallet-history">${escapeHTML(h.text)}<br><small style="color:var(--muted)">${escapeHTML(h.date)}</small></div>`).join(""):"No activity yet.";
+}
+
+function addPointHistory(text){
+const history=JSON.parse(localStorage.getItem("empirePointHistory")||"[]");
+history.unshift({text,date:new Date().toLocaleString()});
+localStorage.setItem("empirePointHistory",JSON.stringify(history.slice(0,30)));
+}
+
 function copyEmpireId(){
- if(navigator.clipboard && navigator.clipboard.writeText){
-  navigator.clipboard.writeText(empireUserId).then(()=>toast("EMPIRE ID copied")).catch(()=>toast("Your EMPIRE ID: "+empireUserId));
- }else{
-  toast("Your EMPIRE ID: "+empireUserId);
- }
+if(navigator.clipboard&&navigator.clipboard.writeText){
+navigator.clipboard.writeText(empireUserId).then(()=>toast("EMPIRE ID copied")).catch(()=>toast("Your EMPIRE ID: "+empireUserId));
+}else toast("Your EMPIRE ID: "+empireUserId);
 }
 
 function enterApp(){
- document.getElementById("login").classList.remove("active");
- document.getElementById("app").classList.add("active");
- updateEmpireWallet();
- navigate("Matches");
+document.getElementById("login").classList.remove("active");
+document.getElementById("app").classList.add("active");
+localStorage.setItem("empireEntered","yes");
+restoreNavigation();
 }
+
 function googleLogin(){toast("Google login needs Firebase Authentication setup.")}
+
 function toast(message){
- const el=document.getElementById("toast");
- el.textContent=message;el.classList.add("show");
- setTimeout(()=>el.classList.remove("show"),2300);
+const el=document.getElementById("toast");
+el.textContent=message;
+el.classList.add("show");
+clearTimeout(window.toastTimer);
+window.toastTimer=setTimeout(()=>el.classList.remove("show"),2300);
 }
+
 function resetContent(){document.getElementById("content").scrollTop=0}
 function setTopTabs(show){document.getElementById("topTabs").style.display=show?"flex":"none"}
 
-function navigate(page){
- currentPage=page;
- setTopTabs(page==="Matches");
- if(page==="Matches")renderMatches();
- else if(page==="Home")renderHome();
- else if(page==="Series")renderSeries();
- else if(page==="Social")renderSocial();
- else if(page==="Videos")renderVideos();
- else if(page==="News")renderNews();
- else if(page==="Players")renderPlayers();
- else if(page==="Fixtures")renderFixtures();
- else if(page==="Rankings")renderRankings();
- else if(page==="More")renderMore();
- resetContent();
+function saveNavigation(){
+const state={
+page:currentPage,
+matchId:currentMatch?currentMatch.id:null,
+tab:activeMatchTab,
+filter:matchFilter,
+player:currentPlayer
+};
+localStorage.setItem("empireNavigation",JSON.stringify(state));
 }
+
+function restoreNavigation(){
+let state;
+try{state=JSON.parse(localStorage.getItem("empireNavigation")||"null")}catch(e){}
+if(!state){
+navigate("Matches",false);
+return;
+}
+matchFilter=state.filter||"all";
+if(state.page==="MatchCentre"&&state.matchId){
+currentMatch=matches.find(m=>m.id===state.matchId)||null;
+if(currentMatch){
+currentPage="MatchCentre";
+renderMatchCentre();
+openMatchTab(activeMatchTab=state.tab||"commentary",null,false);
+return;
+}
+}
+if(state.page==="Player"&&state.player){
+currentPage="Players";
+renderPlayers();
+showPlayer(state.player.name,state.player.detail,false);
+return;
+}
+navigate(state.page||"Matches",false);
+}
+
+function navigate(page,push=true){
+currentPage=page;
+currentPlayer=null;
+if(push){
+history.pushState({page},"","#"+page.toLowerCase());
+}
+setTopTabs(page==="Matches");
+if(page==="Matches")renderMatches();
+else if(page==="Home")renderHome();
+else if(page==="Series")renderSeries();
+else if(page==="Social")renderSocial();
+else if(page==="Videos")renderVideos();
+else if(page==="News")renderNews();
+else if(page==="Players")renderPlayers();
+else if(page==="Fixtures")renderFixtures();
+else if(page==="Rankings")renderRankings();
+else if(page==="More")renderMore();
+resetContent();
+updateBottomNav();
+saveNavigation();
+}
+
+function updateBottomNav(){
+document.querySelectorAll(".bottom-nav button").forEach(b=>b.classList.toggle("active",b.textContent.includes(currentPage)|| (currentPage==="MatchCentre"&&b.textContent.includes("Matches"))));
+}
+
 function bottomNavigate(page,button){
- document.querySelectorAll(".bottom-nav button").forEach(b=>b.classList.remove("active"));
- button.classList.add("active");
- navigate(page);
+navigate(page);
 }
+
 function setMatchFilter(filter,button){
- matchFilter=filter;
- document.querySelectorAll(".top-tabs button").forEach(b=>b.classList.remove("active"));
- button.classList.add("active");
- renderMatches();
+matchFilter=filter;
+document.querySelectorAll(".top-tabs button").forEach(b=>b.classList.remove("active"));
+if(button)button.classList.add("active");
+renderMatches();
+saveNavigation();
 }
+
 function renderMatches(){
- let list=matches.filter(m=>matchFilter==="all"||m.kind===matchFilter);
- let groups={};
- list.forEach(m=>{(groups[m.series]??=[]).push(m)});
- let html="";
- Object.keys(groups).forEach(series=>{
-  let first=groups[series][0];
-  html+=`<div class="series-heading"><div class="series-info"><div class="series-icon">${first.icon}</div><div class="series-name">${series}</div></div></div>`;
-  groups[series].forEach(m=>html+=matchCard(m));
- });
- document.getElementById("content").innerHTML=html||`<div class="section-note">No matches available.</div>`;
+let list=matches.filter(m=>matchFilter==="all"||m.kind===matchFilter);
+let groups={};
+list.forEach(m=>{(groups[m.series]??=[]).push(m)});
+let html="";
+Object.keys(groups).forEach(series=>{
+let first=groups[series][0];
+html+=`<div class="series-heading"><div class="series-info"><div class="series-icon">${first.icon}</div><div class="series-name">${series}</div></div></div>`;
+groups[series].forEach(m=>html+=matchCard(m));
+});
+document.getElementById("content").innerHTML=html||`<div class="section-note">No matches available.</div>`;
 }
+
 function matchCard(m){
- return `<article class="match-card" onclick="openMatch(${m.id})">
-  <div class="match-top"><span>${m.type}</span><span>♧</span></div>
-  <div class="match-layout">
-   <div class="team-list">
-    <div class="team-row"><span class="flag">${m.af}</span><span class="team-name">${m.a}</span>${m.as?`<span class="team-score">${m.as} <small>${m.ao||""}</small></span>`:""}</div>
-    <div class="team-row"><span class="flag">${m.bf}</span><span class="team-name">${m.b}</span>${m.bs?`<span class="team-score">${m.bs} <small>${m.bo||""}</small></span>`:""}</div>
-   </div>
-   <div class="match-divider"></div>
-   <div class="match-state ${m.kind}">${m.state}<small>${m.time}</small></div>
-  </div>
-  ${m.kind==="live"?`<div class="match-extra">${m.type} • ${m.date}</div><div class="watch-row"><div class="watch-thumb">▶</div>Match Centre</div>`:""}
- </article>`;
+return `<article class="match-card" onclick="openMatch(${m.id})">
+<div class="match-top"><span>${m.type}</span><span>♧</span></div>
+<div class="match-layout">
+<div class="team-list">
+<div class="team-row"><span class="flag">${m.af}</span><span class="team-name">${m.a}</span>${m.as?`<span class="team-score">${m.as} <small>${m.ao||""}</small></span>`:""}</div>
+<div class="team-row"><span class="flag">${m.bf}</span><span class="team-name">${m.b}</span>${m.bs?`<span class="team-score">${m.bs} <small>${m.bo||""}</small></span>`:""}</div>
+</div>
+<div class="match-divider"></div>
+<div class="match-state ${m.kind}">${m.state}<small>${m.time}</small></div>
+</div>
+${m.kind==="live"?`<div class="match-extra">${m.type} • ${m.date}</div><div class="watch-row"><div class="watch-thumb">▶</div>Match Centre</div>`:""}
+</article>`;
 }
 
 /* MATCH CENTRE */
-function openMatch(id){
- currentMatch=matches.find(m=>m.id===id);
- renderMatchCentre();
- resetContent();
-}
-function renderMatchCentre(){
- const m=currentMatch;
- setTopTabs(false);
- document.getElementById("content").innerHTML=`
-  <button class="back-button" onclick="navigate('Matches')">← Back to Matches</button>
-  <div class="match-hero">
-   <div class="hero-series">${m.series} • ${m.type}</div>
-   <div class="hero-status">${m.kind==="live"?"● LIVE MATCH":m.state.toUpperCase()}</div>
-   <div class="hero-teams">
-    <div class="hero-team"><div class="hero-flag">${m.af}</div><div class="hero-name">${m.a}</div><div class="hero-score">${m.as||"—"}<small>${m.ao||""}</small></div></div>
-    <div class="hero-team"><div class="hero-flag">${m.bf}</div><div class="hero-name">${m.b}</div><div class="hero-score">${m.bs||"—"}<small>${m.bo||""}</small></div></div>
-   </div>
-   <div class="hero-result">${m.state} ${m.time}</div>
-   <div class="demo-label">DEMO DATA • NOT OFFICIAL LIVE SCORES</div>
-  </div>
-  <div class="match-tabs">
-   <button class="active" onclick="openMatchTab('commentary',this)">Commentary</button>
-   <button onclick="openMatchTab('predict',this)">Predict</button>
-   <button onclick="openMatchTab('scorecard',this)">Scorecard</button>
-   <button onclick="openMatchTab('stats',this)">Stats</button>
-   <button onclick="openMatchTab('info',this)">Info</button>
-  </div>
-  <div id="commentary" class="tab-panel active"></div>
-  <div id="predict" class="tab-panel"></div>
-  <div id="scorecard" class="tab-panel"></div>
-  <div id="stats" class="tab-panel"></div>
-  <div id="info" class="tab-panel"></div>`;
- renderCommentary();renderPredict();renderScorecard();renderStats();renderInfo();
-}
-function openMatchTab(id,btn){
- document.querySelectorAll(".match-tabs button").forEach(b=>b.classList.remove("active"));
- document.querySelectorAll(".tab-panel").forEach(p=>p.classList.remove("active"));
- btn.classList.add("active");
- document.getElementById(id).classList.add("active");
- resetContent();
-}
-function renderCommentary(){
- const events=[
-  ["19.2","2","Two runs taken. Batter works the ball into the gap."],
-  ["19.1","4","FOUR! A beautiful shot through the covers."],
-  ["19.0","1","A quick single taken."],
-  ["18.5","6","SIX! The ball sails over the boundary."],
-  ["18.4","W","WICKET! The batter is caught in the deep."]
- ];
- document.getElementById("commentary").innerHTML=`<div class="panel"><div class="panel-title">Ball by Ball Commentary</div>
- ${events.map(e=>`<div class="commentary"><div class="over-label">OVER ${e[0]}</div><div class="ball-line"><div class="ball ${e[1]==="4"?"four":e[1]==="6"?"six":e[1]==="W"?"wicket":""}">${e[1]}</div><div class="comment-text">${e[2]}<small>Sample commentary • Demo event</small></div></div></div>`).join("")}</div>`;
+function openMatch(id,push=true){
+currentMatch=matches.find(m=>m.id===id);
+if(!currentMatch)return;
+currentPage="MatchCentre";
+activeMatchTab="commentary";
+if(push)history.pushState({page:"MatchCentre",matchId:id,tab:activeMatchTab},"","#match-"+id);
+renderMatchCentre();
+saveNavigation();
+resetContent();
 }
 
-/* PREDICTIONS */
+function renderMatchCentre(){
+const m=currentMatch;
+setTopTabs(false);
+document.getElementById("content").innerHTML=`
+<button class="back-button" onclick="navigate('Matches')">← Back to Matches</button>
+<div class="match-hero">
+<div class="hero-series">${m.series} • ${m.type}</div>
+<div class="hero-status">${m.kind==="live"?"● LIVE MATCH":m.state.toUpperCase()}</div>
+<div class="hero-teams">
+<div class="hero-team"><div class="hero-flag">${m.af}</div><div class="hero-name">${m.a}</div><div class="hero-score">${m.as||"—"}<small>${m.ao||""}</small></div></div>
+<div class="hero-team"><div class="hero-flag">${m.bf}</div><div class="hero-name">${m.b}</div><div class="hero-score">${m.bs||"—"}<small>${m.bo||""}</small></div></div>
+</div>
+<div class="hero-result">${m.state} ${m.time}</div>
+<div class="demo-label">DEMO DATA • NOT OFFICIAL LIVE SCORES</div>
+</div>
+<div class="match-tabs">
+<button data-tab="commentary" onclick="openMatchTab('commentary',this)">Commentary</button>
+<button data-tab="predict" onclick="openMatchTab('predict',this)">Predict</button>
+<button data-tab="scorecard" onclick="openMatchTab('scorecard',this)">Scorecard</button>
+<button data-tab="stats" onclick="openMatchTab('stats',this)">Stats</button>
+<button data-tab="info" onclick="openMatchTab('info',this)">Info</button>
+</div>
+<div id="commentary" class="tab-panel"></div>
+<div id="predict" class="tab-panel"></div>
+<div id="scorecard" class="tab-panel"></div>
+<div id="stats" class="tab-panel"></div>
+<div id="info" class="tab-panel"></div>`;
+renderCommentary();renderPredict();renderScorecard();renderStats();renderInfo();
+openMatchTab(activeMatchTab,null,false);
+}
+
+function openMatchTab(id,btn,push=true){
+activeMatchTab=id;
+document.querySelectorAll(".match-tabs button").forEach(b=>b.classList.toggle("active",b.dataset.tab===id));
+document.querySelectorAll(".tab-panel").forEach(p=>p.classList.toggle("active",p.id===id));
+if(push){
+history.pushState({page:"MatchCentre",matchId:currentMatch.id,tab:id},"","#match-"+currentMatch.id+"-"+id);
+}
+saveNavigation();
+}
+
+function renderCommentary(){
+const events=[
+["19.2","2","Two runs taken. Batter works the ball into the gap."],
+["19.1","4","FOUR! A beautiful shot through the covers."],
+["19.0","1","A quick single taken."],
+["18.5","6","SIX! The ball sails over the boundary."],
+["18.4","W","WICKET! The batter is caught in the deep."]
+];
+document.getElementById("commentary").innerHTML=`<div class="panel"><div class="panel-title">Ball by Ball Commentary</div>
+${events.map(e=>`<div class="commentary"><div class="over-label">OVER ${e[0]}</div><div class="ball-line"><div class="ball ${e[1]==="4"?"four":e[1]==="6"?"six":e[1]==="W"?"wicket":""}">${e[1]}</div><div class="comment-text">${e[2]}<small>Sample commentary • Demo event</small></div></div></div>`).join("")}</div>`;
+}
+
+/* FREE POINT PREDICTIONS */
 function predictionKey(){return "empirePrediction_"+currentMatch.id}
 function challengeKey(){return "empireChallenges_"+currentMatch.id}
-function friendListKey(){return "empireFriends"}
 
 function renderPredict(){
- selectedPrediction="";
- const m=currentMatch;
- const saved=localStorage.getItem(predictionKey());
- const myPrediction=saved?JSON.parse(saved):null;
+selectedPrediction="";
+const m=currentMatch;
+const saved=localStorage.getItem(predictionKey());
+const myPrediction=saved?JSON.parse(saved):null;
+document.getElementById("predict").innerHTML=`
+<div class="predict-wrap">
+<div class="predict-wallet">
+<div>
+<small>MY EMPIRE ID</small>
+<div class="predict-id">${empireUserId}</div>
+</div>
+<div style="text-align:right;cursor:pointer" onclick="openEmpireWallet()">
+<small>POINTS WALLET • TAP TO OPEN</small>
+<div class="predict-balance">${empirePoints}</div>
+</div>
+</div>
 
- document.getElementById("predict").innerHTML=`
- <div class="predict-wrap">
+<div class="predict-title">🏆 Who will win this match?</div>
+<div class="predict-teams">
+<div class="predict-team" id="predictTeamA" onclick="selectPredictTeam('A')">
+<div class="flag">${m.af}</div><strong>${m.a}</strong><small>Select Team</small>
+</div>
+<div class="predict-team" id="predictTeamB" onclick="selectPredictTeam('B')">
+<div class="flag">${m.bf}</div><strong>${m.b}</strong><small>Select Team</small>
+</div>
+</div>
 
-  <div class="predict-wallet">
-   <div>
-    <small>MY EMPIRE ID</small>
-    <div class="predict-id">${empireUserId}</div>
-   </div>
-   <div style="text-align:right;cursor:pointer" onclick="openEmpireWallet()">
-    <small>POINTS WALLET</small>
-    <div class="predict-balance">${empirePoints}</div>
-   </div>
-  </div>
+<div class="predict-title">Choose free prediction points</div>
+<input class="predict-input" type="number" id="predictAmount" min="1" max="${empirePoints}" placeholder="Enter points to use">
+<button class="predict-action" onclick="submitPrediction()">CONFIRM PREDICTION</button>
+<div class="predict-note">Free entertainment points only. No cash value. Points used for a prediction are deducted from your virtual balance.</div>
 
-  <div class="predict-title">🏆 Who will win this match?</div>
-  <div class="predict-teams">
-   <div class="predict-team" id="predictTeamA" onclick="selectPredictTeam('A')">
-    <div class="flag">${m.af}</div>
-    <strong>${m.a}</strong>
-    <small>Select Team</small>
-   </div>
-   <div class="predict-team" id="predictTeamB" onclick="selectPredictTeam('B')">
-    <div class="flag">${m.bf}</div>
-    <strong>${m.b}</strong>
-    <small>Select Team</small>
-   </div>
-  </div>
+<div class="predict-title">👥 Friends Challenge</div>
+<div class="panel" style="padding:14px">
+<strong style="font-size:13px">Invite a friend using their ID</strong>
+<div class="predict-friend">
+<input class="predict-input" id="friendId" maxlength="4" inputmode="numeric" placeholder="Enter 4-digit ID">
+<button class="primary-btn" onclick="inviteFriend()">Invite</button>
+</div>
+<div class="predict-note">Your ID: ${empireUserId}. Share this ID with your friends.</div>
+</div>
 
-  <button class="predict-action" onclick="submitPrediction()">CONFIRM FREE PREDICTION</button>
-  <div class="predict-note">Free prediction only. No points are deducted for selecting a team.</div>
-
-  <div class="predict-title">👥 Friends Challenge</div>
-  <div class="panel" style="padding:14px">
-   <strong style="font-size:13px">Invite a friend using their ID</strong>
-   <div class="predict-friend">
-    <input class="predict-input" id="friendId" maxlength="4" inputmode="numeric" placeholder="Enter 4-digit ID">
-    <button class="primary-btn" onclick="inviteFriend()">Invite</button>
-   </div>
-   <div class="predict-note">Your ID: ${empireUserId}. Share this ID with your friends.</div>
-  </div>
-
-  <div class="predict-title">My Match Prediction</div>
-  <div id="myPrediction"></div>
-
-  <div class="predict-title">Head-to-Head Challenges</div>
-  <div id="friendChallenges"></div>
-
-  <div class="predict-title">🏅 Points Leaderboard</div>
-  <div class="predict-record">
-   <strong>Your EMPIRE Points</strong>
-   <div style="font-size:22px;color:var(--green);font-weight:800;margin-top:7px">${empirePoints}</div>
-   <small>Free points leaderboard • No cash value</small>
-  </div>
- </div>`;
-
- renderMyPrediction();
- renderFriendChallenges();
+<div class="predict-title">My Match Prediction</div><div id="myPrediction"></div>
+<div class="predict-title">Head-to-Head Challenges</div><div id="friendChallenges"></div>
+<div class="predict-title">🏅 Points Leaderboard</div>
+<div class="predict-record"><strong>Your EMPIRE Points</strong><div style="font-size:22px;color:var(--green);font-weight:800;margin-top:7px">${empirePoints}</div><small>Free virtual points • No cash value</small></div>
+</div>`;
+renderMyPrediction();renderFriendChallenges();
 }
 
 function selectPredictTeam(team){
- if(localStorage.getItem(predictionKey())){
-  toast("Prediction already submitted for this match");
-  return;
- }
- selectedPrediction=team;
- document.getElementById("predictTeamA").classList.toggle("selected",team==="A");
- document.getElementById("predictTeamB").classList.toggle("selected",team==="B");
+if(localStorage.getItem(predictionKey())){
+toast("Prediction already submitted for this match");return;
+}
+selectedPrediction=team;
+document.getElementById("predictTeamA").classList.toggle("selected",team==="A");
+document.getElementById("predictTeamB").classList.toggle("selected",team==="B");
 }
 
 function submitPrediction(){
- if(!selectedPrediction){
-  toast("Please select a team first");
-  return;
- }
- if(localStorage.getItem(predictionKey())){
-  toast("You already predicted for this match");
-  return;
- }
-
- const team=selectedPrediction==="A"?currentMatch.a:currentMatch.b;
- const prediction={
-  matchId:currentMatch.id,
-  match:currentMatch.a+" vs "+currentMatch.b,
-  team:team,
-  status:"Pending",
-  date:new Date().toLocaleString()
- };
-
- localStorage.setItem(predictionKey(),JSON.stringify(prediction));
- toast("Free prediction submitted!");
- renderPredict();
+if(!selectedPrediction){toast("Please select a team first");return;}
+if(localStorage.getItem(predictionKey())){toast("You already predicted for this match");return;}
+const amount=Number(document.getElementById("predictAmount").value);
+if(!Number.isInteger(amount)||amount<1){toast("Enter valid points");return;}
+if(amount>empirePoints){toast("Not enough free points in wallet");return;}
+const team=selectedPrediction==="A"?currentMatch.a:currentMatch.b;
+const prediction={
+matchId:currentMatch.id,
+match:currentMatch.a+" vs "+currentMatch.b,
+team:team,
+amount:amount,
+status:"Pending",
+date:new Date().toLocaleString()
+};
+empirePoints-=amount;
+saveEmpirePoints();
+addPointHistory("-"+amount+" points • Prediction on "+prediction.match);
+localStorage.setItem(predictionKey(),JSON.stringify(prediction));
+toast("Prediction submitted!");
+renderPredict();
 }
 
 function renderMyPrediction(){
- const el=document.getElementById("myPrediction");
- if(!el)return;
- const saved=localStorage.getItem(predictionKey());
- if(!saved){
-  el.innerHTML=`<div class="section-note">No prediction submitted for this match yet.</div>`;
-  return;
- }
- const p=JSON.parse(saved);
- el.innerHTML=`<div class="predict-record">
-  <strong>${p.match}</strong>
-  <div style="margin-top:8px;color:var(--green)">Your prediction: ${p.team}</div>
-  <small>Status: ${p.status}</small>
- </div>`;
+const el=document.getElementById("myPrediction");
+if(!el)return;
+const saved=localStorage.getItem(predictionKey());
+if(!saved){el.innerHTML=`<div class="section-note">No prediction submitted for this match yet.</div>`;return;}
+const p=JSON.parse(saved);
+el.innerHTML=`<div class="predict-record"><strong>${escapeHTML(p.match)}</strong><div style="margin-top:8px;color:var(--green)">Your prediction: ${escapeHTML(p.team)}</div><small>Points used: ${p.amount}</small><small>Status: ${escapeHTML(p.status)}</small></div>`;
 }
 
-/* FRIEND CHALLENGE - LOCAL DEMO */
+/* LOCAL FRIEND CHALLENGE DEMO */
 function inviteFriend(){
- const input=document.getElementById("friendId");
- const id=input.value.trim();
-
- if(!/^[0-9]{4}$/.test(id)){
-  toast("Enter a valid 4-digit ID");
-  return;
- }
- if(id===empireUserId){
-  toast("You cannot invite your own ID");
-  return;
- }
-
- const challenges=JSON.parse(localStorage.getItem(challengeKey())||"[]");
- if(challenges.some(c=>c.friendId===id)){
-  toast("Challenge already exists");
-  return;
- }
-
- challenges.unshift({
-  id:"CH"+Date.now(),
-  matchId:currentMatch.id,
-  match:currentMatch.a+" vs "+currentMatch.b,
-  friendId:id,
-  creatorId:empireUserId,
-  creatorTeam:"",
-  friendTeam:"",
-  status:"Waiting for team selection",
-  date:new Date().toLocaleString()
- });
-
- localStorage.setItem(challengeKey(),JSON.stringify(challenges));
- input.value="";
- renderFriendChallenges();
- toast("Demo invite created");
+const input=document.getElementById("friendId");
+const id=input.value.trim();
+if(!/^[0-9]{4}$/.test(id)){toast("Enter a valid 4-digit ID");return;}
+if(id===empireUserId){toast("You cannot invite your own ID");return;}
+const challenges=JSON.parse(localStorage.getItem(challengeKey())||"[]");
+if(challenges.some(c=>c.friendId===id)){toast("Challenge already exists");return;}
+challenges.unshift({
+id:"CH"+Date.now(),matchId:currentMatch.id,
+match:currentMatch.a+" vs "+currentMatch.b,
+friendId:id,creatorId:empireUserId,creatorTeam:"",
+friendTeam:"",status:"Waiting for team selection",
+date:new Date().toLocaleString()
+});
+localStorage.setItem(challengeKey(),JSON.stringify(challenges));
+input.value="";
+renderFriendChallenges();
+toast("Demo invite created");
 }
 
 function chooseChallengeTeam(challengeId,team){
- const challenges=JSON.parse(localStorage.getItem(challengeKey())||"[]");
- const item=challenges.find(c=>c.id===challengeId);
- if(!item)return;
-
- if(team==="A"||team==="B"){
-  item.creatorTeam=team;
-  item.status="Your prediction selected - waiting for friend";
- }
- localStorage.setItem(challengeKey(),JSON.stringify(challenges));
- renderFriendChallenges();
- toast("Your challenge prediction saved");
+const challenges=JSON.parse(localStorage.getItem(challengeKey())||"[]");
+const item=challenges.find(c=>c.id===challengeId);
+if(!item)return;
+item.creatorTeam=team;
+item.status="Your prediction selected - waiting for friend";
+localStorage.setItem(challengeKey(),JSON.stringify(challenges));
+renderFriendChallenges();
+toast("Challenge selection saved");
 }
 
 function renderFriendChallenges(){
- const el=document.getElementById("friendChallenges");
- if(!el)return;
-
- const challenges=JSON.parse(localStorage.getItem(challengeKey())||"[]");
- if(!challenges.length){
-  el.innerHTML=`<div class="section-note">No friend challenges yet.</div>`;
-  return;
- }
-
- el.innerHTML=challenges.map(c=>{
-  const selected=c.creatorTeam==="A"?currentMatch.a:c.creatorTeam==="B"?currentMatch.b:"Not selected";
-  return `<div class="predict-record">
-   <strong>${c.match}</strong>
-   <small>Friend ID: ${c.friendId}</small>
-   <small>Your selection: ${selected}</small>
-   <small>${c.status}</small>
-   <div class="predict-note">Choose your team for this friendly prediction challenge:</div>
-   <div class="predict-teams">
-    <button class="predict-secondary" onclick="chooseChallengeTeam('${c.id}','A')">${currentMatch.a}</button>
-    <button class="predict-secondary" onclick="chooseChallengeTeam('${c.id}','B')">${currentMatch.b}</button>
-   </div>
-   <small>Demo only: friend must join through a connected account to submit their own selection.</small>
-  </div>`;
- }).join("");
+const el=document.getElementById("friendChallenges");
+if(!el)return;
+const challenges=JSON.parse(localStorage.getItem(challengeKey())||"[]");
+if(!challenges.length){el.innerHTML=`<div class="section-note">No friend challenges yet.</div>`;return;}
+el.innerHTML=challenges.map(c=>{
+const selected=c.creatorTeam==="A"?currentMatch.a:c.creatorTeam==="B"?currentMatch.b:"Not selected";
+return `<div class="predict-record"><strong>${escapeHTML(c.match)}</strong><small>Friend ID: ${c.friendId}</small><small>Your selection: ${selected}</small><small>${escapeHTML(c.status)}</small><div class="predict-note">Choose your team for this friendly demo challenge:</div><div class="predict-teams"><button class="predict-secondary" onclick="chooseChallengeTeam('${c.id}','A')">${currentMatch.a}</button><button class="predict-secondary" onclick="chooseChallengeTeam('${c.id}','B')">${currentMatch.b}</button></div><small>Demo only: invitations are stored on this device, not sent to another user.</small></div>`;
+}).join("");
 }
 
 /* SCORECARD */
 function renderScorecard(){
- document.getElementById("scorecard").innerHTML=`
- <div class="panel"><div class="panel-title">${currentMatch.a} • Batting</div>
- <table class="score-table">
- <tr><th>Batter</th><th>R</th><th>B</th><th>4s</th><th>6s</th><th>SR</th></tr>
- <tr><td>Demo Batter 1<span class="sub">not out</span></td><td>72</td><td>44</td><td>7</td><td>3</td><td>163.6</td></tr>
- <tr><td>Demo Batter 2<span class="sub">c Fielder b Bowler</span></td><td>38</td><td>25</td><td>4</td><td>1</td><td>152.0</td></tr>
- <tr><td>Demo Batter 3<span class="sub">not out</span></td><td>21</td><td>12</td><td>2</td><td>1</td><td>175.0</td></tr>
- </table><div class="info-row"><span>Total</span><strong>${currentMatch.as||"Demo score"}</strong></div></div>
- <div class="panel"><div class="panel-title">${currentMatch.b} • Bowling</div>
- <table class="score-table"><tr><th>Bowler</th><th>O</th><th>M</th><th>R</th><th>W</th><th>ECON</th></tr>
- <tr><td>Demo Bowler 1</td><td>4</td><td>0</td><td>32</td><td>1</td><td>8.00</td></tr>
- <tr><td>Demo Bowler 2</td><td>3</td><td>0</td><td>27</td><td>2</td><td>9.00</td></tr></table></div>
- <div class="section-note">Illustrative scorecard only. Not official statistics.</div>`;
+document.getElementById("scorecard").innerHTML=`
+<div class="panel"><div class="panel-title">${currentMatch.a} • Batting</div>
+<table class="score-table">
+<tr><th>Batter</th><th>R</th><th>B</th><th>4s</th><th>6s</th><th>SR</th></tr>
+<tr><td>Demo Batter 1<span class="sub">not out</span></td><td>72</td><td>44</td><td>7</td><td>3</td><td>163.6</td></tr>
+<tr><td>Demo Batter 2<span class="sub">c Fielder b Bowler</span></td><td>38</td><td>25</td><td>4</td><td>1</td><td>152.0</td></tr>
+<tr><td>Demo Batter 3<span class="sub">not out</span></td><td>21</td><td>12</td><td>2</td><td>1</td><td>175.0</td></tr>
+</table><div class="info-row"><span>Total</span><strong>${currentMatch.as||"Demo score"}</strong></div></div>
+<div class="panel"><div class="panel-title">${currentMatch.b} • Bowling</div>
+<table class="score-table"><tr><th>Bowler</th><th>O</th><th>M</th><th>R</th><th>W</th><th>ECON</th></tr>
+<tr><td>Demo Bowler 1</td><td>4</td><td>0</td><td>32</td><td>1</td><td>8.00</td></tr>
+<tr><td>Demo Bowler 2</td><td>3</td><td>0</td><td>27</td><td>2</td><td>9.00</td></tr></table></div>
+<div class="section-note">Illustrative scorecard only. Not official statistics.</div>`;
 }
 function renderStats(){
- document.getElementById("stats").innerHTML=`<div class="panel"><div class="panel-title">Match Statistics</div>
- ${statBar("Boundaries","12","9",58)}${statBar("Dot Balls","18","22",45)}${statBar("Run Rate","9.62","8.45",72)}${statBar("Wickets","4","3",57)}</div>`;
+document.getElementById("stats").innerHTML=`<div class="panel"><div class="panel-title">Match Statistics</div>
+${statBar("Boundaries","12","9",58)}${statBar("Dot Balls","18","22",45)}${statBar("Run Rate","9.62","8.45",72)}${statBar("Wickets","4","3",57)}</div>`;
 }
 function statBar(label,a,b,p){return `<div class="stat-row"><div class="stat-heading"><span>${label}</span><strong>${a} - ${b}</strong></div><div class="stat-bar"><div style="width:${p}%"></div></div></div>`}
 function renderInfo(){
- const m=currentMatch;
- document.getElementById("info").innerHTML=`<div class="panel"><div class="panel-title">Match Information</div>
- <div class="info-row"><span>Series</span><span>${m.series}</span></div>
- <div class="info-row"><span>Match</span><span>${m.type}</span></div>
- <div class="info-row"><span>Date</span><span>${m.date}</span></div>
- <div class="info-row"><span>Venue</span><span>${m.venue}</span></div>
- <div class="info-row"><span>Format</span><span>${m.type.includes("Test")?"Test":"Limited Overs"}</span></div></div>`;
+const m=currentMatch;
+document.getElementById("info").innerHTML=`<div class="panel"><div class="panel-title">Match Information</div>
+<div class="info-row"><span>Series</span><span>${m.series}</span></div>
+<div class="info-row"><span>Match</span><span>${m.type}</span></div>
+<div class="info-row"><span>Date</span><span>${m.date}</span></div>
+<div class="info-row"><span>Venue</span><span>${m.venue}</span></div>
+<div class="info-row"><span>Format</span><span>${m.type.includes("Test")?"Test":"Limited Overs"}</span></div></div>`;
 }
 
 /* HOME */
 function renderHome(){
- document.getElementById("content").innerHTML=`
- <div class="page-heading"><h2>Explore Cricket</h2><small>EMPIRE</small></div>
- <div class="panel" style="padding:22px;background:linear-gradient(130deg,#183b5b,#14232e)">
- <div style="font-size:25px;font-weight:800">INFINITE CRICKET</div>
- <p style="color:#c2d2df;line-height:1.6">Live matches, scores, news and everything cricket.</p>
- <button class="primary-btn" onclick="navigate('Matches')">Explore Matches</button></div>
- <div class="page-heading"><h2>Live Matches</h2><small>VIEW ALL</small></div>
- ${matches.filter(m=>m.kind==="live").map(matchCard).join("")}
- <div class="page-heading"><h2>Latest News</h2></div>${newsMarkup()}`;
+document.getElementById("content").innerHTML=`
+<div class="page-heading"><h2>Explore Cricket</h2><small>EMPIRE</small></div>
+<div class="panel" style="padding:22px;background:linear-gradient(130deg,#183b5b,#14232e)">
+<div style="font-size:25px;font-weight:800">INFINITE CRICKET</div>
+<p style="color:#c2d2df;line-height:1.6">Live matches, scores, news and everything cricket.</p>
+<button class="primary-btn" onclick="navigate('Matches')">Explore Matches</button></div>
+<div class="page-heading"><h2>Live Matches</h2><small>VIEW ALL</small></div>
+${matches.filter(m=>m.kind==="live").map(matchCard).join("")}
+<div class="page-heading"><h2>Latest News</h2></div>${newsMarkup()}`;
 }
 function renderSeries(){
- document.getElementById("content").innerHTML=`
- <div class="page-heading"><h2>Cricket Series</h2></div>
- ${[["🇱🇰","Sri Lanka tour of India 2026","T20I • 3 Matches"],["🇳🇿","New Zealand tour of Australia 2026","Test • 3 Matches"],["🏆","Demo Premier League 2026","T20 • 12 Matches"]].map(x=>`<div class="panel"><div class="list-item" onclick="navigate('Fixtures')"><div class="list-avatar">${x[0]}</div><div class="list-main"><strong>${x[1]}</strong><small>${x[2]}</small></div><span class="list-arrow">›</span></div></div>`).join("")}
- <div class="panel-title">Demo Points Table</div>
- <div class="panel"><table class="score-table"><tr><th>Team</th><th>M</th><th>W</th><th>L</th><th>PTS</th></tr><tr><td>India</td><td>2</td><td>2</td><td>0</td><td>4</td></tr><tr><td>Sri Lanka</td><td>2</td><td>0</td><td>2</td><td>0</td></tr></table></div>`;
+document.getElementById("content").innerHTML=`
+<div class="page-heading"><h2>Cricket Series</h2></div>
+${[["🇱🇰","Sri Lanka tour of India 2026","T20I • 3 Matches"],["🇳🇿","New Zealand tour of Australia 2026","Test • 3 Matches"],["🏆","Demo Premier League 2026","T20 • 12 Matches"]].map(x=>`<div class="panel"><div class="list-item" onclick="navigate('Fixtures')"><div class="list-avatar">${x[0]}</div><div class="list-main"><strong>${x[1]}</strong><small>${x[2]}</small></div><span class="list-arrow">›</span></div></div>`).join("")}
+<div class="panel-title">Demo Points Table</div>
+<div class="panel"><table class="score-table"><tr><th>Team</th><th>M</th><th>W</th><th>L</th><th>PTS</th></tr><tr><td>India</td><td>2</td><td>2</td><td>0</td><td>4</td></tr><tr><td>Sri Lanka</td><td>2</td><td>0</td><td>2</td><td>0</td></tr></table></div>`;
 }
 function renderFixtures(){
- document.getElementById("content").innerHTML=`<div class="page-heading"><h2>Fixtures & Results</h2></div>
- ${matches.map(m=>`<div class="panel"><div class="list-item" onclick="openMatch(${m.id})"><div class="list-main"><strong>${m.a} vs ${m.b}</strong><small>${m.series} • ${m.type}</small><small>${m.date} • ${m.state}</small></div><span class="list-arrow">›</span></div></div>`).join("")}`;
+document.getElementById("content").innerHTML=`<div class="page-heading"><h2>Fixtures & Results</h2></div>
+${matches.map(m=>`<div class="panel"><div class="list-item" onclick="openMatch(${m.id})"><div class="list-main"><strong>${m.a} vs ${m.b}</strong><small>${m.series} • ${m.type}</small><small>${m.date} • ${m.state}</small></div><span class="list-arrow">›</span></div></div>`).join("")}`;
 }
 function renderPlayers(){
- const players=[["Virat Kohli","India • Batter"],["Rohit Sharma","India • Batter"],["Jasprit Bumrah","India • Bowler"],["Steve Smith","Australia • Batter"],["Kane Williamson","New Zealand • Batter"]];
- document.getElementById("content").innerHTML=`<div class="page-heading"><h2>Players</h2></div>
- ${players.map(p=>`<div class="panel"><div class="list-item" onclick="showPlayer('${p[0]}','${p[1]}')"><div class="list-avatar">🏏</div><div class="list-main"><strong>${p[0]}</strong><small>${p[1]}</small></div><span class="list-arrow">›</span></div></div>`).join("")}`;
+const players=[["Virat Kohli","India • Batter"],["Rohit Sharma","India • Batter"],["Jasprit Bumrah","India • Bowler"],["Steve Smith","Australia • Batter"],["Kane Williamson","New Zealand • Batter"]];
+document.getElementById("content").innerHTML=`<div class="page-heading"><h2>Players</h2></div>
+${players.map(p=>`<div class="panel"><div class="list-item" onclick="showPlayer('${p[0]}','${p[1]}')"><div class="list-avatar">🏏</div><div class="list-main"><strong>${p[0]}</strong><small>${p[1]}</small></div><span class="list-arrow">›</span></div></div>`).join("")}`;
 }
-function showPlayer(name,detail){
- document.getElementById("content").innerHTML=`<button class="back-button" onclick="navigate('Players')">← Players</button><div class="panel" style="padding:25px;text-align:center"><div style="font-size:60px">🏏</div><h2>${name}</h2><p style="color:var(--muted)">${detail}</p><div class="info-row"><span>Matches</span><span>Demo data</span></div><div class="info-row"><span>Runs</span><span>Demo data</span></div><div class="info-row"><span>Average</span><span>Demo data</span></div></div>`;
+function showPlayer(name,detail,push=true){
+currentPlayer={name,detail};
+currentPage="Player";
+if(push)history.pushState({page:"Player",player:currentPlayer},"","#player");
+document.getElementById("content").innerHTML=`<button class="back-button" onclick="navigate('Players')">← Players</button><div class="panel" style="padding:25px;text-align:center"><div style="font-size:60px">🏏</div><h2>${name}</h2><p style="color:var(--muted)">${detail}</p><div class="info-row"><span>Matches</span><span>Demo data</span></div><div class="info-row"><span>Runs</span><span>Demo data</span></div><div class="info-row"><span>Average</span><span>Demo data</span></div></div>`;
+saveNavigation();
 }
 function newsMarkup(){return `<div class="panel"><div class="news-card"><strong>Cricket updates and match analysis</strong><small>EMPIRE • Demo news</small></div><div class="news-card"><strong>Latest cricket stories and player updates</strong><small>EMPIRE • Demo news</small></div></div>`}
 function renderNews(){document.getElementById("content").innerHTML=`<div class="page-heading"><h2>Cricket News</h2></div>${newsMarkup()}`}
 function renderSocial(){
- document.getElementById("content").innerHTML=`<div class="page-heading"><h2>EMPIRE Social</h2></div>
- <div class="social-compose"><div class="list-avatar">👤</div><input id="postInput" placeholder="Share your cricket thoughts..."><button class="primary-btn" onclick="createPost()">Post</button></div>
- <div id="posts"><div class="post"><strong>EMPIRE Cricket</strong><small> • Community</small><p>Welcome to the EMPIRE cricket community!</p>♡ 12 &nbsp; Comment</div></div>`;
+document.getElementById("content").innerHTML=`<div class="page-heading"><h2>EMPIRE Social</h2></div>
+<div class="social-compose"><div class="list-avatar">👤</div><input id="postInput" placeholder="Share your cricket thoughts..."><button class="primary-btn" onclick="createPost()">Post</button></div>
+<div id="posts"><div class="post"><strong>EMPIRE Cricket</strong><small> • Community</small><p>Welcome to the EMPIRE cricket community!</p>♡ 12 &nbsp; Comment</div></div>`;
 }
 function createPost(){
- const input=document.getElementById("postInput");
- if(!input.value.trim()){toast("Write something first");return}
- document.getElementById("posts").insertAdjacentHTML("afterbegin",`<div class="post"><strong>You</strong><small> • Just now</small><p>${escapeHTML(input.value)}</p>♡ 0</div>`);
- input.value="";
+const input=document.getElementById("postInput");
+if(!input.value.trim()){toast("Write something first");return}
+document.getElementById("posts").insertAdjacentHTML("afterbegin",`<div class="post"><strong>You</strong><small> • Just now</small><p>${escapeHTML(input.value)}</p>♡ 0</div>`);
+input.value="";
 }
-function escapeHTML(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function renderVideos(){
- document.getElementById("content").innerHTML=`<div class="page-heading"><h2>Cricket Videos</h2></div>
- ${["Match Highlights","Best Cricket Moments","Top Sixes","Top Wickets"].map(x=>`<div class="video-card" onclick="toast('Video source needs to be connected')"><div class="video-thumb">▶</div><div class="video-description">${x}<small>EMPIRE Cricket</small></div></div>`).join("")}`;
+document.getElementById("content").innerHTML=`<div class="page-heading"><h2>Cricket Videos</h2></div>
+${["Match Highlights","Best Cricket Moments","Top Sixes","Top Wickets"].map(x=>`<div class="video-card" onclick="toast('Video source needs to be connected')"><div class="video-thumb">▶</div><div class="video-description">${x}<small>EMPIRE Cricket</small></div></div>`).join("")}`;
 }
 function renderRankings(){
- document.getElementById("content").innerHTML=`<div class="page-heading"><h2>Cricket Rankings</h2></div><div class="panel">
- ${["India","Australia","England","South Africa","New Zealand"].map((x,i)=>`<div class="list-item"><strong>${i+1}</strong><div class="list-main"><strong>${x}</strong><small>Sample ranking</small></div></div>`).join("")}</div>`;
+document.getElementById("content").innerHTML=`<div class="page-heading"><h2>Cricket Rankings</h2></div><div class="panel">
+${["India","Australia","England","South Africa","New Zealand"].map((x,i)=>`<div class="list-item"><strong>${i+1}</strong><div class="list-main"><strong>${x}</strong><small>Sample ranking</small></div></div>`).join("")}</div>`;
 }
 function renderMore(){
- document.getElementById("content").innerHTML=`<div class="page-heading"><h2>More</h2></div>
- ${["Fixtures","Players","News","Rankings","Notifications","Settings","About EMPIRE"].map(x=>`<div class="panel"><div class="list-item" onclick="navigate('${x}')"><div class="list-main"><strong>${x}</strong></div><span class="list-arrow">›</span></div></div>`).join("")}`;
+document.getElementById("content").innerHTML=`<div class="page-heading"><h2>More</h2></div>
+${["Fixtures","Players","News","Rankings","Notifications","Settings","About EMPIRE"].map(x=>`<div class="panel"><div class="list-item" onclick="navigate('${x}')"><div class="list-main"><strong>${x}</strong></div><span class="list-arrow">›</span></div></div>`).join("")}`;
 }
 function openSearch(){document.getElementById("searchModal").classList.add("show");document.getElementById("searchInput").focus()}
 function closeSearch(){document.getElementById("searchModal").classList.remove("show")}
 function performSearch(){
- const q=document.getElementById("searchInput").value.toLowerCase();
- const found=matches.filter(m=>(m.series+m.a+m.b+m.type).toLowerCase().includes(q));
- document.getElementById("searchResults").innerHTML=q?found.map(m=>`<div class="search-result" onclick="closeSearch();openMatch(${m.id})"><strong>${m.a} vs ${m.b}</strong><br><small>${m.series}</small></div>`).join("")||`<div class="section-note">No results found.</div>`:"";
+const q=document.getElementById("searchInput").value.toLowerCase();
+const found=matches.filter(m=>(m.series+m.a+m.b+m.type).toLowerCase().includes(q));
+document.getElementById("searchResults").innerHTML=q?found.map(m=>`<div class="search-result" onclick="closeSearch();openMatch(${m.id})"><strong>${m.a} vs ${m.b}</strong><br><small>${m.series}</small></div>`).join("")||`<div class="section-note">No results found.</div>`:"";
 }
 
-/* INITIAL HEADER DATA */
+/* RESTORE AND BROWSER HISTORY */
+window.addEventListener("popstate",function(){
+let state;
+try{state=JSON.parse(localStorage.getItem("empireNavigation")||"null")}catch(e){}
+if(!state)return;
+if(state.page==="MatchCentre"&&state.matchId){
+currentMatch=matches.find(m=>m.id===state.matchId);
+if(currentMatch){
+currentPage="MatchCentre";
+activeMatchTab=state.tab||"commentary";
+renderMatchCentre();
+return;
+}
+}
+if(state.page==="Player"&&state.player){
+renderPlayers();
+showPlayer(state.player.name,state.player.detail,false);
+return;
+}
+navigate(state.page||"Matches",false);
+});
+
+function boot(){
 updateEmpireWallet();
+if(localStorage.getItem("empireEntered")==="yes"){
+document.getElementById("login").classList.remove("active");
+document.getElementById("app").classList.add("active");
+restoreNavigation();
+}else{
+document.getElementById("login").classList.add("active");
+}
+}
+boot();
 </script>
 </body>
 </html>
