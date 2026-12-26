@@ -3,392 +3,366 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<meta name="theme-color" content="#08090f">
+<meta name="theme-color" content="#ffffff">
 <title>EMPIRE</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
 <style>
 :root{
---bg:#08090f;--bg2:#0b0d15;--surface:#0e1018;--card:#12141f;--card2:#171a27;
---line:#1e2130;--line2:#2a2f45;
---text:#f0f2f8;--muted:#8b90a6;--dim:#5e6480;
---violet:#7c5cff;--violet2:#5b3fe0;--pink:#ff5ea8;--mint:#4be3b0;--amber:#ffc46b;--red:#ff6b81;
+--bg:#fff;--bg2:#fdf4f5;--surface:#fff8f9;--card:#fff;
+--line:#f1e0e3;--line2:#e7cdd2;
+--text:#160a0d;--muted:#7d6a70;--dim:#a3949a;
+--red:#e8112d;--red2:#ff4d5e;--deep:#8f0a1c;--green:#0c9d6b;
 --font:'Manrope',system-ui,-apple-system,Arial,sans-serif;
 --display:'Sora','Manrope',system-ui,Arial,sans-serif;
---r:20px;
---grad:linear-gradient(135deg,#7c5cff,#ff5ea8);
---grad2:linear-gradient(135deg,#4be3b0,#38b8ff);
+--r:20px;--grad:linear-gradient(135deg,#e8112d,#ff4d5e);
+--sh:0 18px 44px -26px #7a0d1c40;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-family:var(--font);-webkit-font-smoothing:antialiased}
-body:before{
-content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
-background:
-radial-gradient(800px 520px at 10% -10%,#7c5cff33,transparent 62%),
-radial-gradient(700px 460px at 100% 4%,#ff5ea82e,transparent 60%),
-radial-gradient(900px 620px at 50% 112%,#4be3b01f,transparent 62%);
-animation:aura 22s ease-in-out infinite alternate;
-}
-@keyframes aura{from{filter:hue-rotate(0) saturate(1)}to{filter:hue-rotate(26deg) saturate(1.15)}}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+background:radial-gradient(700px 420px at 8% -8%,#ffdde2a8,transparent 60%),
+radial-gradient(600px 380px at 100% 2%,#ffe9ec99,transparent 58%),
+radial-gradient(700px 460px at 50% 112%,#ffe3e7a8,transparent 62%)}
 button,input{font-family:inherit}
-button{cursor:pointer;color:inherit;transition:transform .16s cubic-bezier(.2,.9,.3,1),background .22s,border-color .22s,color .22s,box-shadow .22s,opacity .22s}
+button{cursor:pointer;color:inherit;transition:transform .16s cubic-bezier(.2,.9,.3,1),background .2s,border-color .2s,color .2s,box-shadow .2s,opacity .2s}
 button:active{transform:scale(.96)}
 .screen{display:none;width:100%;height:100dvh;overflow:hidden;position:relative;z-index:1}
-.screen.active{display:flex;flex-direction:column;animation:fadeIn .4s ease both}
+.screen.active{display:flex;flex-direction:column;animation:fadeIn .38s ease both}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 
-/* ============ LOGIN : LOGO ONLY ============ */
-#login{align-items:center;justify-content:center;padding:0}
-.logo-stage{position:relative;display:grid;place-items:center;gap:22px}
-.logo-ring{
-position:absolute;width:190px;height:190px;border-radius:50%;
-border:1px solid #7c5cff33;box-shadow:0 0 90px -20px #7c5cff88,inset 0 0 60px -30px #ff5ea866;
-animation:ringPulse 3.4s ease-in-out infinite;
-}
-.logo-ring:after{content:"";position:absolute;inset:14px;border-radius:50%;border:1px dashed #ff5ea844;animation:spin 22s linear infinite}
-@keyframes ringPulse{0%,100%{transform:scale(.96);opacity:.55}50%{transform:scale(1.04);opacity:1}}
+/* ===== LOGIN ===== */
+#login{align-items:center;justify-content:center;background:#fff}
+.stage{position:relative;display:grid;place-items:center;gap:20px}
+.ring{position:absolute;width:186px;height:186px;border-radius:50%;border:1px solid #ffc9d1;
+box-shadow:0 0 80px -18px #ff4d5e66,inset 0 0 60px -34px #e8112d44;animation:ringp 3.2s ease-in-out infinite}
+.ring:after{content:"";position:absolute;inset:14px;border-radius:50%;border:1px dashed #ffb0bc;animation:spin 20s linear infinite}
+@keyframes ringp{0%,100%{transform:scale(.95);opacity:.6}50%{transform:scale(1.05);opacity:1}}
 @keyframes spin{to{transform:rotate(360deg)}}
-.brand{
-position:relative;font-family:var(--display);font-weight:800;font-size:clamp(42px,13vw,66px);
+.brand{position:relative;font-family:var(--display);font-weight:800;font-size:clamp(40px,12.5vw,64px);
 letter-spacing:.12em;line-height:1;display:flex;
-background:linear-gradient(120deg,#fff,#c9b6ff 40%,#ff9ecb 70%,#fff);
--webkit-background-clip:text;background-clip:text;color:transparent;
-background-size:250% 100%;animation:sheen 4.5s ease-in-out infinite;
-}
-@keyframes sheen{0%{background-position:0% 0}55%{background-position:100% 0}100%{background-position:0% 0}}
-.brand span{display:inline-block;opacity:0;transform:translateY(26px) scale(.7);filter:blur(8px);animation:letterIn .72s cubic-bezier(.2,.9,.3,1) forwards}
-.brand span:nth-child(1){animation-delay:.1s}
-.brand span:nth-child(2){animation-delay:.19s}
-.brand span:nth-child(3){animation-delay:.28s}
-.brand span:nth-child(4){animation-delay:.37s}
-.brand span:nth-child(5){animation-delay:.46s}
-.brand span:nth-child(6){animation-delay:.55s}
-@keyframes letterIn{to{opacity:1;transform:none;filter:none}}
-.logo-bar{width:132px;height:3px;border-radius:3px;background:#ffffff14;overflow:hidden;position:relative;margin-top:6px}
-.logo-bar:after{content:"";position:absolute;inset:0;width:40%;border-radius:3px;background:var(--grad);animation:load 1.9s cubic-bezier(.5,0,.5,1) forwards}
+background:linear-gradient(120deg,#8f0a1c,#e8112d 45%,#ff6b78 70%,#8f0a1c);
+-webkit-background-clip:text;background-clip:text;color:transparent;background-size:250% 100%;animation:sheen 4.4s ease-in-out infinite}
+@keyframes sheen{0%{background-position:0 0}55%{background-position:100% 0}100%{background-position:0 0}}
+.brand span{display:inline-block;opacity:0;transform:translateY(24px) scale(.7);filter:blur(8px);animation:lin .7s cubic-bezier(.2,.9,.3,1) forwards}
+.brand span:nth-child(1){animation-delay:.1s}.brand span:nth-child(2){animation-delay:.19s}
+.brand span:nth-child(3){animation-delay:.28s}.brand span:nth-child(4){animation-delay:.37s}
+.brand span:nth-child(5){animation-delay:.46s}.brand span:nth-child(6){animation-delay:.55s}
+@keyframes lin{to{opacity:1;transform:none;filter:none}}
+.bar{width:128px;height:3px;border-radius:3px;background:#f6dfe3;overflow:hidden;position:relative}
+.bar:after{content:"";position:absolute;inset:0;width:40%;border-radius:3px;background:var(--grad);animation:load 1.9s cubic-bezier(.5,0,.5,1) forwards}
 @keyframes load{to{width:100%}}
-.logo-dot{width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 0 #4be3b099;animation:pulse 1.7s infinite;position:absolute;bottom:-30px}
-@keyframes pulse{0%{box-shadow:0 0 0 0 #4be3b099}70%{box-shadow:0 0 0 10px #4be3b000}100%{box-shadow:0 0 0 0 #4be3b000}}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--red);box-shadow:0 0 0 0 #e8112d66;animation:pl 1.7s infinite;position:absolute;bottom:-28px}
+@keyframes pl{0%{box-shadow:0 0 0 0 #e8112d66}70%{box-shadow:0 0 0 10px #e8112d00}100%{box-shadow:0 0 0 0 #e8112d00}}
 
-/* ============ APP ============ */
-#app{position:relative}
-#content{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;padding:0 16px 130px}
+/* ===== HEADER ===== */
+.hdr{height:64px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;
+padding:0 16px;background:#fffffff2;border-bottom:1px solid var(--line);backdrop-filter:blur(18px);position:relative;z-index:30}
+.hdr-logo{display:flex;align-items:center;gap:9px}
+.hdr-mark{width:32px;height:32px;border-radius:10px;background:var(--grad);display:grid;place-items:center;
+font-family:var(--display);font-size:15px;font-weight:800;color:#fff;box-shadow:0 8px 20px -10px #e8112dcc}
+.hdr-word{font-family:var(--display);font-size:17px;font-weight:800;letter-spacing:.14em;
+background:linear-gradient(120deg,#8f0a1c,#e8112d 70%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.burger{width:42px;height:42px;border-radius:13px;border:1px solid var(--line2);background:#fff;
+display:grid;place-items:center;gap:4px;align-content:center;box-shadow:0 6px 16px -12px #7a0d1c55}
+.burger:active{background:#fff2f4;border-color:#ffb0bc}
+.burger i{display:block;width:17px;height:2px;border-radius:2px;background:var(--red);transition:.24s}
+.burger.on i:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.burger.on i:nth-child(2){opacity:0}
+.burger.on i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+
+/* ===== CONTENT ===== */
+#content{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;padding:0 16px 132px}
 #content::-webkit-scrollbar{display:none}
-.ctx{animation:ctxIn .42s cubic-bezier(.2,.85,.25,1) both}
-@keyframes ctxIn{from{opacity:0;transform:translateY(16px) scale(.99)}to{opacity:1;transform:none}}
-.ctx>*{animation:stagger .5s cubic-bezier(.2,.85,.25,1) both}
-.ctx>*:nth-child(1){animation-delay:.02s}
-.ctx>*:nth-child(2){animation-delay:.06s}
-.ctx>*:nth-child(3){animation-delay:.1s}
-.ctx>*:nth-child(4){animation-delay:.14s}
+.ctx{animation:ctxIn .4s cubic-bezier(.2,.85,.25,1) both}
+@keyframes ctxIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.ctx>*{animation:st .48s cubic-bezier(.2,.85,.25,1) both}
+.ctx>*:nth-child(1){animation-delay:.02s}.ctx>*:nth-child(2){animation-delay:.06s}
+.ctx>*:nth-child(3){animation-delay:.1s}.ctx>*:nth-child(4){animation-delay:.14s}
 .ctx>*:nth-child(5){animation-delay:.18s}
-.ctx>*:nth-child(6){animation-delay:.22s}
-@keyframes stagger{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes st{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 
-/* balance strip (not a header) */
-.bal-strip{display:flex;align-items:center;gap:10px;margin:20px 0 6px}
-.bal-pill{
-flex:1;display:flex;align-items:center;gap:10px;background:linear-gradient(120deg,#141726,#0e1018);
-border:1px solid var(--line2);border-radius:16px;padding:11px 14px;
-box-shadow:inset 0 1px 0 #ffffff0d;
-}
-.bal-pill b{font-family:var(--display);font-size:16px;font-weight:800;color:var(--mint)}
+.bal{display:flex;align-items:center;gap:9px;margin:18px 0 4px}
+.bal-pill{flex:1;display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line2);
+border-radius:15px;padding:11px 14px;box-shadow:0 10px 26px -22px #7a0d1c66}
+.bal-pill b{font-family:var(--display);font-size:16px;font-weight:800;color:var(--red)}
 .bal-pill small{display:block;font-size:8px;letter-spacing:.18em;color:var(--dim);font-weight:800}
-.bal-plus{
-width:44px;height:44px;border:0;border-radius:14px;background:var(--grad2);color:#04140f;
-font-size:22px;font-weight:800;line-height:1;box-shadow:0 12px 26px -14px #4be3b0cc;
-}
-.ghost-txt{
-border:1px solid var(--line2);background:#101320;border-radius:14px;padding:11px 14px;
-font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--muted);
-}
-.ghost-txt:active{border-color:#7c5cff88;color:#c3b6ff}
+.bal-plus{width:44px;height:44px;border:0;border-radius:14px;background:var(--grad);color:#fff;font-size:21px;font-weight:800;line-height:1;box-shadow:0 12px 26px -14px #e8112dcc}
+.txt-btn{border:1px solid var(--line2);background:#fff;border-radius:14px;padding:11px 13px;font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--muted)}
+.txt-btn:active{border-color:#ffb0bc;color:var(--red)}
 
-/* headings */
-.ctx-head{padding:22px 0 14px}
-.ctx-kicker{font-size:9.5px;letter-spacing:.26em;font-weight:800;color:#9d8cff;text-transform:uppercase}
-.ctx-title{font-family:var(--display);font-size:26px;font-weight:800;letter-spacing:-1px;margin-top:6px;line-height:1.1}
-.ctx-title em{font-style:normal;background:linear-gradient(120deg,#c3b6ff,#ff9ecb 60%,#fff);-webkit-background-clip:text;background-clip:text;color:transparent}
-.ctx-sub{font-size:12px;color:var(--muted);line-height:1.65;margin-top:8px}
+.head{padding:20px 0 13px}
+.kick{font-size:9.5px;letter-spacing:.26em;font-weight:800;color:var(--red);text-transform:uppercase}
+.title{font-family:var(--display);font-size:26px;font-weight:800;letter-spacing:-1px;margin-top:6px;line-height:1.12}
+.title em{font-style:normal;background:linear-gradient(120deg,#8f0a1c,#ff4d5e);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{font-size:12px;color:var(--muted);line-height:1.65;margin-top:8px}
+.back{display:inline-flex;align-items:center;gap:7px;margin:16px 0 2px;padding:9px 15px;border:1px solid var(--line2);
+background:#fff;border-radius:22px;font-size:11.5px;font-weight:800;letter-spacing:.06em;color:var(--muted)}
+.back:active{border-color:#ffb0bc;color:var(--red)}
 
-/* back */
-.back{
-display:inline-flex;align-items:center;gap:7px;margin:18px 0 4px;padding:9px 15px;
-border:1px solid var(--line2);background:#0f1220;border-radius:22px;
-font-size:11.5px;font-weight:800;letter-spacing:.06em;color:var(--muted);
-}
-.back:active{border-color:#7c5cff88;color:#c3b6ff}
-
-/* contest cards */
-.contest{
-position:relative;overflow:hidden;border-radius:var(--r);padding:16px;margin-bottom:12px;cursor:pointer;
-background:linear-gradient(160deg,#131626,#0d0f19);
-border:1px solid var(--line);
-box-shadow:0 18px 40px -28px #000;
-}
-.contest:before{
-content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
-background:linear-gradient(150deg,#7c5cff44,#ffffff05 45%,#ff5ea833);
--webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
--webkit-mask-composite:xor;mask-composite:exclude;
-}
-.contest:after{
-content:"";position:absolute;top:0;left:-60%;width:45%;height:100%;
-background:linear-gradient(100deg,transparent,#ffffff12,transparent);
-animation:cardShine 5.5s ease-in-out infinite;
-}
-@keyframes cardShine{0%{left:-60%}45%{left:120%}100%{left:120%}}
-.contest:active{transform:scale(.985);border-color:#7c5cff55}
+.contest{position:relative;overflow:hidden;border-radius:var(--r);padding:16px;margin-bottom:12px;cursor:pointer;
+background:#fff;border:1px solid var(--line);box-shadow:var(--sh)}
+.contest:before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
+background:linear-gradient(150deg,#ff4d5e33,#fff0 45%,#ff4d5e22);
+-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.contest:after{content:"";position:absolute;top:0;left:-60%;width:45%;height:100%;
+background:linear-gradient(100deg,transparent,#ff4d5e14,transparent);animation:cs 5.5s ease-in-out infinite}
+@keyframes cs{0%{left:-60%}45%{left:120%}100%{left:120%}}
+.contest:active{transform:scale(.985);border-color:#ffb0bc}
 .c-top{display:flex;align-items:center;gap:8px;font-size:10px;font-weight:800;letter-spacing:.1em;color:var(--dim);text-transform:uppercase}
-.c-live{color:var(--mint);display:flex;align-items:center;gap:5px}
-.c-live i{width:6px;height:6px;border-radius:50%;background:var(--mint);animation:pulse 1.6s infinite}
+.c-live{color:var(--green);display:flex;align-items:center;gap:5px}
+.c-live i{width:6px;height:6px;border-radius:50%;background:var(--green);animation:pl 1.6s infinite}
 .c-title{font-family:var(--display);font-size:15px;font-weight:800;letter-spacing:-.3px;margin-top:10px}
 .c-teams{display:flex;align-items:center;gap:9px;margin-top:13px}
-.c-team{flex:1;display:flex;align-items:center;gap:9px;background:#0b0d16;border:1px solid var(--line);border-radius:13px;padding:10px}
-.c-badge{
-width:30px;height:30px;border-radius:10px;display:grid;place-items:center;flex-shrink:0;
-font-family:var(--display);font-size:12px;font-weight:800;color:#0a0b12;
-background:linear-gradient(150deg,#c9b6ff,#8f7bff);
-}
-.c-team.b .c-badge{background:linear-gradient(150deg,#ffb3d5,#ff6ea9)}
+.c-team{flex:1;display:flex;align-items:center;gap:9px;background:#fff8f9;border:1px solid var(--line);border-radius:13px;padding:10px;min-width:0}
+.c-badge{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;flex-shrink:0;
+font-family:var(--display);font-size:12px;font-weight:800;color:#fff;background:linear-gradient(150deg,#e8112d,#ff6b78)}
+.c-team.b .c-badge{background:linear-gradient(150deg,#8f0a1c,#c4162f)}
 .c-name{font-size:12px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .c-vs{font-family:var(--display);font-size:10px;font-weight:800;color:var(--dim)}
 .c-foot{display:flex;align-items:center;justify-content:space-between;margin-top:13px;padding-top:12px;border-top:1px solid var(--line)}
-.c-timer{font-size:10.5px;font-weight:800;color:var(--amber);letter-spacing:.05em}
-.c-go{font-family:var(--display);font-size:10.5px;font-weight:800;letter-spacing:.12em;color:#c3b6ff}
+.c-timer{font-size:10.5px;font-weight:800;color:#c4162f;letter-spacing:.05em}
+.c-go{font-family:var(--display);font-size:10.5px;font-weight:800;letter-spacing:.12em;color:var(--red)}
 
-/* bet context */
 .team-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:16px}
-.team-tile{
-position:relative;overflow:hidden;border:1px solid var(--line2);border-radius:18px;
-background:#0d1019;padding:20px 10px;text-align:center;transition:.22s;
-}
-.team-tile:active{transform:scale(.97)}
-.team-tile .c-badge{width:46px;height:46px;font-size:17px;border-radius:15px;margin:0 auto 11px}
-.team-tile strong{display:block;font-family:var(--display);font-size:13.5px;font-weight:800}
-.team-tile .odds{
-display:inline-block;margin-top:10px;font-family:var(--display);font-size:14px;font-weight:800;
-padding:5px 16px;border-radius:9px;color:#c3b6ff;
-background:linear-gradient(180deg,#1d1a3a,#151230);border:1px solid #3d3580;
-}
-.team-tile.on{
-border-color:transparent;background:linear-gradient(160deg,#1a1533,#120f22);
-box-shadow:0 0 0 1.5px #7c5cff,0 16px 38px -22px #7c5cffcc;
-}
-.team-tile.on:after{content:"✓";position:absolute;top:9px;right:11px;font-size:11px;font-weight:800;color:#a897ff}
-.pool-row{display:flex;justify-content:space-between;align-items:center;margin:16px 2px 10px;font-size:11px;font-weight:700;color:var(--muted)}
-.pool-row b{color:var(--text);font-family:var(--display)}
-.chip-auto{font-size:8.5px;font-weight:800;letter-spacing:.1em;color:#a897ff;background:#1c1738;border:1px solid #3d3580;border-radius:20px;padding:3px 9px}
-.stake-card{background:#0b0d16;border:1px solid var(--line);border-radius:16px;padding:13px}
-.stake-top{display:flex;justify-content:space-between;font-size:11.5px;font-weight:700;color:var(--muted);margin-bottom:9px}
-.stake-top b{color:var(--mint);font-family:var(--display);font-size:15px}
-.stake-line{display:flex;gap:8px}
-.stake-in{
-flex:1;min-width:0;background:#070810;border:1px solid var(--line2);border-radius:11px;color:#fff;
-padding:11px;font-size:17px;font-weight:800;font-family:var(--display);outline:none;transition:.2s;
-}
-.stake-in:focus{border-color:#7c5cffaa;box-shadow:0 0 0 3px #7c5cff1f}
+.tile{position:relative;overflow:hidden;border:1px solid var(--line2);border-radius:18px;background:#fff;padding:20px 10px;text-align:center;transition:.22s;box-shadow:0 10px 26px -24px #7a0d1c66}
+.tile:active{transform:scale(.97)}
+.tile .c-badge{width:46px;height:46px;font-size:17px;border-radius:15px;margin:0 auto 11px}
+.tile strong{display:block;font-family:var(--display);font-size:13.5px;font-weight:800}
+.tile .odds{display:inline-block;margin-top:10px;font-family:var(--display);font-size:14px;font-weight:800;
+padding:5px 16px;border-radius:9px;color:#8f0a1c;background:#fff0f2;border:1px solid #ffc9d1}
+.tile.on{border-color:transparent;background:#fff6f7;box-shadow:0 0 0 1.6px var(--red),0 18px 40px -24px #e8112d99}
+.tile.on:after{content:"✓";position:absolute;top:9px;right:11px;font-size:11px;font-weight:800;color:var(--red)}
+.pool{display:flex;justify-content:space-between;align-items:center;margin:16px 2px 10px;font-size:11px;font-weight:700;color:var(--muted)}
+.pool b{color:var(--text);font-family:var(--display)}
+.tag-auto{font-size:8.5px;font-weight:800;letter-spacing:.1em;color:#8f0a1c;background:#fff0f2;border:1px solid #ffc9d1;border-radius:20px;padding:3px 9px}
+.stk{background:#fff8f9;border:1px solid var(--line);border-radius:16px;padding:13px}
+.stk-top{display:flex;justify-content:space-between;font-size:11.5px;font-weight:700;color:var(--muted);margin-bottom:9px}
+.stk-top b{color:var(--green);font-family:var(--display);font-size:15px}
+.stk-line{display:flex;gap:8px}
+.stk-in{flex:1;min-width:0;background:#fff;border:1px solid var(--line2);border-radius:11px;color:var(--text);
+padding:11px;font-size:17px;font-weight:800;font-family:var(--display);outline:none;transition:.2s}
+.stk-in:focus{border-color:var(--red);box-shadow:0 0 0 3px #e8112d1a}
 .quick{display:flex;gap:6px}
-.quick button{background:#141727;border:1px solid var(--line2);color:var(--muted);border-radius:10px;padding:0 11px;font-size:11.5px;font-weight:800}
-.quick button:active{border-color:var(--violet);color:#c3b6ff}
+.quick button{background:#fff;border:1px solid var(--line2);color:var(--muted);border-radius:10px;padding:0 11px;font-size:11.5px;font-weight:800}
+.quick button:active{border-color:var(--red);color:var(--red)}
 
-.cta{
-width:100%;border:0;border-radius:16px;padding:18px;margin-top:16px;position:relative;overflow:hidden;
+.cta{width:100%;border:0;border-radius:16px;padding:18px;margin-top:16px;position:relative;overflow:hidden;
 background:var(--grad);color:#fff;font-family:var(--display);font-size:13.5px;font-weight:800;letter-spacing:.14em;
-box-shadow:0 20px 46px -20px #7c5cffcc,inset 0 1px 0 #ffffff40;
-}
-.cta:before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 42%,#ffffffcc 50%,transparent 58%);transform:translateX(-120%);animation:shine 3.2s ease-in-out infinite}
-@keyframes shine{0%{transform:translateX(-120%)}55%{transform:translateX(120%)}100%{transform:translateX(120%)}}
-.cta:disabled{background:#161a28;color:#5e6480;box-shadow:inset 0 0 0 1px var(--line2)}
+box-shadow:0 20px 46px -20px #e8112dcc,inset 0 1px 0 #ffffff59}
+.cta:before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 42%,#ffffffd9 50%,transparent 58%);
+transform:translateX(-120%);animation:sh 3.2s ease-in-out infinite}
+@keyframes sh{0%{transform:translateX(-120%)}55%{transform:translateX(120%)}100%{transform:translateX(120%)}}
+.cta:disabled{background:#f4eaec;color:#a3949a;box-shadow:inset 0 0 0 1px var(--line2)}
 .cta:disabled:before{display:none}
-.cta.mint{background:var(--grad2);color:#04140f;box-shadow:0 20px 46px -20px #4be3b0cc,inset 0 1px 0 #ffffff55}
+.cta.alt{background:linear-gradient(135deg,#0f7a54,#0c9d6b);box-shadow:0 20px 46px -20px #0c9d6bcc,inset 0 1px 0 #ffffff59}
 .note{font-size:11px;color:var(--dim);line-height:1.7;margin:12px 2px 0}
 
-/* my slips */
-.slip{
-position:relative;overflow:hidden;border-radius:16px;padding:14px;margin-top:10px;
-background:linear-gradient(150deg,#1a1428,#0c0e17 60%,#0f1a17);border:1px solid var(--line);
-}
-.slip:before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;background:linear-gradient(150deg,#7c5cff66,#ffffff05 50%,#4be3b044);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.slip{position:relative;overflow:hidden;border-radius:16px;padding:14px;margin-top:10px;background:#fff;border:1px solid var(--line);box-shadow:var(--sh)}
+.slip:before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
+background:linear-gradient(150deg,#ff4d5e55,#fff0 50%,#0c9d6b33);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
 .slip-top{display:flex;align-items:center;justify-content:space-between}
-.slip-k{font-size:8px;letter-spacing:.2em;font-weight:800;color:#9d8cff}
-.pill{font-size:8px;font-weight:800;letter-spacing:.14em;padding:3px 9px;border-radius:20px;background:#2a2413;color:#e8c07a;text-transform:uppercase}
-.pill.won{background:#0f2b22;color:var(--mint)}
-.pill.lost{background:#2c1720;color:var(--red)}
-.pill.cashed{background:#132238;color:#8fc9f0}
-.pill.void{background:#1a1e28;color:#8b90a6}
-.slip-team{font-family:var(--display);font-size:16px;font-weight:800;margin-top:8px;background:linear-gradient(120deg,#fff,#c3b6ff 70%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.slip-k{font-size:8px;letter-spacing:.2em;font-weight:800;color:var(--red)}
+.pill{font-size:8px;font-weight:800;letter-spacing:.14em;padding:3px 9px;border-radius:20px;background:#fff3d9;color:#a06a10;text-transform:uppercase}
+.pill.won{background:#e5f8f0;color:#0c9d6b}
+.pill.lost{background:#ffe9ec;color:var(--red)}
+.pill.cashed{background:#e8f1fb;color:#25678f}
+.pill.void{background:#f2eef0;color:#8b7a80}
+.slip-team{font-family:var(--display);font-size:16px;font-weight:800;margin-top:8px;color:#8f0a1c}
 .slip-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin-top:11px}
-.slip-grid div{background:#080a12;border:1px solid var(--line);border-radius:10px;padding:8px 9px}
+.slip-grid div{background:#fff8f9;border:1px solid var(--line);border-radius:10px;padding:8px 9px}
 .slip-grid small{display:block;font-size:7.5px;letter-spacing:.12em;color:var(--dim);font-weight:800}
 .slip-grid b{display:block;font-family:var(--display);font-size:13px;font-weight:800;margin-top:3px}
-.slip-grid b.g{color:var(--mint)}
-.slip-cash{width:100%;margin-top:11px;border:0;border-radius:10px;padding:10px;font-size:10.5px;font-weight:800;letter-spacing:.12em;background:#182a3f;color:#a8d5f2}
+.slip-grid b.g{color:var(--green)}
+.slip-cash{width:100%;margin-top:11px;border:0;border-radius:10px;padding:10px;font-size:10.5px;font-weight:800;letter-spacing:.12em;background:#e8f1fb;color:#25678f}
 
-/* duel */
-.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#080a12;border:1px solid var(--line);border-radius:14px;padding:5px;margin-top:14px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#fff8f9;border:1px solid var(--line);border-radius:14px;padding:5px;margin-top:14px}
 .seg button{border:0;border-radius:10px;padding:11px 6px;font-size:11px;font-weight:800;letter-spacing:.08em;background:none;color:var(--muted)}
-.seg button.on{background:var(--grad);color:#fff;box-shadow:0 10px 24px -14px #7c5cff}
-.box{background:#0b0d16;border:1px solid var(--line);border-radius:16px;padding:13px;margin-top:12px}
+.seg button.on{background:var(--grad);color:#fff;box-shadow:0 10px 24px -14px #e8112d}
+.box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px;margin-top:12px;box-shadow:var(--sh)}
 .lbl{display:block;font-size:9px;letter-spacing:.18em;font-weight:800;color:var(--dim);margin-bottom:7px}
-.in{
-width:100%;background:#070810;border:1px solid var(--line2);border-radius:11px;color:#fff;
-padding:12px 14px;font-size:14px;font-weight:800;font-family:var(--display);outline:none;transition:.2s;
-}
-.in::placeholder{font-family:var(--font);font-weight:600;font-size:12.5px;color:#4a4f66}
-.in:focus{border-color:#7c5cffaa;box-shadow:0 0 0 3px #7c5cff1f}
+.in{width:100%;background:#fff;border:1px solid var(--line2);border-radius:11px;color:var(--text);
+padding:12px 14px;font-size:14px;font-weight:800;font-family:var(--display);outline:none;transition:.2s}
+.in::placeholder{font-family:var(--font);font-weight:600;font-size:12.5px;color:#b3a4a9}
+.in:focus{border-color:var(--red);box-shadow:0 0 0 3px #e8112d1a}
 .in.code{letter-spacing:5px;text-align:center}
-.ok{display:flex;align-items:center;gap:7px;margin-top:8px;font-size:11.5px;font-weight:800;color:var(--mint)}
-.warn{margin-top:8px;font-size:11px;font-weight:800;color:#e8909e}
+.ok{display:flex;align-items:center;gap:7px;margin-top:8px;font-size:11.5px;font-weight:800;color:var(--green)}
+.warn{margin-top:8px;font-size:11px;font-weight:800;color:#c4162f}
 .row2{display:flex;gap:8px;margin-top:9px}
 .row2 .in{flex:1}
 .mpick{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;margin-top:9px;padding-bottom:3px}
 .mpick::-webkit-scrollbar{display:none}
-.mchip{flex-shrink:0;border:1px solid var(--line2);background:#101320;color:var(--muted);border-radius:20px;padding:9px 14px;font-size:10.5px;font-weight:800;white-space:nowrap}
-.mchip.on{border-color:#7c5cff88;background:#1a1533;color:#c3b6ff}
-.mirror{display:flex;justify-content:space-between;align-items:center;margin-top:9px;font-size:11px;font-weight:700;color:var(--muted);background:#080a12;border:1px dashed var(--line2);border-radius:11px;padding:10px 12px}
-.mirror b{font-family:var(--display);font-size:13px;color:var(--mint)}
+.mchip{flex-shrink:0;border:1px solid var(--line2);background:#fff;color:var(--muted);border-radius:20px;padding:9px 14px;font-size:10.5px;font-weight:800;white-space:nowrap}
+.mchip.on{border-color:var(--red);background:#fff0f2;color:var(--red)}
+.mirror{display:flex;justify-content:space-between;align-items:center;margin-top:9px;font-size:11px;font-weight:700;color:var(--muted);
+background:#fff8f9;border:1px dashed var(--line2);border-radius:11px;padding:10px 12px}
+.mirror b{font-family:var(--display);font-size:13px;color:var(--green)}
 .sec{display:flex;align-items:center;gap:9px;margin:24px 2px 10px;font-size:10.5px;letter-spacing:.18em;font-weight:800;color:var(--dim)}
 .sec i{flex:1;height:1px;background:var(--line);display:block}
 .dlist{display:grid;gap:9px}
-.dcard{background:#0d1019;border:1px solid var(--line);border-radius:14px;padding:12px}
-.dcard.in{border-color:#2b5c4c;background:linear-gradient(150deg,#0c1a16,#0b0d16)}
-.dcard.cus{border-color:#5c3a22;background:linear-gradient(150deg,#1a1208,#0b0d16)}
+.dcard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;box-shadow:0 10px 26px -26px #7a0d1c66}
+.dcard.in{border-color:#bfe4d6;background:#f4fdf9}
+.dcard.cus{border-color:#ffd3b3;background:#fffaf5}
 .dtop{display:flex;align-items:center;gap:7px;font-size:11px;color:var(--muted);font-weight:700}
-.dtop b{color:#d7dbe8;font-size:12px}
-.tag{margin-left:auto;font-size:8.5px;font-weight:800;letter-spacing:.1em;padding:3px 8px;border-radius:20px;background:#1a1e28;color:#8b90a6}
-.tag.pend{background:#2a2413;color:#e8c07a}
-.tag.live{background:#0f2b22;color:var(--mint)}
-.tag.pr{background:#3a2418;color:#e0a97a}
-.tag.no{background:#2c1720;color:var(--red)}
+.dtop b{color:var(--text);font-size:12px}
+.tag{margin-left:auto;font-size:8.5px;font-weight:800;letter-spacing:.1em;padding:3px 8px;border-radius:20px;background:#f2eef0;color:#8b7a80}
+.tag.pend{background:#fff3d9;color:#a06a10}
+.tag.live{background:#e5f8f0;color:#0c9d6b}
+.tag.pr{background:#ffeadb;color:#b5661f}
+.tag.no{background:#ffe9ec;color:var(--red)}
 .dmatch{font-size:10.5px;color:var(--dim);font-weight:700;margin-top:7px}
 .dmid{display:flex;align-items:center;gap:8px;margin-top:9px;font-size:11.5px;font-weight:700;flex-wrap:wrap}
-.side{font-size:10px;font-weight:800;padding:3px 10px;border-radius:20px;background:#1d1a3a;color:#c3b6ff}
-.side.b{background:#3a2418;color:#e0a97a}
-.pot{margin-left:auto;font-family:var(--display);font-weight:800;color:var(--mint);font-size:13px}
+.side{font-size:10px;font-weight:800;padding:3px 10px;border-radius:20px;background:#fff0f2;color:#8f0a1c}
+.side.b{background:#ffe9ec;color:#a80f24}
+.pot{margin-left:auto;font-family:var(--display);font-weight:800;color:var(--green);font-size:13px}
 .dacts{display:flex;gap:7px;margin-top:10px}
 .dacts button{flex:1;border:0;border-radius:10px;padding:10px;font-size:11px;font-weight:800}
-.acc{background:var(--grad2);color:#04140f}
-.dec{background:#141727;border:1px solid var(--line2)!important;color:#b6bccd}
-.empty{background:#0b0d16;border:1px dashed var(--line2);border-radius:14px;padding:18px;text-align:center;font-size:11.5px;color:var(--dim);line-height:1.7}
+.acc{background:linear-gradient(135deg,#0f7a54,#0c9d6b);color:#fff}
+.dec{background:#fff;border:1px solid var(--line2)!important;color:var(--muted)}
+.empty{background:#fff8f9;border:1px dashed var(--line2);border-radius:14px;padding:18px;text-align:center;font-size:11.5px;color:var(--dim);line-height:1.7}
 
-/* wallet / admin / history */
-.wallet-card{
-background:linear-gradient(150deg,#1a1533,#0c0e17 60%,#0f1a17);border:1px solid transparent;border-radius:20px;
-padding:20px;margin-top:16px;position:relative;overflow:hidden;text-align:center;
-}
-.wallet-card:before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;background:linear-gradient(150deg,#7c5cff77,#ffffff06 50%,#4be3b044);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
-.wallet-card small{display:block;font-size:8.5px;letter-spacing:.2em;color:#9d8cff;font-weight:800}
-.wallet-card b{display:block;font-family:var(--display);font-size:36px;font-weight:800;color:var(--mint);margin-top:6px;letter-spacing:-1px}
+.wallet-card{background:linear-gradient(150deg,#fff5f6,#fff 60%,#fff5f6);border:1px solid var(--line);border-radius:20px;
+padding:20px;margin-top:16px;position:relative;overflow:hidden;text-align:center;box-shadow:var(--sh)}
+.wallet-card:before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
+background:linear-gradient(150deg,#ff4d5e66,#fff0 50%,#0c9d6b33);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.wallet-card small{display:block;font-size:8.5px;letter-spacing:.2em;color:var(--red);font-weight:800}
+.wallet-card b{display:block;font-family:var(--display);font-size:36px;font-weight:800;color:var(--text);margin-top:6px;letter-spacing:-1px}
 .wbtns{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}
 .wbtns button{border:0;border-radius:12px;padding:13px;font-size:11px;font-weight:800;letter-spacing:.1em}
-.dep{background:var(--grad2);color:#04140f}
+.dep{background:linear-gradient(135deg,#0f7a54,#0c9d6b);color:#fff}
 .wd{background:var(--grad);color:#fff}
-.panel{background:#0b0d16;border:1px solid var(--line);border-radius:16px;margin-top:12px;overflow:hidden}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;margin-top:12px;overflow:hidden}
 .prow{display:flex;justify-content:space-between;gap:12px;padding:13px 15px;border-bottom:1px solid var(--line);font-size:12px}
 .prow:last-child{border:0}
 .prow span:first-child{color:var(--muted);font-weight:600}
 .prow span:last-child{font-weight:800;text-align:right}
 .dep-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
-.dep-grid button{background:#0d1019;border:1px solid var(--line2);border-radius:12px;padding:13px 4px;font-family:var(--display);font-size:13.5px;font-weight:800;color:#c3b6ff}
+.dep-grid button{background:#fff;border:1px solid var(--line2);border-radius:12px;padding:13px 4px;
+font-family:var(--display);font-size:13.5px;font-weight:800;color:#8f0a1c}
 .dep-grid button small{display:block;font-family:var(--font);font-size:9px;color:var(--dim);margin-top:3px;font-weight:700}
-.dep-grid button.on{border-color:var(--mint);background:#0f2b22;color:var(--mint)}
+.dep-grid button.on{border-color:var(--green);background:#f4fdf9;color:#0c9d6b}
 .plist{display:grid;gap:7px;margin-top:12px}
-.pitem{display:flex;align-items:center;gap:9px;background:#0d1019;border:1px solid var(--line);border-radius:12px;padding:11px}
-.pitem .amt{font-family:var(--display);font-weight:800;font-size:13px;color:#e8c07a}
-.pitem .st{margin-left:auto;font-size:8.5px;font-weight:800;letter-spacing:.1em;padding:3px 9px;border-radius:20px;background:#2a2413;color:#e8c07a}
-.pitem .st.ok{background:#0f2b22;color:var(--mint)}
-.pitem .st.no{background:#2c1720;color:var(--red)}
+.pitem{display:flex;align-items:center;gap:9px;background:#fff8f9;border:1px solid var(--line);border-radius:12px;padding:11px}
+.pitem .amt{font-family:var(--display);font-weight:800;font-size:13px;color:#a06a10}
+.pitem .st{margin-left:auto;font-size:8.5px;font-weight:800;letter-spacing:.1em;padding:3px 9px;border-radius:20px;background:#fff3d9;color:#a06a10}
+.pitem .st.ok{background:#e5f8f0;color:#0c9d6b}
+.pitem .st.no{background:#ffe9ec;color:var(--red)}
 
-.hcard{background:linear-gradient(160deg,#0f1219,#0b0d16);border:1px solid var(--line);border-radius:16px;padding:13px;margin-bottom:10px;position:relative;overflow:hidden}
-.hcard:before{content:"";position:absolute;left:0;top:12%;bottom:12%;width:3px;border-radius:0 3px 3px 0;background:var(--violet)}
-.hcard.won:before{background:var(--mint)}
-.hcard.lost:before{background:var(--red)}
-.hcard.cashed:before{background:#5aa9e6}
-.hcard.void:before{background:#4a4f66}
+.hcard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px;margin-bottom:10px;position:relative;overflow:hidden;box-shadow:0 10px 26px -26px #7a0d1c66}
+.hcard:before{content:"";position:absolute;left:0;top:12%;bottom:12%;width:3px;border-radius:0 3px 3px 0;background:var(--red)}
+.hcard.won:before{background:var(--green)}.hcard.lost:before{background:var(--red)}
+.hcard.cashed:before{background:#25678f}.hcard.void:before{background:#a3949a}
 .hrow{display:flex;align-items:flex-start;gap:8px}
-.hname{font-size:12px;font-weight:700;color:#b6bccd;flex:1;line-height:1.45}
+.hname{font-size:12px;font-weight:700;color:var(--muted);flex:1;line-height:1.45}
 .hgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin-top:11px}
-.hgrid div{background:#080a12;border:1px solid var(--line);border-radius:10px;padding:8px 9px}
+.hgrid div{background:#fff8f9;border:1px solid var(--line);border-radius:10px;padding:8px 9px}
 .hgrid small{display:block;font-size:8px;letter-spacing:.12em;color:var(--dim);font-weight:800}
 .hgrid b{display:block;font-family:var(--display);font-size:13px;font-weight:800;margin-top:3px}
-.hgrid b.g{color:var(--mint)}
+.hgrid b.g{color:var(--green)}
 .hfoot{display:flex;align-items:center;justify-content:space-between;margin-top:11px;gap:8px}
 .hdate{font-size:9.5px;color:var(--dim);font-weight:700}
-.hcash{border:0;background:#182a3f;color:#a8d5f2;border-radius:9px;padding:7px 12px;font-size:10px;font-weight:800;letter-spacing:.08em}
+.hcash{border:0;background:#e8f1fb;color:#25678f;border-radius:9px;padding:7px 12px;font-size:10px;font-weight:800;letter-spacing:.08em}
 
-/* dock : 2 svg only */
-.dock{
-position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:40;
-display:flex;align-items:center;gap:16px;padding:9px 16px;border-radius:40px;
-background:#0b0d15e8;border:1px solid var(--line2);backdrop-filter:blur(22px);
-box-shadow:0 22px 50px -22px #000,inset 0 1px 0 #ffffff0f;
-animation:dockIn .6s cubic-bezier(.2,.9,.3,1) .15s both;
-}
+/* ===== UNIQUE FOOTER ===== */
+.foot{position:relative;margin:30px -16px 0;padding:26px 20px 22px;color:#fff;
+background:linear-gradient(160deg,#8f0a1c,#c4162f 55%,#e8112d);border-radius:26px 26px 0 0;overflow:hidden}
+.foot:before{content:"";position:absolute;inset:0;opacity:.22;
+background:radial-gradient(circle at 12% 0,#fff 0,transparent 42%),radial-gradient(circle at 88% 110%,#fff 0,transparent 40%)}
+.foot-word{position:relative;font-family:var(--display);font-size:22px;font-weight:800;letter-spacing:.22em}
+.foot-tag{position:relative;font-size:10.5px;color:#ffd7dc;margin-top:6px;letter-spacing:.06em;font-weight:600}
+.foot-chips{position:relative;display:flex;flex-wrap:wrap;gap:7px;margin-top:15px}
+.foot-chips button{background:#ffffff1f;border:1px solid #ffffff33;border-radius:20px;padding:8px 13px;
+font-size:10px;font-weight:800;letter-spacing:.08em;color:#fff}
+.foot-chips button:active{background:#ffffff33}
+.foot-line{position:relative;height:1px;background:#ffffff2b;margin:16px 0 12px}
+.foot-bottom{position:relative;display:flex;align-items:center;justify-content:space-between;font-size:9.5px;color:#ffc9d1;letter-spacing:.08em;font-weight:700}
+.foot-dots{display:flex;gap:5px}
+.foot-dots i{width:5px;height:5px;border-radius:50%;background:#ffffff66}
+
+/* ===== DOCK ===== */
+.dock{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:40;display:flex;align-items:center;gap:16px;
+padding:9px 16px;border-radius:40px;background:#ffffffe8;border:1px solid var(--line2);backdrop-filter:blur(22px);
+box-shadow:0 22px 50px -22px #7a0d1c66,inset 0 1px 0 #fff;animation:dockIn .6s cubic-bezier(.2,.9,.3,1) .15s both}
 @keyframes dockIn{from{opacity:0;transform:translateX(-50%) translateY(26px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
-.dock-btn{
-width:54px;height:54px;border:0;border-radius:50%;display:grid;place-items:center;
-background:#141727;color:#8b90a6;position:relative;transition:.24s;
-}
+.dock-btn{width:54px;height:54px;border:0;border-radius:50%;display:grid;place-items:center;background:#fff5f6;color:#b3a4a9;transition:.24s}
 .dock-btn svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.dock-btn.on{background:var(--grad);color:#fff;box-shadow:0 0 0 4px #7c5cff22,0 16px 34px -14px #7c5cffdd}
+.dock-btn.on{background:var(--grad);color:#fff;box-shadow:0 0 0 4px #e8112d1f,0 16px 34px -14px #e8112dcc}
 .dock-btn.on svg{stroke:#fff}
-.dock-btn:not(.on):active{background:#1a1e2c;color:#c3b6ff}
-.dock-btn .dot{position:absolute;top:2px;right:2px;width:9px;height:9px;border-radius:50%;background:var(--pink);border:2px solid #0b0d15}
+.dock-btn:not(.on):active{background:#ffe9ec;color:var(--red)}
 
-/* toast */
-.toast{
-position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(10px);z-index:90;
-background:#161a28ee;border:1px solid #7c5cff55;color:#fff;padding:12px 20px;border-radius:26px;
-font-size:12.5px;font-weight:600;max-width:88%;text-align:center;display:none;
-backdrop-filter:blur(14px);box-shadow:0 18px 42px -20px #000;
-}
-.toast.show{display:block;animation:toastIn .3s cubic-bezier(.2,.9,.3,1) both}
-@keyframes toastIn{from{opacity:0;transform:translateX(-50%) translateY(18px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
+/* ===== DRAWER ===== */
+.dbg{position:fixed;inset:0;background:#2a0810a8;backdrop-filter:blur(7px);z-index:60;opacity:0;pointer-events:none;transition:.28s}
+.dbg.show{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(86%,330px);z-index:61;background:#fff;border-left:1px solid var(--line2);
+transform:translateX(102%);transition:transform .34s cubic-bezier(.2,.9,.3,1);display:flex;flex-direction:column;overflow-y:auto;
+scrollbar-width:none;box-shadow:-24px 0 60px -30px #7a0d1c55}
+.drawer.show{transform:none}
+.drawer::-webkit-scrollbar{display:none}
+.dhead{padding:20px 18px 16px;background:linear-gradient(150deg,#fff5f6,#fff);border-bottom:1px solid var(--line);position:relative}
+.dava{width:58px;height:58px;border-radius:20px;display:grid;place-items:center;font-family:var(--display);font-size:23px;
+font-weight:800;color:#fff;background:var(--grad);box-shadow:0 12px 26px -12px #e8112d99}
+.dname{font-family:var(--display);font-size:16px;font-weight:800;margin-top:10px}
+.did{font-family:var(--display);font-size:12px;letter-spacing:2.5px;color:var(--red);font-weight:800;margin-top:5px}
+.dmail{font-size:10.5px;color:var(--dim);margin-top:6px;word-break:break-all}
+.dbal{margin:14px 18px 0;padding:12px;border-radius:14px;text-align:center;background:#fff5f6;border:1px solid var(--line2)}
+.dbal small{display:block;font-size:8px;letter-spacing:.16em;color:var(--dim);font-weight:800}
+.dbal b{display:block;font-family:var(--display);font-size:23px;font-weight:800;color:var(--red);margin-top:3px}
+.dtwo{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 18px 4px}
+.dtwo button{border:0;border-radius:12px;padding:12px 6px;font-size:11px;font-weight:800;letter-spacing:.08em}
+.dlist{padding:12px 14px 28px;display:grid;gap:4px}
+.ditem{display:flex;align-items:center;gap:11px;background:none;border:0;border-radius:12px;padding:12px;
+font-size:13px;font-weight:700;color:var(--muted);text-align:left}
+.ditem:active{background:#fff5f6;color:var(--text)}
+.ditem.danger{color:var(--red)}
+.dsep{height:1px;background:var(--line);margin:6px 6px}
 
-/* sheet modal */
-.sheet-bg{position:fixed;inset:0;background:#05060bc9;backdrop-filter:blur(9px);z-index:60;opacity:0;pointer-events:none;transition:.28s}
-.sheet-bg.show{opacity:1;pointer-events:auto}
-.sheet{
-position:fixed;left:0;right:0;bottom:0;z-index:61;max-height:88dvh;overflow-y:auto;scrollbar-width:none;
-background:linear-gradient(180deg,#11141f,#0a0c14);border-top:1px solid var(--line2);
-border-radius:26px 26px 0 0;padding:18px 18px 26px;
-transform:translateY(102%);transition:transform .38s cubic-bezier(.2,.9,.3,1);
-box-shadow:0 -24px 60px -26px #000;
-}
+/* ===== SHEET ===== */
+.sbg{position:fixed;inset:0;background:#2a08109e;backdrop-filter:blur(9px);z-index:70;opacity:0;pointer-events:none;transition:.28s}
+.sbg.show{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:71;max-height:88dvh;overflow-y:auto;scrollbar-width:none;
+background:#fff;border-top:1px solid var(--line2);border-radius:26px 26px 0 0;padding:18px 18px 26px;
+transform:translateY(102%);transition:transform .38s cubic-bezier(.2,.9,.3,1);box-shadow:0 -24px 60px -26px #7a0d1c55}
 .sheet.show{transform:none}
 .sheet::-webkit-scrollbar{display:none}
-.sheet-grab{width:42px;height:4px;border-radius:4px;background:#2a2f45;margin:0 auto 16px}
-.sheet-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
-.sheet-head strong{font-family:var(--display);font-size:16px;font-weight:800}
-.sheet-head button{width:32px;height:32px;border-radius:11px;background:#141727;border:1px solid var(--line2);color:#b6bccd;font-size:16px;line-height:1}
+.grab{width:42px;height:4px;border-radius:4px;background:var(--line2);margin:0 auto 16px}
+.shead{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.shead strong{font-family:var(--display);font-size:16px;font-weight:800}
+.shead button{width:32px;height:32px;border-radius:11px;background:#fff5f6;border:1px solid var(--line2);color:var(--muted);font-size:16px;line-height:1}
+
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(10px);z-index:90;
+background:#8f0a1cee;color:#fff;padding:12px 20px;border-radius:26px;font-size:12.5px;font-weight:600;
+max-width:88%;text-align:center;display:none;backdrop-filter:blur(14px);box-shadow:0 18px 42px -20px #7a0d1c88}
+.toast.show{display:block;animation:tin .3s cubic-bezier(.2,.9,.3,1) both}
+@keyframes tin{from{opacity:0;transform:translateX(-50%) translateY(18px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
 
 input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 input[type=number]{-moz-appearance:textfield}
-
-@media(max-width:380px){
-.ctx-title{font-size:22px}
-.team-tile strong{font-size:12px}
-}
+@media(max-width:380px){.title{font-size:22px}.tile strong{font-size:12px}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.001s!important;animation-iteration-count:1!important}}
 </style>
 </head>
 <body>
 
-<!-- ================= LOGIN : LOGO ONLY ================= -->
+<!-- LOGIN -->
 <section id="login" class="screen active">
-  <div class="logo-stage">
-    <div class="logo-ring"></div>
+  <div class="stage">
+    <div class="ring"></div>
     <div class="brand"><span>E</span><span>M</span><span>P</span><span>I</span><span>R</span><span>E</span></div>
-    <div class="logo-bar"></div>
-    <div class="logo-dot"></div>
+    <div class="bar"></div>
+    <div class="dot"></div>
   </div>
 </section>
 
-<!-- ================= APP ================= -->
+<!-- APP -->
 <section id="app" class="screen">
+  <header class="hdr">
+    <div class="hdr-logo">
+      <div class="hdr-mark">E</div>
+      <div class="hdr-word">EMPIRE</div>
+    </div>
+    <button class="burger" id="burger" onclick="toggleDrawer()"><i></i><i></i><i></i></button>
+  </header>
   <main id="content"></main>
   <nav class="dock">
     <button class="dock-btn" id="dockBet" onclick="go('bets')" aria-label="Bet">
@@ -400,12 +374,37 @@ input[type=number]{-moz-appearance:textfield}
   </nav>
 </section>
 
-<!-- ================= SHEET ================= -->
-<div class="sheet-bg" id="sheetBg" onclick="closeSheet()"></div>
+<!-- DRAWER -->
+<div class="dbg" id="dbg" onclick="toggleDrawer(false)"></div>
+<aside class="drawer" id="drawer">
+  <div class="dhead">
+    <div class="dava" id="dava">P</div>
+    <div class="dname" id="dname">Player</div>
+    <div class="did" id="did">ID ----</div>
+    <div class="dmail" id="dmail"></div>
+  </div>
+  <div class="dbal"><small>AVAILABLE POINTS</small><b id="dbal">0</b></div>
+  <div class="dtwo">
+    <button class="dep" onclick="toggleDrawer(false);openDeposit()">DEPOSIT</button>
+    <button class="wd" onclick="toggleDrawer(false);openWithdraw()">WITHDRAW</button>
+  </div>
+  <div class="dlist">
+    <button class="ditem" onclick="toggleDrawer(false);go('profile')">Profile</button>
+    <button class="ditem" onclick="toggleDrawer(false);go('wallet')">Wallet &amp; requests</button>
+    <button class="ditem" onclick="toggleDrawer(false);go('history')">Bet history</button>
+    <button class="ditem" onclick="toggleDrawer(false);go('duels')">My duels</button>
+    <div class="dsep"></div>
+    <button class="ditem" onclick="toggleDrawer(false);openAdmin()">Admin panel</button>
+    <button class="ditem danger" onclick="signOut()">Sign out</button>
+  </div>
+</aside>
+
+<!-- SHEET -->
+<div class="sbg" id="sbg" onclick="closeSheet()"></div>
 <div class="sheet" id="sheet">
-  <div class="sheet-grab"></div>
-  <div class="sheet-head"><strong id="sheetTitle">—</strong><button onclick="closeSheet()">×</button></div>
-  <div id="sheetBody"></div>
+  <div class="grab"></div>
+  <div class="shead"><strong id="sTitle">—</strong><button onclick="closeSheet()">×</button></div>
+  <div id="sBody"></div>
 </div>
 
 <div id="toast" class="toast"></div>
@@ -413,43 +412,25 @@ input[type=number]{-moz-appearance:textfield}
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-
 <script>
-/* ================= CONFIG ================= */
-const firebaseConfig={
-apiKey:"AIzaSyDG2SH7_94bGuDDl13tYZ7vvlx3UDqb_O8",
-authDomain:"empire-aef49.firebaseapp.com",
-projectId:"empire-aef49",
-storageBucket:"empire-aef49.firebasestorage.app",
-messagingSenderId:"457423116847",
-appId:"1:457423116847:web:091748f50dc6b5a20104da"
-};
+const firebaseConfig={apiKey:"AIzaSyDG2SH7_94bGuDDl13tYZ7vvlx3UDqb_O8",authDomain:"empire-aef49.firebaseapp.com",projectId:"empire-aef49",storageBucket:"empire-aef49.firebasestorage.app",messagingSenderId:"457423116847",appId:"1:457423116847:web:091748f50dc6b5a20104da"};
 firebase.initializeApp(firebaseConfig);
-const auth=firebase.auth();
-const db=firebase.firestore();
+const auth=firebase.auth(), db=firebase.firestore();
 
-/* ================= STATE ================= */
-let user=null, myId="----", pts=0, myName="Player";
-let page="bets";
-let contests=[], contestUnsub=null, tick=null;
-let openId=null, openData=null, poolData={A:0,B:0}, poolUnsub=null, poolTick=null;
-let pick=null, stake=100;
-let duelMode="standard", duelPick=null, duelFriend=null, duelPrice=1.8, duelStake=100;
-let duelUnsubA=null, duelUnsubB=null, duelRows=[];
-let depAmt=100, wdAmt=100, hFilter="all";
+let user=null,myId="----",pts=0,myName="Player",page="bets";
+let contests=[],cUnsub=null,tick=null,openId=null,openData=null,poolData={A:0,B:0},pUnsub=null,pTick=null;
+let pick=null,stake=100,duelMode="standard",duelPick=null,duelFriend=null,duelPrice=1.8,duelStake=100;
+let dUA=null,dUB=null,duelRows=[],depAmt=100,wdAmt=100,hFilter="all";
+const BET={margin:.06,min:10,max:5000,fill:2000,cashFee:.10,duelFee:.02},PRICE={min:1.05,max:10};
 
-const BET={margin:.06,min:10,max:5000,fill:2000,cashFee:.10,duelFee:.02};
-const PRICE={min:1.05,max:10};
-
-/* ================= UTIL ================= */
-function $(id){return document.getElementById(id)}
-function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function clamp(n,a,b){return Math.min(Math.max(n,a),b)}
-function num(n){return Number(n||0).toLocaleString("en-IN")}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const clamp=(n,a,b)=>Math.min(Math.max(n,a),b);
+const num=n=>Number(n||0).toLocaleString("en-IN");
 function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("show"),2600)}
 function initials(s){return String(s||"?").trim().split(/\s+/).map(w=>w[0]).join("").slice(0,2).toUpperCase()}
 
-/* ================= ACCOUNT ================= */
+/* ---- account ---- */
 async function newId(){
   for(let i=0;i<15;i++){
     const id=String(Math.floor(1000+Math.random()*9000));
@@ -462,37 +443,36 @@ async function loadProfile(u){
   user=u;
   const ref=db.collection("users").doc(u.uid);
   const s=await ref.get();
-  if(!s.exists){
-    await ref.set({uid:u.uid,empireId:await newId(),email:u.email||"",displayName:u.displayName||"Player",points:0,createdAt:firebase.firestore.FieldValue.serverTimestamp()});
-  }
-  let f=await ref.get();let d=f.data();
+  if(!s.exists)await ref.set({uid:u.uid,empireId:await newId(),email:u.email||"",displayName:u.displayName||"Player",points:0,createdAt:firebase.firestore.FieldValue.serverTimestamp()});
+  let f=await ref.get(),d=f.data();
   if(!/^\d{4}$/.test(d.empireId||"")){await ref.update({empireId:await newId()});f=await ref.get();d=f.data()}
   myId=d.empireId;pts=Number(d.points||0);myName=d.displayName||"Player";
+  paintDrawer();
 }
-
+function paintDrawer(){
+  $("dava").textContent=initials(myName)||"P";
+  $("dname").textContent=myName;
+  $("did").textContent="ID "+myId;
+  $("dmail").textContent=user?.email||"Guest session";
+  $("dbal").textContent=num(pts);
+}
 auth.onAuthStateChanged(async u=>{
   if(!u){user=null;return}
-  try{await loadProfile(u);enterApp()}catch(e){console.error(e);toast("Account load failed")}
+  try{await loadProfile(u);enterApp()}catch(e){console.error(e)}
 });
-
 async function signIn(){
   try{
     if(!auth.currentUser)await auth.signInAnonymously();
     localStorage.setItem("empireOn","1");
     await loadProfile(auth.currentUser);
     enterApp();
-  }catch(e){console.error(e);toast("Sign in failed")}
+  }catch(e){console.error(e)}
 }
+function enterApp(){ $("login").classList.remove("active");$("app").classList.add("active");go("bets",false) }
+function signOut(){auth.signOut().then(()=>{localStorage.clear();location.reload()})}
 
-function enterApp(){
-  $("login").classList.remove("active");
-  $("app").classList.add("active");
-  go("bets",false);
-}
-
-/* ================= WALLET ================= */
 async function addPts(d,desc){
-  pts=Math.max(0,pts+d);
+  pts=Math.max(0,pts+d);paintDrawer();
   const ref=db.collection("users").doc(user.uid);
   await ref.update({points:firebase.firestore.FieldValue.increment(d)});
   await ref.collection("tx").add({desc,amount:d,at:firebase.firestore.FieldValue.serverTimestamp()});
@@ -504,204 +484,137 @@ async function addPtsTo(uid,d,desc){
   await ref.collection("tx").add({desc,amount:d,at:firebase.firestore.FieldValue.serverTimestamp()});
 }
 
-/* ================= NAV ================= */
+/* ---- nav ---- */
 function go(p,push=true){
-  if(push&&page===p&&p!=="bets")return;
-  killAll();
-  page=p;
+  killAll();page=p;
   if(push)history.pushState({page:p},"","#"+p);
   $("dockBet").classList.toggle("on",p==="bets"||p==="contest");
   $("dockDuel").classList.toggle("on",p==="duels");
-  const c=$("content");c.scrollTop=0;
+  $("content").scrollTop=0;
   if(p==="bets")renderBets();
   else if(p==="contest")renderContest();
   else if(p==="duels")renderDuels();
   else if(p==="wallet")renderWallet();
   else if(p==="history")renderHistory();
-  else if(p==="admin")renderAdmin();
   else if(p==="profile")renderProfile();
+  localStorage.setItem("empNav",JSON.stringify({page:p}));
 }
 function killAll(){
-  if(contestUnsub){contestUnsub();contestUnsub=null}
-  if(tick){clearInterval(tick);tick=null}
-  if(poolUnsub){poolUnsub();poolUnsub=null}
-  if(poolTick){clearInterval(poolTick);poolTick=null}
-  if(duelUnsubA){duelUnsubA();duelUnsubA=null}
-  if(duelUnsubB){duelUnsubB();duelUnsubB=null}
+  if(cUnsub){cUnsub();cUnsub=null}if(tick){clearInterval(tick);tick=null}
+  if(pUnsub){pUnsub();pUnsub=null}if(pTick){clearInterval(pTick);pTick=null}
+  if(dUA){dUA();dUA=null}if(dUB){dUB();dUB=null}
 }
-window.addEventListener("popstate",()=>{
-  let s;try{s=JSON.parse(localStorage.getItem("empNav")||"null")}catch(e){}
-  go(s?.page||"bets",false);
-});
+window.addEventListener("popstate",()=>{let s;try{s=JSON.parse(localStorage.getItem("empNav")||"null")}catch(e){}go(s?.page||"bets",false)});
 
-/* ================= SHEET ================= */
-function openSheet(title,html){
-  $("sheetTitle").textContent=title;
-  $("sheetBody").innerHTML=html;
-  $("sheetBg").classList.add("show");
-  $("sheet").classList.add("show");
+function toggleDrawer(force){
+  const on=force===undefined?!$("drawer").classList.contains("show"):force;
+  $("drawer").classList.toggle("show",on);$("dbg").classList.toggle("show",on);$("burger").classList.toggle("on",on);
 }
-function closeSheet(){$("sheetBg").classList.remove("show");$("sheet").classList.remove("show")}
+function openSheet(t,h){$("sTitle").textContent=t;$("sBody").innerHTML=h;$("sbg").classList.add("show");$("sheet").classList.add("show")}
+function closeSheet(){$("sbg").classList.remove("show");$("sheet").classList.remove("show")}
+function openAdmin(){location.href="admin.html"}
 
-/* ================= BETS LIST ================= */
+/* ---- footer ---- */
+function footerHTML(){return `<footer class="foot">
+  <div class="foot-word">EMPIRE</div>
+  <div class="foot-tag">Predict. Pool. Duel. Win.</div>
+  <div class="foot-chips">
+    <button onclick="go('bets')">MARKETS</button>
+    <button onclick="go('duels')">DUELS</button>
+    <button onclick="go('wallet')">WALLET</button>
+    <button onclick="go('history')">LEDGER</button>
+    <button onclick="openAdmin()">ADMIN</button>
+  </div>
+  <div class="foot-line"></div>
+  <div class="foot-bottom"><span>© 2026 EMPIRE · DEMO</span><span class="foot-dots"><i></i><i></i><i></i></span></div>
+</footer>`}
+
+/* ---- bets ---- */
 function renderBets(){
-  $("content").innerHTML=`
-<div class="ctx">
-  <div class="bal-strip">
-    <div class="bal-pill" onclick="go('wallet')">
-      <div><small>MY POINTS</small><b>${num(pts)}</b></div>
+  $("content").innerHTML=`<div class="ctx">
+    <div class="bal">
+      <div class="bal-pill" onclick="go('wallet')"><div><small>MY POINTS</small><b>${num(pts)}</b></div></div>
+      <button class="bal-plus" onclick="openDeposit()">+</button>
+      <button class="txt-btn" onclick="go('profile')">ME</button>
     </div>
-    <button class="bal-plus" onclick="openDeposit()">+</button>
-    <button class="ghost-txt" onclick="go('profile')">ME</button>
-  </div>
-  <div class="ctx-head">
-    <div class="ctx-kicker">EMPIRE EXCHANGE</div>
-    <div class="ctx-title">Live <em>Markets</em></div>
-    <div class="ctx-sub">Pick a team, set your stake, done. Every market is auto-filled to ${num(BET.fill)} points so odds always stay live.</div>
-  </div>
-  <div id="clist"><div class="empty">Loading markets…</div></div>
-</div>`;
-  subscribeContests();
-  $("dockBet").classList.add("on");
-  saveNav();
+    <div class="head"><div class="kick">EMPIRE EXCHANGE</div><div class="title">Live <em>Markets</em></div>
+    <div class="sub">Pick a team and stake. Every market is auto-filled to ${num(BET.fill)} points so odds stay live.</div></div>
+    <div id="clist"><div class="empty">Loading markets…</div></div>
+    ${footerHTML()}
+  </div>`;
+  subscribeContests();$("dockBet").classList.add("on");
 }
-function saveNav(){localStorage.setItem("empNav",JSON.stringify({page}))}
-
 function subscribeContests(){
-  if(contestUnsub)contestUnsub();
-  contestUnsub=db.collection("contests").onSnapshot(async s=>{
+  if(cUnsub)cUnsub();
+  cUnsub=db.collection("contests").onSnapshot(async s=>{
     contests=s.docs.map(d=>({id:d.id,...d.data()}));
-    if(!contests.length&&!localStorage.getItem("empireSeeded")){
-      localStorage.setItem("empireSeeded","1");
-      await seed();
-      return;
-    }
-    contests.sort((a,b)=>(a.closesAt||0)-(b.closesAt||0));
-    paintContests();
-  },()=>{
-    const el=$("clist");if(el)el.innerHTML=`<div class="empty">Cannot load markets. Check Firestore rules.</div>`;
-  });
-  if(tick)clearInterval(tick);
-  tick=setInterval(paintTimers,1000);
+    if(!contests.length&&!localStorage.getItem("empireSeeded")){localStorage.setItem("empireSeeded","1");await seed();return}
+    contests.sort((a,b)=>(a.closesAt||0)-(b.closesAt||0));paintContests();
+  },()=>{const e=$("clist");if(e)e.innerHTML=`<div class="empty">Cannot load markets.</div>`});
+  if(tick)clearInterval(tick);tick=setInterval(paintTimers,1000);
 }
-function paintTimers(){
-  document.querySelectorAll("[data-left]").forEach(el=>{
-    const t=Number(el.dataset.left)-Date.now();
-    el.textContent=t>0?("closes "+mmss(t)):"closed";
-  });
-}
-function mmss(ms){
-  const s=Math.max(0,Math.floor(ms/1000));
-  return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
-}
+function paintTimers(){document.querySelectorAll("[data-left]").forEach(el=>{
+  const t=Number(el.dataset.left)-Date.now();
+  el.textContent=t>0?"closes "+mmss(t):"closed"})}
+function mmss(ms){const s=Math.max(0,Math.floor(ms/1000));return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
 function paintContests(){
-  const box=$("clist");if(!box)return;
+  const b=$("clist");if(!b)return;
   const open=contests.filter(c=>c.status!=="settled");
-  if(!open.length){box.innerHTML=`<div class="empty">No open markets right now.<br>Admin will post new teams shortly.</div>`;return}
-  box.innerHTML=open.map(c=>`
-  <article class="contest" onclick="openContest('${c.id}')">
-    <div class="c-top">
-      <span class="c-live"><i></i>OPEN</span>
-      <span style="margin-left:auto">${c.status==="locked"?"BETTING LOCKED":"MARKET"}</span>
-    </div>
+  if(!open.length){b.innerHTML=`<div class="empty">No open markets right now.</div>`;return}
+  b.innerHTML=open.map(c=>`<article class="contest" onclick="openContest('${c.id}')">
+    <div class="c-top"><span class="c-live"><i></i>OPEN</span><span style="margin-left:auto">${c.status==="locked"?"LOCKED":"MARKET"}</span></div>
     <div class="c-title">${esc(c.title)}</div>
     <div class="c-teams">
       <div class="c-team"><div class="c-badge">${esc(initials(c.a))}</div><div class="c-name">${esc(c.a)}</div></div>
       <div class="c-vs">VS</div>
       <div class="c-team b"><div class="c-badge">${esc(initials(c.b))}</div><div class="c-name">${esc(c.b)}</div></div>
     </div>
-    <div class="c-foot">
-      <span class="c-timer" data-left="${c.closesAt||0}">${c.closesAt&&c.closesAt>Date.now()?"closes "+mmss(c.closesAt-Date.now()):"closed"}</span>
-      <span class="c-go">PICK TEAM →</span>
-    </div>
+    <div class="c-foot"><span class="c-timer" data-left="${c.closesAt||0}">${c.closesAt&&c.closesAt>Date.now()?"closes "+mmss(c.closesAt-Date.now()):"closed"}</span>
+    <span class="c-go">PICK TEAM →</span></div>
   </article>`).join("");
 }
 
-/* ================= CONTEST (BET) ================= */
-function openContest(id){
-  openId=id;pick=null;
-  const c=contests.find(x=>x.id===id);
-  if(!c)return toast("Market not found");
-  openData=c;
-  go("contest");
-}
+/* ---- contest ---- */
+function openContest(id){const c=contests.find(x=>x.id===id);if(!c)return toast("Not found");openId=id;openData=c;pick=null;go("contest")}
 function renderContest(){
-  const c=openData;
-  if(!c)return go("bets");
-  $("content").innerHTML=`
-<div class="ctx">
-  <button class="back" onclick="go('bets')">← Markets</button>
-  <div class="ctx-head" style="padding-top:16px">
-    <div class="ctx-kicker">${esc(c.title)}</div>
-    <div class="ctx-title">Who <em>wins?</em></div>
-    <div class="ctx-sub">Odds move with the pool and lock the moment you bet. 6% margin included.</div>
-  </div>
-  <div class="team-grid">
-    <div class="team-tile" id="tA" onclick="pickSide('A')">
-      <div class="c-badge">${esc(initials(c.a))}</div>
-      <strong>${esc(c.a)}</strong>
-      <div class="odds" id="oA">—</div>
+  const c=openData;if(!c)return go("bets");
+  $("content").innerHTML=`<div class="ctx">
+    <button class="back" onclick="go('bets')">← Markets</button>
+    <div class="head" style="padding-top:14px"><div class="kick">${esc(c.title)}</div>
+    <div class="title">Who <em>wins?</em></div>
+    <div class="sub">Odds move with the pool and lock when you bet.</div></div>
+    <div class="team-grid">
+      <div class="tile" id="tA" onclick="pickSide('A')"><div class="c-badge">${esc(initials(c.a))}</div><strong>${esc(c.a)}</strong><div class="odds" id="oA">—</div></div>
+      <div class="tile" id="tB" onclick="pickSide('B')"><div class="c-badge">${esc(initials(c.b))}</div><strong>${esc(c.b)}</strong><div class="odds" id="oB">—</div></div>
     </div>
-    <div class="team-tile" id="tB" onclick="pickSide('B')">
-      <div class="c-badge">${esc(initials(c.b))}</div>
-      <strong>${esc(c.b)}</strong>
-      <div class="odds" id="oB">—</div>
+    <div class="pool"><span>Pool <b id="poolT">0</b> pts <span class="tag-auto" id="autoTag">AUTO ${num(BET.fill)}</span></span><span id="stateT">—</span></div>
+    <div class="stk">
+      <div class="stk-top"><span>Stake</span><span>Return <b id="retT">—</b></span></div>
+      <div class="stk-line">
+        <input class="stk-in" id="stakeIn" type="number" value="${stake}" min="${BET.min}" step="10" oninput="stake=Number(this.value)||0;paintSlip()">
+        <div class="quick"><button onclick="bump(50)">+50</button><button onclick="bump(100)">+100</button><button onclick="bump(500)">+500</button></div>
+      </div>
     </div>
-  </div>
-  <div class="pool-row">
-    <span>Pool <b id="poolT">0</b> pts <span class="chip-auto" id="autoTag">AUTO ${num(BET.fill)}</span></span>
-    <span id="stateT">—</span>
-  </div>
-  <div class="stake-card">
-    <div class="stake-top"><span>Stake</span><span>Return <b id="retT">—</b></span></div>
-    <div class="stake-line">
-      <input class="stake-in" id="stakeIn" type="number" value="${stake}" min="${BET.min}" step="10" oninput="stake=Number(this.value)||0;paintSlip()">
-      <div class="quick"><button onclick="bump(50)">+50</button><button onclick="bump(100)">+100</button><button onclick="bump(500)">+500</button></div>
+    <button class="cta" id="placeBtn" onclick="placeBet()">PLACE BET</button>
+    <p class="note">Points are held from your balance. Cash out any time before settlement.</p>
+    <div class="sec">YOUR SLIPS<i></i></div>
+    <div id="mySlips"><div class="empty">Loading…</div></div>
+    <div class="row2" style="margin-top:14px">
+      <button class="txt-btn" style="flex:1" onclick="go('history')">BET HISTORY</button>
+      <button class="txt-btn" style="flex:1" onclick="duelFor('${c.id}')">DUEL A FRIEND</button>
     </div>
-  </div>
-  <button class="cta" id="placeBtn" onclick="placeBet()">PLACE BET</button>
-  <p class="note">Points are held from your balance. Cash out any time before settlement for 90% of the live return.</p>
-  <div class="sec">YOUR SLIPS<i></i></div>
-  <div id="mySlips"><div class="empty">Loading…</div></div>
-  <div class="row2" style="margin-top:14px">
-    <button class="ghost-txt" style="flex:1" onclick="go('history')">BET HISTORY</button>
-    <button class="ghost-txt" style="flex:1" onclick="duelFor('${c.id}')">DUEL A FRIEND</button>
-  </div>
-</div>`;
-  loadPool();subscribePool();loadSlips();
-  $("dockBet").classList.add("on");
+    ${footerHTML()}
+  </div>`;
+  loadPool();subscribePool();loadSlips();$("dockBet").classList.add("on");
 }
-function pickSide(s){
-  pick=s;
-  $("tA").classList.toggle("on",s==="A");
-  $("tB").classList.toggle("on",s==="B");
-  paintSlip();
-}
+function pickSide(s){pick=s;$("tA").classList.toggle("on",s==="A");$("tB").classList.toggle("on",s==="B");paintSlip()}
 function bump(v){stake=Math.round(stake)+v;$("stakeIn").value=stake;paintSlip()}
-function totals(){
-  const a=Number(poolData.A||0),b=Number(poolData.B||0);
-  const real=a+b, fill=Math.max(0,BET.fill-real);
-  return {a:a+fill/2,b:b+fill/2,real,fill};
-}
-function oddsOf(side){
-  const t=totals();
-  return clamp((t.a+t.b)*(1-BET.margin)/(side==="A"?t.a:t.b),1.01,25);
-}
-function isOpen(){
-  if(!openData)return false;
-  if(openData.status==="locked"||openData.status==="settled")return false;
-  if(openData.closesAt&&Date.now()>openData.closesAt)return false;
-  return true;
-}
+function totals(){const a=Number(poolData.A||0),b=Number(poolData.B||0),real=a+b,fill=Math.max(0,BET.fill-real);return {a:a+fill/2,b:b+fill/2,real,fill}}
+function oddsOf(s){const t=totals();return clamp((t.a+t.b)*(1-BET.margin)/(s==="A"?t.a:t.b),1.01,25)}
+function isOpen(){if(!openData)return false;if(openData.status==="locked"||openData.status==="settled")return false;if(openData.closesAt&&Date.now()>openData.closesAt)return false;return true}
 function paintSlip(){
-  const r=$("retT");
-  if(r)r.textContent=pick?"+"+Math.round(stake*oddsOf(pick))+" pts":"—";
-  const b=$("placeBtn");
-  if(b){
-    const o=isOpen();
-    b.disabled=!o;
-    b.textContent=!o?"MARKET CLOSED":(pick?"PLACE BET • "+oddsOf(pick).toFixed(2):"PLACE BET");
-  }
+  const r=$("retT");if(r)r.textContent=pick?"+"+Math.round(stake*oddsOf(pick))+" pts":"—";
+  const b=$("placeBtn");if(b){const o=isOpen();b.disabled=!o;b.textContent=!o?"MARKET CLOSED":(pick?"PLACE BET • "+oddsOf(pick).toFixed(2):"PLACE BET")}
 }
 function paintPool(){
   if($("oA"))$("oA").textContent=oddsOf("A").toFixed(2);
@@ -713,23 +626,14 @@ function paintPool(){
   paintSlip();
 }
 async function loadPool(){
-  try{
-    const ref=db.collection("pools").doc(openId);
-    const s=await ref.get();
-    if(!s.exists){await ref.set({A:0,B:0});poolData={A:0,B:0}}
-    else poolData=s.data();
-    paintPool();
-  }catch(e){paintPool()}
+  try{const ref=db.collection("pools").doc(openId);const s=await ref.get();
+    if(!s.exists){await ref.set({A:0,B:0});poolData={A:0,B:0}}else poolData=s.data();paintPool()}catch(e){paintPool()}
 }
 function subscribePool(){
-  if(poolUnsub)poolUnsub();
-  poolUnsub=db.collection("pools").doc(openId).onSnapshot(s=>{
-    if(s.exists){poolData=s.data();paintPool();loadSlips()}
-  },()=>{});
-  if(poolTick)clearInterval(poolTick);
-  poolTick=setInterval(paintPool,1000);
+  if(pUnsub)pUnsub();
+  pUnsub=db.collection("pools").doc(openId).onSnapshot(s=>{if(s.exists){poolData=s.data();paintPool();loadSlips()}},()=>{});
+  if(pTick)clearInterval(pTick);pTick=setInterval(paintPool,1000);
 }
-
 async function placeBet(){
   if(!user)return toast("Sign in first");
   if(!isOpen())return toast("Market closed");
@@ -737,130 +641,96 @@ async function placeBet(){
   const st=Math.round(stake);
   if(!st||st<BET.min)return toast("Minimum "+BET.min+" points");
   if(st>BET.max)return toast("Maximum "+BET.max+" points");
-  if(st>pts)return openDeposit("Not enough points — add first");
-  const odds=oddsOf(pick), side=pick;
-  const team=side==="A"?openData.a:openData.b;
-  const cid=openId, cname=openData.a+" vs "+openData.b;
+  if(st>pts)return openDeposit("Not enough points");
+  const odds=oddsOf(pick),side=pick,team=side==="A"?openData.a:openData.b,cid=openId,cname=openData.a+" vs "+openData.b;
   try{
     await db.runTransaction(async tx=>{
-      const uRef=db.collection("users").doc(user.uid);
-      const pRef=db.collection("pools").doc(cid);
-      const cRef=db.collection("contests").doc(cid);
-      const uS=await tx.get(uRef), pS=await tx.get(pRef), cS=await tx.get(cRef);
+      const uRef=db.collection("users").doc(user.uid),pRef=db.collection("pools").doc(cid),cRef=db.collection("contests").doc(cid);
+      const uS=await tx.get(uRef),pS=await tx.get(pRef),cS=await tx.get(cRef);
       if(Number(uS.data().points||0)<st)throw new Error("Not enough points");
-      const cd=cS.data();
-      if(!cd||cd.status==="locked"||cd.status==="settled")throw new Error("Market closed");
+      const cd=cS.data();if(!cd||cd.status==="locked"||cd.status==="settled")throw new Error("Market closed");
       const p=pS.exists?pS.data():{A:0,B:0};
       tx.set(pRef,{A:(p.A||0)+(side==="A"?st:0),B:(p.B||0)+(side==="B"?st:0)},{merge:true});
       tx.update(uRef,{points:firebase.firestore.FieldValue.increment(-st)});
-      tx.set(db.collection("bets").doc(),{
-        uid:user.uid,empireId:myId,contestId:cid,contestName:cname,
-        side,teamName:team,stake:st,odds,status:"pending",
-        createdAt:firebase.firestore.FieldValue.serverTimestamp()
-      });
+      tx.set(db.collection("bets").doc(),{uid:user.uid,empireId:myId,contestId:cid,contestName:cname,side,teamName:team,stake:st,odds,status:"pending",createdAt:firebase.firestore.FieldValue.serverTimestamp()});
     });
-    pts-=st;pick=null;
-    $("tA").classList.remove("on");$("tB").classList.remove("on");
-    toast("Bet placed at "+odds.toFixed(2));
-    loadSlips();
+    pts-=st;paintDrawer();pick=null;$("tA").classList.remove("on");$("tB").classList.remove("on");
+    toast("Bet placed at "+odds.toFixed(2));loadSlips();
   }catch(e){toast(e.message||"Bet failed")}
 }
-
 async function loadSlips(){
-  const box=$("mySlips");if(!box||!user)return;
+  const b=$("mySlips");if(!b||!user)return;
   try{
     const s=await db.collection("bets").where("contestId","==",openId).get();
-    const mine=s.docs.map(d=>({id:d.id,...d.data()})).filter(b=>b.uid===user.uid)
-      .sort((x,y)=>(y.createdAt?.seconds||0)-(x.createdAt?.seconds||0));
-    if(!mine.length){box.innerHTML=`<div class="empty">No slip on this market yet.</div>`;return}
-    box.innerHTML=mine.map(b=>`
-      <div class="slip">
-        <div class="slip-top"><span class="slip-k">MATCH PICK</span><span class="pill ${b.status}">${b.status}</span></div>
-        <div class="slip-team">${esc(b.teamName)}</div>
-        <div class="slip-grid">
-          <div><small>STAKE</small><b>${b.stake}</b></div>
-          <div><small>ODDS</small><b>${Number(b.odds).toFixed(2)}</b></div>
-          <div><small>${b.status==="pending"?"TO RETURN":"PAID"}</small><b class="g">${b.status==="pending"?Math.round(b.stake*Number(b.odds)):(b.payout||"—")}</b></div>
-        </div>
-        ${b.status==="pending"?`<button class="slip-cash" onclick="cashOut('${b.id}')">CASH OUT</button>`:""}
-      </div>`).join("");
-  }catch(e){box.innerHTML=`<div class="empty">Cannot load slips.</div>`}
+    const mine=s.docs.map(d=>({id:d.id,...d.data()})).filter(x=>x.uid===user.uid).sort((x,y)=>(y.createdAt?.seconds||0)-(x.createdAt?.seconds||0));
+    if(!mine.length){b.innerHTML=`<div class="empty">No slip on this market yet.</div>`;return}
+    b.innerHTML=mine.map(x=>`<div class="slip">
+      <div class="slip-top"><span class="slip-k">MATCH PICK</span><span class="pill ${x.status}">${x.status}</span></div>
+      <div class="slip-team">${esc(x.teamName)}</div>
+      <div class="slip-grid">
+        <div><small>STAKE</small><b>${x.stake}</b></div>
+        <div><small>ODDS</small><b>${Number(x.odds).toFixed(2)}</b></div>
+        <div><small>${x.status==="pending"?"TO RETURN":"PAID"}</small><b class="g">${x.status==="pending"?Math.round(x.stake*Number(x.odds)):(x.payout||"—")}</b></div>
+      </div>
+      ${x.status==="pending"?`<button class="slip-cash" onclick="cashOut('${x.id}')">CASH OUT</button>`:""}
+    </div>`).join("");
+  }catch(e){b.innerHTML=`<div class="empty">Cannot load slips.</div>`}
 }
 async function cashOut(id){
   try{
     await db.runTransaction(async tx=>{
-      const bRef=db.collection("bets").doc(id);
-      const pRef=db.collection("pools").doc(openId);
-      const bS=await tx.get(bRef);const b=bS.data();
+      const bRef=db.collection("bets").doc(id),pRef=db.collection("pools").doc(openId);
+      const bS=await tx.get(bRef),b=bS.data();
       if(b.status!=="pending")throw new Error("Already settled");
       const pay=Math.round(b.stake*oddsOf(b.side)*(1-BET.cashFee));
       tx.update(bRef,{status:"cashed",payout:pay});
       tx.set(pRef,{A:Math.max(0,(poolData.A||0)-(b.side==="A"?b.stake:0)),B:Math.max(0,(poolData.B||0)-(b.side==="B"?b.stake:0))},{merge:true});
       tx.update(db.collection("users").doc(user.uid),{points:firebase.firestore.FieldValue.increment(pay)});
     });
-    pts+=Math.round(0);
     const s=await db.collection("bets").doc(id).get();
-    pts+=Number(s.data().payout||0);
-    toast("Cashed out");loadSlips();
-  }catch(e){toast(e.message||"Cash out failed")}
+    pts+=Number(s.data().payout||0);paintDrawer();toast("Cashed out");loadSlips();
+  }catch(e){toast(e.message||"Failed")}
 }
 
-/* ================= DUELS ================= */
-function duelFor(id){
-  const c=contests.find(x=>x.id===id);
-  if(c){openData=c;openId=id}
-  go("duels");
-}
+/* ---- duels ---- */
+function duelFor(id){const c=contests.find(x=>x.id===id);if(c){openData=c;openId=id}go("duels")}
 function renderDuels(){
   const list=contests.filter(c=>c.status!=="settled");
   const sel=openData&&list.some(c=>c.id===openData.id)?openData:(list[0]||null);
   if(sel){openData=sel;openId=sel.id}
-  $("content").innerHTML=`
-<div class="ctx">
-  <div class="bal-strip">
-    <div class="bal-pill" onclick="go('wallet')"><div><small>MY POINTS</small><b>${num(pts)}</b></div></div>
-    <button class="bal-plus" onclick="openDeposit()">+</button>
-    <button class="ghost-txt" onclick="go('profile')">ME</button>
-  </div>
-  <div class="ctx-head">
-    <div class="ctx-kicker">PRIVATE HEAD-TO-HEAD</div>
-    <div class="ctx-title">Duel a <em>Friend</em></div>
-    <div class="ctx-sub">Invite by EMPIRE ID. Equal stake, or set your own price and your friend stakes the mirror amount. Winner takes the pot minus 2%.</div>
-  </div>
-  <div class="seg">
-    <button id="segStd" class="${duelMode==="standard"?"on":""}" onclick="setMode('standard')">EQUAL STAKE</button>
-    <button id="segCus" class="${duelMode==="custom"?"on":""}" onclick="setMode('custom')">CUSTOM PRICE</button>
-  </div>
-  <div class="box">
-    <span class="lbl">MARKET</span>
-    <div class="mpick">
-      ${list.length?list.map(c=>`<button class="mchip ${sel&&c.id===sel.id?"on":""}" onclick="pickMarket('${c.id}')">${esc(c.a)} v ${esc(c.b)}</button>`).join(""):`<span style="font-size:11px;color:var(--dim)">No open markets</span>`}
+  $("content").innerHTML=`<div class="ctx">
+    <div class="bal"><div class="bal-pill" onclick="go('wallet')"><div><small>MY POINTS</small><b>${num(pts)}</b></div></div>
+    <button class="bal-plus" onclick="openDeposit()">+</button><button class="txt-btn" onclick="go('profile')">ME</button></div>
+    <div class="head"><div class="kick">PRIVATE HEAD-TO-HEAD</div><div class="title">Duel a <em>Friend</em></div>
+    <div class="sub">Invite by EMPIRE ID. Equal stake, or set your own price and your friend stakes the mirror amount. Winner takes the pot minus 2%.</div></div>
+    <div class="seg">
+      <button id="segStd" class="${duelMode==="standard"?"on":""}" onclick="setMode('standard')">EQUAL STAKE</button>
+      <button id="segCus" class="${duelMode==="custom"?"on":""}" onclick="setMode('custom')">CUSTOM PRICE</button>
     </div>
-    <span class="lbl" style="margin-top:13px">FRIEND ID</span>
-    <input class="in code" id="fid" inputmode="numeric" maxlength="4" placeholder="4-digit ID" oninput="findFriend()">
-    <div id="finfo"></div>
-    ${sel?`<span class="lbl" style="margin-top:13px">YOUR PICK</span>
-    <div class="team-grid" style="margin-top:0;gap:8px">
-      <div class="team-tile" id="dA" onclick="dPick('A')" style="padding:14px 8px"><strong>${esc(sel.a)}</strong></div>
-      <div class="team-tile" id="dB" onclick="dPick('B')" style="padding:14px 8px"><strong>${esc(sel.b)}</strong></div>
+    <div class="box">
+      <span class="lbl">MARKET</span>
+      <div class="mpick">${list.length?list.map(c=>`<button class="mchip ${sel&&c.id===sel.id?"on":""}" onclick="pickMarket('${c.id}')">${esc(c.a)} v ${esc(c.b)}</button>`).join(""):`<span style="font-size:11px;color:var(--dim)">No open markets</span>`}</div>
+      <span class="lbl" style="margin-top:13px">FRIEND ID</span>
+      <input class="in code" id="fid" inputmode="numeric" maxlength="4" placeholder="4-digit ID" oninput="findFriend()">
+      <div id="finfo"></div>
+      ${sel?`<span class="lbl" style="margin-top:13px">YOUR PICK</span>
+      <div class="team-grid" style="margin-top:0;gap:8px">
+        <div class="tile" id="dA" onclick="dPick('A')" style="padding:14px 8px"><strong>${esc(sel.a)}</strong></div>
+        <div class="tile" id="dB" onclick="dPick('B')" style="padding:14px 8px"><strong>${esc(sel.b)}</strong></div>
+      </div>
+      <span class="lbl" style="margin-top:13px">${duelMode==="custom"?"YOUR PRICE / STAKE":"STAKE"}</span>
+      ${duelMode==="custom"?`<div class="row2">
+        <input class="in" id="dprice" type="number" value="${duelPrice}" min="${PRICE.min}" max="${PRICE.max}" step="0.05" oninput="duelPrice=Number(this.value)||1.05;paintMirror()">
+        <input class="in" id="dstake" type="number" value="${duelStake}" min="${BET.min}" step="10" oninput="duelStake=Number(this.value)||0;paintMirror()">
+      </div><div class="mirror" id="mirror"></div>`:`<div class="row2"><input class="in" id="dstake" type="number" value="${duelStake}" min="${BET.min}" step="10" oninput="duelStake=Number(this.value)||0"></div>`}
+      <button class="cta" style="margin-top:13px" onclick="createDuel()">SEND INVITE</button>
+      <p class="note" style="margin-bottom:0">Your stake is held until your friend answers. Decline = full refund.</p>`:``}
     </div>
-    <span class="lbl" style="margin-top:13px">${duelMode==="custom"?"YOUR PRICE / STAKE":"STAKE"}</span>
-    ${duelMode==="custom"?`
-    <div class="row2">
-      <input class="in" id="dprice" type="number" value="${duelPrice}" min="${PRICE.min}" max="${PRICE.max}" step="0.05" oninput="duelPrice=Number(this.value)||1.05;paintMirror()">
-      <input class="in" id="dstake" type="number" value="${duelStake}" min="${BET.min}" step="10" oninput="duelStake=Number(this.value)||0;paintMirror()">
-    </div>
-    <div class="mirror" id="mirror"></div>`:`
-    <div class="row2"><input class="in" id="dstake" type="number" value="${duelStake}" min="${BET.min}" step="10" oninput="duelStake=Number(this.value)||0"></div>`}
-    <button class="cta" style="margin-top:13px" onclick="createDuel()">SEND INVITE</button>
-    <p class="note" style="margin-bottom:0">Your stake is held until your friend answers. Decline = full refund.</p>`:``}
-  </div>
-  <div class="sec">MY DUELS<i></i></div>
-  <div class="dlist" id="dlist"><div class="empty">Loading duels…</div></div>
-</div>`;
-  paintMirror();
-  subscribeDuels();
-  $("dockDuel").classList.add("on");
+    <div class="sec">MY DUELS<i></i></div>
+    <div class="dlist" id="dlist"><div class="empty">Loading duels…</div></div>
+    ${footerHTML()}
+  </div>`;
+  paintMirror();subscribeDuels();$("dockDuel").classList.add("on");
 }
 function setMode(m){duelMode=m;$("segStd").classList.toggle("on",m==="standard");$("segCus").classList.toggle("on",m==="custom");renderDuels()}
 function pickMarket(id){openId=id;openData=contests.find(c=>c.id===id);duelPick=null;renderDuels()}
@@ -870,197 +740,142 @@ function mirrorStake(){
   const p=clamp(Number(duelPrice)||1.05,PRICE.min,PRICE.max);
   return Math.max(1,Math.round((Number(duelStake)||0)*(p-1)));
 }
-function paintMirror(){
-  const m=$("mirror");if(!m)return;
-  m.innerHTML=`<span>Friend must stake</span><b>${mirrorStake()} pts</b>`;
-}
+function paintMirror(){const m=$("mirror");if(m)m.innerHTML=`<span>Friend must stake</span><b>${mirrorStake()} pts</b>`}
 async function findFriend(){
-  const el=$("fid");const v=(el.value||"").replace(/\D/g,"").slice(0,4);el.value=v;
-  const box=$("finfo");duelFriend=null;
-  if(v.length<4){box.innerHTML="";return}
-  if(v===myId){box.innerHTML=`<div class="warn">That is your own ID</div>`;return}
-  box.innerHTML=`<div class="warn">Searching…</div>`;
+  const el=$("fid"),v=(el.value||"").replace(/\D/g,"").slice(0,4);el.value=v;
+  const b=$("finfo");duelFriend=null;
+  if(v.length<4){b.innerHTML="";return}
+  if(v===myId){b.innerHTML=`<div class="warn">That is your own ID</div>`;return}
+  b.innerHTML=`<div class="warn">Searching…</div>`;
   try{
     const q=await db.collection("users").where("empireId","==",v).limit(1).get();
-    if(q.empty){box.innerHTML=`<div class="warn">No player with that ID</div>`;return}
-    const d=q.docs[0];
-    duelFriend={uid:d.id,id:v,name:d.data().displayName||"Player "+v};
-    box.innerHTML=`<div class="ok">✓ ${esc(duelFriend.name)} · ID ${v}</div>`;
-  }catch(e){box.innerHTML=`<div class="warn">Lookup failed</div>`}
+    if(q.empty){b.innerHTML=`<div class="warn">No player with that ID</div>`;return}
+    const d=q.docs[0];duelFriend={uid:d.id,id:v,name:d.data().displayName||"Player "+v};
+    b.innerHTML=`<div class="ok">✓ ${esc(duelFriend.name)} · ID ${v}</div>`;
+  }catch(e){b.innerHTML=`<div class="warn">Lookup failed</div>`}
 }
 async function createDuel(){
   if(!user)return toast("Sign in first");
-  const c=openData;
-  if(!c)return toast("Pick a market");
+  const c=openData;if(!c)return toast("Pick a market");
   if(!duelFriend)return toast("Enter a valid friend ID");
   if(!duelPick)return toast("Pick a team");
   const st=Math.round(duelStake);
   if(!st||st<BET.min)return toast("Minimum "+BET.min+" points");
-  if(st>pts)return openDeposit("Not enough points — add first");
+  if(st>pts)return openDeposit("Not enough points");
   let price=null,friendStake=st;
-  if(duelMode==="custom"){
-    price=Math.round(clamp(Number(duelPrice)||1.05,PRICE.min,PRICE.max)*100)/100;
-    friendStake=Math.max(1,Math.round(st*(price-1)));
-  }
+  if(duelMode==="custom"){price=Math.round(clamp(Number(duelPrice)||1.05,PRICE.min,PRICE.max)*100)/100;friendStake=Math.max(1,Math.round(st*(price-1)))}
   const f=duelFriend;
   try{
     await db.runTransaction(async tx=>{
-      const uRef=db.collection("users").doc(user.uid);
-      const uS=await tx.get(uRef);
+      const uRef=db.collection("users").doc(user.uid);const uS=await tx.get(uRef);
       if(Number(uS.data().points||0)<st)throw new Error("Not enough points");
       tx.update(uRef,{points:firebase.firestore.FieldValue.increment(-st)});
-      tx.set(db.collection("duels").doc(),{
-        contestId:c.id,contestName:c.a+" vs "+c.b,
-        fromUid:user.uid,fromId:myId,fromName:myName,
-        toUid:f.uid,toId:f.id,toName:f.name,
-        fromSide:duelPick,stake:st,customPrice:price,friendStake,
-        mode:price?"custom":"standard",status:"pending",
-        createdAt:firebase.firestore.FieldValue.serverTimestamp()
-      });
+      tx.set(db.collection("duels").doc(),{contestId:c.id,contestName:c.a+" vs "+c.b,fromUid:user.uid,fromId:myId,fromName:myName,toUid:f.uid,toId:f.id,toName:f.name,fromSide:duelPick,stake:st,customPrice:price,friendStake,mode:price?"custom":"standard",status:"pending",createdAt:firebase.firestore.FieldValue.serverTimestamp()});
     });
-    pts-=st;duelFriend=null;duelPick=null;
-    toast("Invite sent to "+f.name);
-    renderDuels();
-  }catch(e){toast(e.message||"Could not send invite")}
+    pts-=st;paintDrawer();duelFriend=null;duelPick=null;toast("Invite sent to "+f.name);renderDuels();
+  }catch(e){toast(e.message||"Failed")}
 }
 function subscribeDuels(){
-  if(duelUnsubA)duelUnsubA();
-  if(duelUnsubB)duelUnsubB();
-  duelRows=[];
+  if(dUA)dUA();if(dUB)dUB();duelRows=[];
   if(!user){paintDuels();return}
   let a=[],b=[];
   const merge=()=>{const m=new Map();[...a,...b].forEach(x=>m.set(x.id,x));duelRows=[...m.values()];paintDuels()};
-  duelUnsubA=db.collection("duels").where("fromUid","==",user.uid).onSnapshot(s=>{a=s.docs.map(d=>({id:d.id,...d.data()}));merge()},()=>{});
-  duelUnsubB=db.collection("duels").where("toUid","==",user.uid).onSnapshot(s=>{b=s.docs.map(d=>({id:d.id,...d.data()}));merge()},()=>{});
+  dUA=db.collection("duels").where("fromUid","==",user.uid).onSnapshot(s=>{a=s.docs.map(d=>({id:d.id,...d.data()}));merge()},()=>{});
+  dUB=db.collection("duels").where("toUid","==",user.uid).onSnapshot(s=>{b=s.docs.map(d=>({id:d.id,...d.data()}));merge()},()=>{});
 }
 function paintDuels(){
-  const box=$("dlist");if(!box)return;
-  if(!user||!duelRows.length){box.innerHTML=`<div class="empty">No duels yet. Send an invite above.</div>`;return}
-  const me=user.uid, sn=(x,y)=>(y.createdAt?.seconds||0)-(x.createdAt?.seconds||0);
+  const b=$("dlist");if(!b)return;
+  if(!user||!duelRows.length){b.innerHTML=`<div class="empty">No duels yet. Send an invite above.</div>`;return}
+  const me=user.uid,sn=(x,y)=>(y.createdAt?.seconds||0)-(x.createdAt?.seconds||0);
   const inc=duelRows.filter(c=>c.toUid===me&&c.status==="pending").sort(sn);
   const out=duelRows.filter(c=>c.fromUid===me&&c.status==="pending").sort(sn);
   const act=duelRows.filter(c=>c.status==="accepted"&&(c.fromUid===me||c.toUid===me)).sort(sn);
   const done=duelRows.filter(c=>["settled","declined","void"].includes(c.status)&&(c.fromUid===me||c.toUid===me)).sort(sn).slice(0,8);
   let h="";
-  inc.forEach(c=>{
-    const t=c.fromSide==="A"?(c.contestName||"").split(" vs ")[0]:(c.contestName||"").split(" vs ")[1]||"";
-    h+=`<div class="dcard in ${c.mode==="custom"?"cus":""}">
-      <div class="dtop">From <b>${esc(c.fromName)}</b> · ${esc(c.fromId)}<span class="tag pend">INVITE</span></div>
-      <div class="dmatch">${esc(c.contestName)}</div>
-      <div class="dmid"><span class="side ${c.fromSide==="B"?"b":""}">${esc(t)}</span>${c.mode==="custom"?`<span class="tag pr">PRICE ${Number(c.customPrice).toFixed(2)}</span>`:""}<span class="pot">${c.friendStake} pts</span></div>
-      <div class="dacts"><button class="acc" onclick="acceptDuel('${c.id}')">ACCEPT · ${c.friendStake}</button><button class="dec" onclick="declineDuel('${c.id}')">Decline</button></div>
-    </div>`;
-  });
-  out.forEach(c=>{
-    const t=c.fromSide==="A"?(c.contestName||"").split(" vs ")[0]:(c.contestName||"").split(" vs ")[1]||"";
-    h+=`<div class="dcard ${c.mode==="custom"?"cus":""}">
-      <div class="dtop">To <b>${esc(c.toName)}</b> · ${esc(c.toId)}<span class="tag pend">WAITING</span></div>
-      <div class="dmatch">${esc(c.contestName)}</div>
-      <div class="dmid"><span class="side ${c.fromSide==="B"?"b":""}">${esc(t)}</span>${c.mode==="custom"?`<span class="tag pr">PRICE ${Number(c.customPrice).toFixed(2)}</span>`:""}<span class="pot">${c.stake} pts</span></div>
-      <div class="dacts"><button class="dec" onclick="cancelDuel('${c.id}')">Cancel &amp; refund</button></div>
-    </div>`;
-  });
-  act.forEach(c=>{
-    const mine=c.fromUid===me, side=mine?c.fromSide:c.toSide;
+  inc.forEach(c=>{const t=c.fromSide==="A"?(c.contestName||"").split(" vs ")[0]:(c.contestName||"").split(" vs ")[1]||"";
+    h+=`<div class="dcard in ${c.mode==="custom"?"cus":""}"><div class="dtop">From <b>${esc(c.fromName)}</b> · ${esc(c.fromId)}<span class="tag pend">INVITE</span></div>
+    <div class="dmatch">${esc(c.contestName)}</div>
+    <div class="dmid"><span class="side ${c.fromSide==="B"?"b":""}">${esc(t)}</span>${c.mode==="custom"?`<span class="tag pr">PRICE ${Number(c.customPrice).toFixed(2)}</span>`:""}<span class="pot">${c.friendStake} pts</span></div>
+    <div class="dacts"><button class="acc" onclick="acceptDuel('${c.id}')">ACCEPT · ${c.friendStake}</button><button class="dec" onclick="declineDuel('${c.id}')">Decline</button></div></div>`});
+  out.forEach(c=>{const t=c.fromSide==="A"?(c.contestName||"").split(" vs ")[0]:(c.contestName||"").split(" vs ")[1]||"";
+    h+=`<div class="dcard ${c.mode==="custom"?"cus":""}"><div class="dtop">To <b>${esc(c.toName)}</b> · ${esc(c.toId)}<span class="tag pend">WAITING</span></div>
+    <div class="dmatch">${esc(c.contestName)}</div>
+    <div class="dmid"><span class="side ${c.fromSide==="B"?"b":""}">${esc(t)}</span>${c.mode==="custom"?`<span class="tag pr">PRICE ${Number(c.customPrice).toFixed(2)}</span>`:""}<span class="pot">${c.stake} pts</span></div>
+    <div class="dacts"><button class="dec" onclick="cancelDuel('${c.id}')">Cancel &amp; refund</button></div></div>`});
+  act.forEach(c=>{const mine=c.fromUid===me,side=mine?c.fromSide:c.toSide;
     const t=side==="A"?(c.contestName||"").split(" vs ")[0]:(c.contestName||"").split(" vs ")[1]||"";
     h+=`<div class="dcard"><div class="dtop">vs <b>${esc(mine?c.toName:c.fromName)}</b><span class="tag live">ACCEPTED</span></div>
-      <div class="dmatch">${esc(c.contestName)}</div>
-      <div class="dmid"><span class="side ${side==="B"?"b":""}">${esc(t)}</span><span class="pot">pot ${Number(c.stake)+Number(c.friendStake)}</span></div></div>`;
-  });
-  done.forEach(c=>{
-    const mine=c.fromUid===me, won=c.status==="settled"&&c.winnerUid===me;
+    <div class="dmatch">${esc(c.contestName)}</div>
+    <div class="dmid"><span class="side ${side==="B"?"b":""}">${esc(t)}</span><span class="pot">pot ${Number(c.stake)+Number(c.friendStake)}</span></div></div>`});
+  done.forEach(c=>{const mine=c.fromUid===me,won=c.status==="settled"&&c.winnerUid===me;
     const tg=c.status==="settled"?(won?"WON":"LOST"):(c.status==="void"?"VOID":"DECLINED");
     h+=`<div class="dcard"><div class="dtop">vs <b>${esc(mine?c.toName:c.fromName)}</b><span class="tag ${won?"live":"no"}">${tg}</span></div>
-      <div class="dmatch">${esc(c.contestName)}</div>
-      <div class="dmid">${won?"+"+(c.payout||0)+" pts profit":" "+c.stake+" pts"}</div></div>`;
-  });
-  box.innerHTML=h;
+    <div class="dmatch">${esc(c.contestName)}</div><div class="dmid">${won?"+"+(c.payout||0)+" pts profit":" "+c.stake+" pts"}</div></div>`});
+  b.innerHTML=h;
 }
 async function acceptDuel(id){
   if(!user)return;
   try{
-    const pre=await db.collection("duels").doc(id).get();
-    if(!pre.exists)return toast("Not found");
-    const d=pre.data();
-    if(d.status!=="pending")return toast("Already answered");
+    const pre=await db.collection("duels").doc(id).get();if(!pre.exists)return toast("Not found");
+    const d=pre.data();if(d.status!=="pending")return toast("Already answered");
     const need=Number(d.friendStake||0);
     await db.runTransaction(async tx=>{
-      const dRef=db.collection("duels").doc(id);
-      const uRef=db.collection("users").doc(user.uid);
-      const dS=await tx.get(dRef), uS=await tx.get(uRef);
-      const c=dS.data();
+      const dRef=db.collection("duels").doc(id),uRef=db.collection("users").doc(user.uid);
+      const dS=await tx.get(dRef),uS=await tx.get(uRef);const c=dS.data();
       if(!c||c.status!=="pending")throw new Error("No longer available");
       if(Number(uS.data().points||0)<need)throw new Error("Not enough points");
       tx.update(dRef,{status:"accepted",toUid:user.uid,toId:myId,toName:myName,toSide:c.fromSide==="A"?"B":"A"});
       tx.update(uRef,{points:firebase.firestore.FieldValue.increment(-need)});
     });
-    pts-=need;toast("Duel accepted · "+need+" held");
-  }catch(e){toast(e.message||"Could not accept")}
+    pts-=need;paintDrawer();toast("Duel accepted · "+need+" held");
+  }catch(e){toast(e.message||"Failed")}
 }
 async function declineDuel(id){
-  try{
-    const s=await db.collection("duels").doc(id).get();
-    if(!s.exists)return;const c=s.data();
+  try{const s=await db.collection("duels").doc(id).get();if(!s.exists)return;const c=s.data();
     if(c.status!=="pending")return toast("Already answered");
     await db.collection("duels").doc(id).update({status:"declined"});
-    if(c.fromUid)await addPtsTo(c.fromUid,Number(c.stake||0),"Duel declined — refund");
-    toast("Declined");
+    if(c.fromUid)await addPtsTo(c.fromUid,Number(c.stake||0),"Duel declined — refund");toast("Declined");
   }catch(e){toast("Failed")}
 }
 async function cancelDuel(id){
-  try{
-    const s=await db.collection("duels").doc(id).get();
-    if(!s.exists)return;const c=s.data();
+  try{const s=await db.collection("duels").doc(id).get();if(!s.exists)return;const c=s.data();
     if(c.status!=="pending")return toast("Already answered");
     await db.collection("duels").doc(id).update({status:"declined"});
-    await addPts(Number(c.stake||0),"Duel cancelled — refund");
-    toast("Cancelled — refunded");
+    await addPts(Number(c.stake||0),"Duel cancelled — refund");toast("Cancelled — refunded");
   }catch(e){toast("Failed")}
 }
 
-/* ================= WALLET ================= */
+/* ---- wallet ---- */
 function renderWallet(){
-  $("content").innerHTML=`
-<div class="ctx">
-  <button class="back" onclick="go('bets')">← Back</button>
-  <div class="wallet-card">
-    <small>AVAILABLE POINTS</small>
-    <b>${num(pts)}</b>
-    <div class="wbtns">
-      <button class="dep" onclick="openDeposit()">DEPOSIT</button>
-      <button class="wd" onclick="openWithdraw()">WITHDRAW</button>
+  $("content").innerHTML=`<div class="ctx">
+    <button class="back" onclick="go('bets')">← Back</button>
+    <div class="wallet-card"><small>AVAILABLE POINTS</small><b>${num(pts)}</b>
+      <div class="wbtns"><button class="dep" onclick="openDeposit()">DEPOSIT</button><button class="wd" onclick="openWithdraw()">WITHDRAW</button></div>
     </div>
-  </div>
-  <div class="panel">
-    <div class="prow"><span>Up to ₹5,000</span><span style="color:var(--mint)">Instant</span></div>
-    <div class="prow"><span>Above ₹5,000</span><span style="color:var(--amber)">Admin approval</span></div>
-    <div class="prow"><span>Minimum deposit</span><span>₹50</span></div>
-    <div class="prow"><span>Minimum withdrawal</span><span>₹100</span></div>
-  </div>
-  <div class="sec">MY REQUESTS<i></i></div>
-  <div id="reqs"><div class="empty">Loading…</div></div>
-</div>`;
+    <div class="sec">MY REQUESTS<i></i></div>
+    <div id="reqs"><div class="empty">Loading…</div></div>
+    ${footerHTML()}
+  </div>`;
   loadReqs();
 }
 async function loadReqs(){
-  const box=$("reqs");if(!box||!user)return;
+  const b=$("reqs");if(!b||!user)return;
   try{
     const s=await db.collection("deposits").where("uid","==",user.uid).get();
     const rows=s.docs.map(d=>({id:d.id,...d.data()})).sort((x,y)=>(y.createdAt?.seconds||0)-(x.createdAt?.seconds||0)).slice(0,25);
-    if(!rows.length){box.innerHTML=`<div class="empty">No deposit requests yet.</div>`;return}
-    box.innerHTML=`<div class="plist">`+rows.map(d=>`<div class="pitem"><span class="amt">₹${num(d.amount)}</span>
+    if(!rows.length){b.innerHTML=`<div class="empty">No deposit requests yet.</div>`;return}
+    b.innerHTML=`<div class="plist">`+rows.map(d=>`<div class="pitem"><span class="amt">₹${num(d.amount)}</span>
       <span style="font-size:10.5px;color:var(--dim)">${d.createdAt?.toDate?d.createdAt.toDate().toLocaleDateString():"—"}</span>
       <span class="st ${d.status==="approved"?"ok":d.status==="rejected"?"no":""}">${d.status}</span></div>`).join("")+`</div>`;
-  }catch(e){box.innerHTML=`<div class="empty">Cannot load requests.</div>`}
+  }catch(e){b.innerHTML=`<div class="empty">Cannot load requests.</div>`}
 }
-
+/* deposit — rules hidden from customer */
 function openDeposit(msg){
   if(msg)toast(msg);
   openSheet("Add points",`
     <div class="dep-grid" id="dg"></div>
     <div class="row2"><input class="in" id="dcustom" type="number" placeholder="Other amount" min="50" step="50" oninput="setDep(this.value)"></div>
-    <button class="cta mint" onclick="doDeposit()">DEPOSIT <span id="dsum">₹100</span></button>
-    <p class="note">₹50 minimum. Up to ₹5,000 credits instantly. Above ₹5,000 goes to <b>processing</b> and only shows after admin approval.</p>
+    <button class="cta alt" onclick="doDeposit()">DEPOSIT <span id="dsum">₹100</span></button>
     <div id="dpending"></div>`);
   depAmt=100;paintDepGrid();loadDepPending();
 }
@@ -1069,294 +884,124 @@ function paintDepGrid(){
   g.innerHTML=[100,250,500,1000,2000,5000].map(v=>`<button class="${depAmt===v?"on":""}" onclick="setDep(${v})">₹${v}<small>${v} pts</small></button>`).join("");
   if($("dsum"))$("dsum").textContent="₹"+depAmt;
 }
-function setDep(v){
-  depAmt=Math.round(Number(v)||0);
-  if($("dcustom"))$("dcustom").value="";
-  paintDepGrid();
-}
+function setDep(v){depAmt=Math.round(Number(v)||0);if($("dcustom"))$("dcustom").value="";paintDepGrid()}
 async function doDeposit(){
   if(!user)return toast("Sign in first");
   const amt=Math.round(depAmt);
   if(!amt||amt<50)return toast("Minimum ₹50");
   closeSheet();
   try{
-    if(amt<=5000){
-      await addPts(amt,"Deposit ₹"+amt+" instant");
-      toast("+"+amt+" points added");
-    }else{
-      await db.collection("deposits").add({uid:user.uid,empireId:myId,amount:amt,status:"processing",createdAt:firebase.firestore.FieldValue.serverTimestamp()});
-      toast("₹"+num(amt)+" sent — status processing");
-    }
-    if(page==="wallet")renderWallet();else renderBets();
+    if(amt<=5000){await addPts(amt,"Deposit ₹"+amt);toast("+"+amt+" points added")}
+    else{await db.collection("deposits").add({uid:user.uid,empireId:myId,amount:amt,status:"processing",createdAt:firebase.firestore.FieldValue.serverTimestamp()});toast("₹"+num(amt)+" submitted")}
+    page==="wallet"?renderWallet():renderBets();
   }catch(e){toast("Deposit failed")}
 }
 async function loadDepPending(){
-  const box=$("dpending");if(!box||!user)return;
+  const b=$("dpending");if(!b||!user)return;
   try{
     const s=await db.collection("deposits").where("uid","==",user.uid).get();
     const rows=s.docs.map(d=>d.data()).filter(d=>d.status==="processing").slice(0,5);
     if(!rows.length)return;
-    box.innerHTML=`<div class="sec">PENDING<i></i></div><div class="plist">`+rows.map(d=>`<div class="pitem"><span class="amt">₹${num(d.amount)}</span><span class="st">processing</span></div>`).join("")+`</div>`;
+    b.innerHTML=`<div class="plist">`+rows.map(d=>`<div class="pitem"><span class="amt">₹${num(d.amount)}</span><span class="st">processing</span></div>`).join("")+`</div>`;
   }catch(e){}
 }
-
 function openWithdraw(){
   wdAmt=100;
   openSheet("Withdraw points",`
-    <div class="stake-card">
-      <div class="stake-top"><span>Amount</span><span>Balance <b>${num(pts)}</b></span></div>
-      <div class="stake-line">
-        <input class="stake-in" id="wamt" type="number" value="100" min="100" step="50" oninput="wdAmt=Number(this.value)||0;$('wsum').textContent='₹'+wdAmt">
+    <div class="stk">
+      <div class="stk-top"><span>Amount</span><span>Balance <b>${num(pts)}</b></span></div>
+      <div class="stk-line">
+        <input class="stk-in" id="wamt" type="number" value="100" min="100" step="50" oninput="wdAmt=Number(this.value)||0;$('wsum').textContent='₹'+wdAmt">
         <div class="quick"><button onclick="wdAmt=100;$('wamt').value=100;$('wsum').textContent='₹100'">100</button><button onclick="wdAmt=500;$('wamt').value=500;$('wsum').textContent='₹500'">500</button></div>
       </div>
     </div>
-    <button class="cta" onclick="doWithdraw()">WITHDRAW <span id="wsum">₹100</span></button>
-    <p class="note">₹100 minimum. Demo withdrawal — deducted instantly.</p>`);
+    <button class="cta" onclick="doWithdraw()">WITHDRAW <span id="wsum">₹100</span></button>`);
 }
 async function doWithdraw(){
   const amt=Math.round(wdAmt);
   if(!amt||amt<100)return toast("Minimum ₹100");
   if(amt>pts)return toast("Not enough points");
   closeSheet();
-  try{await addPts(-amt,"Withdraw ₹"+amt);toast("₹"+num(amt)+" withdrawal requested");if(page==="wallet")renderWallet()}catch(e){toast("Failed")}
+  try{await addPts(-amt,"Withdraw ₹"+amt);toast("₹"+num(amt)+" requested");page==="wallet"?renderWallet():renderBets()}catch(e){toast("Failed")}
 }
 
-/* ================= HISTORY ================= */
+/* ---- history ---- */
 async function renderHistory(){
-  $("content").innerHTML=`
-<div class="ctx">
-  <button class="back" onclick="go('bets')">← Back</button>
-  <div class="ctx-head"><div class="ctx-kicker">LEDGER</div><div class="ctx-title">Bet <em>History</em></div>
-  <div class="ctx-sub" id="hsum">—</div></div>
-  <div class="mpick" id="hf">
-    ${["all","pending","won","lost","cashed"].map(f=>`<button class="mchip ${hFilter===f?"on":""}" onclick="hFilter='${f}';renderHistory()">${f.toUpperCase()}</button>`).join("")}
-  </div>
-  <div id="hlist"><div class="empty">Loading…</div></div>
-</div>`;
+  $("content").innerHTML=`<div class="ctx">
+    <button class="back" onclick="go('bets')">← Back</button>
+    <div class="head"><div class="kick">LEDGER</div><div class="title">Bet <em>History</em></div><div class="sub" id="hsum">—</div></div>
+    <div class="mpick">${["all","pending","won","lost","cashed"].map(f=>`<button class="mchip ${hFilter===f?"on":""}" onclick="hFilter='${f}';renderHistory()">${f.toUpperCase()}</button>`).join("")}</div>
+    <div id="hlist"><div class="empty">Loading…</div></div>
+    ${footerHTML()}
+  </div>`;
   loadHistory();
 }
 async function loadHistory(){
-  const box=$("hlist");if(!box||!user)return;
+  const b=$("hlist");if(!b||!user)return;
   try{
     const s=await db.collection("bets").where("uid","==",user.uid).get();
     const all=s.docs.map(d=>({id:d.id,...d.data()})).sort((x,y)=>(y.createdAt?.seconds||0)-(x.createdAt?.seconds||0));
-    const staked=all.reduce((a,b)=>a+Number(b.stake||0),0);
-    const back=all.reduce((a,b)=>a+Number(b.payout||0),0);
+    const staked=all.reduce((a,x)=>a+Number(x.stake||0),0),back=all.reduce((a,x)=>a+Number(x.payout||0),0);
     if($("hsum"))$("hsum").innerHTML=`Staked <b>${num(staked)}</b> · Returned <b>${num(back)}</b> · ${all.length} slips`;
-    const rows=hFilter==="all"?all:all.filter(b=>b.status===hFilter);
-    if(!rows.length){box.innerHTML=`<div class="empty">No slips in this filter.</div>`;return}
-    box.innerHTML=rows.map(b=>`
-      <div class="hcard ${b.status}">
-        <div class="hrow"><div class="hname">${esc(b.contestName)}</div><span class="pill ${b.status}">${b.status}</span></div>
-        <div class="hgrid">
-          <div><small>TEAM</small><b>${esc(b.teamName)}</b></div>
-          <div><small>STAKE</small><b>${b.stake}</b></div>
-          <div><small>RETURN</small><b class="g">${b.payout||"—"}</b></div>
-        </div>
-        <div class="hfoot"><span class="hdate">${b.createdAt?.toDate?b.createdAt.toDate().toLocaleString():"—"}</span>
-        ${b.status==="pending"?`<button class="hcash" onclick="cashFromHistory('${b.id}','${b.contestId}','${b.side}')">CASH OUT</button>`:""}</div>
-      </div>`).join("");
-  }catch(e){box.innerHTML=`<div class="empty">Cannot load history.</div>`}
-}
-async function cashFromHistory(id,cid,side){
-  const savedId=openId, savedData=openData;
-  openId=cid;openData=contests.find(c=>c.id===cid)||{a:"",b:""};
-  await loadPool();
-  await cashOut(id);
-  openId=savedId;openData=savedData;
-  loadHistory();
-}
-
-/* ================= ADMIN ================= */
-async function renderAdmin(){
-  $("content").innerHTML=`
-<div class="ctx">
-  <button class="back" onclick="go('bets')">← Back</button>
-  <div class="ctx-head"><div class="ctx-kicker">CONTROL ROOM</div><div class="ctx-title">Admin <em>Panel</em></div>
-  <div class="ctx-sub">Create markets with two teams. Players bet on which team wins. Approve deposits above ₹5,000 here.</div></div>
-  <div class="box">
-    <span class="lbl">MARKET TITLE</span>
-    <input class="in" id="cTitle" placeholder="e.g. India vs Australia · T20">
-    <div class="row2">
-      <input class="in" id="cA" placeholder="Team A">
-      <input class="in" id="cB" placeholder="Team B">
-    </div>
-    <span class="lbl" style="margin-top:12px">CLOSES IN (MINUTES)</span>
-    <input class="in" id="cMins" type="number" value="60" min="1" step="5">
-    <button class="cta" onclick="createContest()">CREATE MARKET</button>
-  </div>
-  <div class="sec">PROCESSING DEPOSITS<i></i></div>
-  <div id="admDep"><div class="empty">Loading…</div></div>
-  <div class="sec">MARKETS<i></i></div>
-  <div id="admMkts"></div>
-</div>`;
-  loadAdmDep();loadAdmMkts();
-}
-async function createContest(){
-  const title=$("cTitle").value.trim(), a=$("cA").value.trim(), b=$("cB").value.trim();
-  const mins=Math.max(1,Number($("cMins").value)||60);
-  if(!a||!b)return toast("Enter both teams");
-  try{
-    await db.collection("contests").add({
-      title:title||(a+" vs "+b),a,b,status:"open",
-      closesAt:Date.now()+mins*60000,
-      createdAt:firebase.firestore.FieldValue.serverTimestamp()
-    });
-    $("cTitle").value="";$("cA").value="";$("cB").value="";
-    toast("Market created");loadAdmMkts();
-  }catch(e){toast("Failed: "+e.message)}
-}
-async function loadAdmMkts(){
-  const box=$("admMkts");if(!box)return;
-  try{
-    const s=await db.collection("contests").get();
-    const rows=s.docs.map(d=>({id:d.id,...d.data()})).sort((x,y)=>(y.createdAt?.seconds||0)-(x.createdAt?.seconds||0));
-    if(!rows.length){box.innerHTML=`<div class="empty">No markets.</div>`;return}
-    box.innerHTML=rows.map(c=>`<div class="dcard">
-      <div class="dtop"><b>${esc(c.a)} v ${esc(c.b)}</b><span class="tag ${c.status==="settled"?"no":c.status==="locked"?"pend":"live"}">${c.status}</span></div>
-      <div class="dmatch">${esc(c.title)}</div>
-      <div class="dacts">
-        <button class="dec" onclick="toggleLock('${c.id}','${c.status}')">${c.status==="locked"?"UNLOCK":"LOCK"}</button>
-        <button class="acc" onclick="settle('${c.id}','A')">${esc(c.a)} WON</button>
-        <button class="acc" style="background:#2a2f45;color:#c3b6ff" onclick="settle('${c.id}','B')">${esc(c.b)} WON</button>
-        <button class="dec" onclick="settle('${c.id}','X')">VOID</button>
-      </div></div>`).join("");
-  }catch(e){box.innerHTML=`<div class="empty">Cannot load markets.</div>`}
-}
-async function toggleLock(id,st){
-  try{await db.collection("contests").doc(id).update({status:st==="locked"?"open":"locked"});loadAdmMkts()}catch(e){toast("Failed")}
-}
-async function settle(id,winner){
-  const c=contests.find(x=>x.id===id)||(await db.collection("contests").doc(id).get()).data();
-  if(!confirm("Settle this market? Payouts run immediately."))return;
-  try{
-    const bsnap=await db.collection("bets").where("contestId","==",id).get();
-    const batch=db.batch();
-    bsnap.docs.forEach(d=>{
-      const b=d.data();
-      if(b.status!=="pending")return;
-      if(winner==="X"){
-        batch.update(d.ref,{status:"void",payout:b.stake});
-        batch.update(db.collection("users").doc(b.uid),{points:firebase.firestore.FieldValue.increment(b.stake)});
-      }else if(b.side===winner){
-        const pay=Math.round(b.stake*b.odds);
-        batch.update(d.ref,{status:"won",payout:pay});
-        batch.update(db.collection("users").doc(b.uid),{points:firebase.firestore.FieldValue.increment(pay)});
-      }else batch.update(d.ref,{status:"lost"});
-    });
-    batch.update(db.collection("contests").doc(id),{status:"settled",winner});
-    batch.set(db.collection("pools").doc(id),{settled:winner},{merge:true});
-    await batch.commit();
-    await settleDuels(id,winner);
-    toast(winner==="X"?"Voided & refunded":"Settled — winners paid");
-    loadAdmMkts();
-  }catch(e){toast("Settle failed: "+e.message)}
-}
-async function settleDuels(cid,winner){
-  try{
-    const s=await db.collection("duels").where("contestId","==",cid).get();
-    for(const d of s.docs){
-      const c=d.data();
-      if(c.status!=="accepted")continue;
-      const pot=Number(c.stake||0)+Number(c.friendStake||0);
-      if(winner==="X"){
-        await d.ref.update({status:"void",pot});
-        await addPtsTo(c.fromUid,Number(c.stake||0),"Duel void — refund");
-        await addPtsTo(c.toUid,Number(c.friendStake||0),"Duel void — refund");
-      }else{
-        const w=c.fromSide===winner?c.fromUid:c.toUid;
-        const pay=Math.round(pot*(1-BET.duelFee));
-        await d.ref.update({status:"settled",winnerUid:w,pot,payout:pay});
-        await addPtsTo(w,pay,"Duel win");
-      }
-    }
-  }catch(e){}
-}
-async function loadAdmDep(){
-  const box=$("admDep");if(!box)return;
-  try{
-    const s=await db.collection("deposits").where("status","==","processing").get();
-    const rows=s.docs.map(d=>({id:d.id,...d.data()})).sort((x,y)=>(y.createdAt?.seconds||0)-(x.createdAt?.seconds||0));
-    if(!rows.length){box.innerHTML=`<div class="empty">No pending deposits.</div>`;return}
-    box.innerHTML=rows.map(d=>`<div class="dcard">
-      <div class="dtop">ID <b>${esc(d.empireId||"")}</b><span class="tag pend">PROCESSING</span></div>
-      <div class="dmid"><span class="side">₹${num(d.amount)}</span><span class="pot">${d.amount} pts</span></div>
-      <div class="dacts"><button class="acc" onclick="approveDep('${d.id}')">APPROVE</button><button class="dec" onclick="rejectDep('${d.id}')">REJECT</button></div>
+    const rows=hFilter==="all"?all:all.filter(x=>x.status===hFilter);
+    if(!rows.length){b.innerHTML=`<div class="empty">No slips in this filter.</div>`;return}
+    b.innerHTML=rows.map(x=>`<div class="hcard ${x.status}">
+      <div class="hrow"><div class="hname">${esc(x.contestName)}</div><span class="pill ${x.status}">${x.status}</span></div>
+      <div class="hgrid"><div><small>TEAM</small><b>${esc(x.teamName)}</b></div><div><small>STAKE</small><b>${x.stake}</b></div><div><small>RETURN</small><b class="g">${x.payout||"—"}</b></div></div>
+      <div class="hfoot"><span class="hdate">${x.createdAt?.toDate?x.createdAt.toDate().toLocaleString():"—"}</span>
+      ${x.status==="pending"?`<button class="hcash" onclick="cashFromHistory('${x.id}','${x.contestId}')">CASH OUT</button>`:""}</div>
     </div>`).join("");
-  }catch(e){box.innerHTML=`<div class="empty">Cannot load deposits.</div>`}
+  }catch(e){b.innerHTML=`<div class="empty">Cannot load history.</div>`}
 }
-async function approveDep(id){
-  try{
-    const ref=db.collection("deposits").doc(id);const s=await ref.get();
-    if(!s.exists)return toast("Not found");
-    const d=s.data();
-    if(d.status!=="processing")return toast("Handled");
-    await ref.update({status:"approved"});
-    await addPtsTo(d.uid,Number(d.amount||0),"Deposit approved");
-    toast("Approved ₹"+num(d.amount));loadAdmDep();
-  }catch(e){toast("Failed")}
-}
-async function rejectDep(id){
-  try{await db.collection("deposits").doc(id).update({status:"rejected"});toast("Rejected");loadAdmDep()}catch(e){toast("Failed")}
+async function cashFromHistory(id,cid){
+  const si=openId,sd=openData;openId=cid;openData=contests.find(c=>c.id===cid)||{a:"",b:""};
+  await loadPool();await cashOut(id);openId=si;openData=sd;loadHistory();
 }
 
-/* ================= PROFILE ================= */
+/* ---- profile ---- */
 function renderProfile(){
-  $("content").innerHTML=`
-<div class="ctx">
-  <button class="back" onclick="go('bets')">← Back</button>
-  <div class="wallet-card">
-    <div style="width:72px;height:72px;border-radius:24px;margin:0 auto 12px;display:grid;place-items:center;font-family:var(--display);font-size:28px;font-weight:800;color:#0a0b12;background:linear-gradient(150deg,#c9b6ff,#8f7bff)">${esc(initials(myName))}</div>
-    <div style="font-family:var(--display);font-size:18px;font-weight:800">${esc(myName)}</div>
-    <div style="font-family:var(--display);font-size:13px;font-weight:800;letter-spacing:3px;color:#c3b6ff;margin-top:6px">ID ${esc(myId)}</div>
-    <div style="font-size:11px;color:var(--dim);margin-top:8px">${esc(user?.email||"Guest session")}</div>
-    <div class="wbtns"><button class="dep" onclick="openDeposit()">DEPOSIT</button><button class="wd" onclick="openWithdraw()">WITHDRAW</button></div>
-  </div>
-  <div class="panel">
-    <div class="prow" onclick="copyId()"><span>Copy my EMPIRE ID</span><span>›</span></div>
-    <div class="prow" onclick="go('wallet')"><span>Wallet &amp; requests</span><span>›</span></div>
-    <div class="prow" onclick="go('history')"><span>Bet history</span><span>›</span></div>
-    <div class="prow" onclick="go('duels')"><span>My duels</span><span>›</span></div>
-    <div class="prow" onclick="go('admin')"><span>Admin panel</span><span>›</span></div>
-    <div class="prow" onclick="rename()"><span>Edit display name</span><span>›</span></div>
-    <div class="prow" onclick="auth.signOut().then(()=>{localStorage.clear();location.reload()})"><span style="color:var(--red)">Sign out</span><span>›</span></div>
-  </div>
-</div>`;
+  $("content").innerHTML=`<div class="ctx">
+    <button class="back" onclick="go('bets')">← Back</button>
+    <div class="wallet-card">
+      <div style="width:72px;height:72px;border-radius:24px;margin:0 auto 12px;display:grid;place-items:center;font-family:var(--display);font-size:28px;font-weight:800;color:#fff;background:var(--grad)">${esc(initials(myName))}</div>
+      <div style="font-family:var(--display);font-size:18px;font-weight:800">${esc(myName)}</div>
+      <div style="font-family:var(--display);font-size:13px;font-weight:800;letter-spacing:3px;color:var(--red);margin-top:6px">ID ${esc(myId)}</div>
+      <div style="font-size:11px;color:var(--dim);margin-top:8px">${esc(user?.email||"Guest session")}</div>
+      <div class="wbtns"><button class="dep" onclick="openDeposit()">DEPOSIT</button><button class="wd" onclick="openWithdraw()">WITHDRAW</button></div>
+    </div>
+    <div class="panel">
+      <div class="prow" onclick="copyId()"><span>Copy my EMPIRE ID</span><span>›</span></div>
+      <div class="prow" onclick="go('wallet')"><span>Wallet &amp; requests</span><span>›</span></div>
+      <div class="prow" onclick="go('history')"><span>Bet history</span><span>›</span></div>
+      <div class="prow" onclick="go('duels')"><span>My duels</span><span>›</span></div>
+      <div class="prow" onclick="openAdmin()"><span>Admin panel</span><span>›</span></div>
+      <div class="prow" onclick="rename()"><span>Edit display name</span><span>›</span></div>
+      <div class="prow" onclick="signOut()"><span style="color:var(--red)">Sign out</span><span>›</span></div>
+    </div>
+    ${footerHTML()}
+  </div>`;
 }
-function copyId(){
-  if(navigator.clipboard)navigator.clipboard.writeText(myId).then(()=>toast("ID copied")).catch(()=>toast(myId));
-  else toast(myId);
-}
+function copyId(){navigator.clipboard?navigator.clipboard.writeText(myId).then(()=>toast("ID copied")).catch(()=>toast(myId)):toast(myId)}
 async function rename(){
-  const v=prompt("Display name",myName);
-  if(v===null)return;
+  const v=prompt("Display name",myName);if(v===null)return;
   const n=v.trim().slice(0,24);if(!n)return toast("Empty");
-  try{
-    await db.collection("users").doc(user.uid).update({displayName:n});
-    myName=n;renderProfile();toast("Updated");
-  }catch(e){toast("Failed")}
+  try{await db.collection("users").doc(user.uid).update({displayName:n});myName=n;paintDrawer();renderProfile();toast("Updated")}catch(e){toast("Failed")}
 }
 
-/* ================= SEED ================= */
+/* ---- seed ---- */
 async function seed(){
-  const demo=[
-    {title:"India vs Australia · T20",a:"India",b:"Australia"},
-    {title:"Sri Lanka vs New Zealand · ODI",a:"Sri Lanka",b:"New Zealand"}
-  ];
-  for(const d of demo){
-    await db.collection("contests").add({...d,status:"open",closesAt:Date.now()+90*60000,createdAt:firebase.firestore.FieldValue.serverTimestamp()});
-  }
+  const demo=[{title:"India vs Australia · T20",a:"India",b:"Australia"},{title:"Sri Lanka vs New Zealand · ODI",a:"Sri Lanka",b:"New Zealand"}];
+  for(const d of demo)await db.collection("contests").add({...d,status:"open",closesAt:Date.now()+90*60000,createdAt:firebase.firestore.FieldValue.serverTimestamp()});
 }
 
-/* ================= BOOT ================= */
-function boot(){
+/* ---- boot ---- */
+(function boot(){
   const wait=localStorage.getItem("empireOn")?900:2400;
   setTimeout(async()=>{
     if(auth.currentUser){try{await loadProfile(auth.currentUser);enterApp()}catch(e){signIn()}}
     else signIn();
   },wait);
-}
-boot();
+})();
 </script>
 </body>
 </html>
