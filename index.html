@@ -3,56 +3,47 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#080f13">
-<title>EMPIRE | Infinite Cricket</title>
-
+<title>EMPIRE Cricket</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
 :root{
- --bg:#080f13;
- --surface:#10191f;
- --card:#141f27;
- --card2:#192832;
- --line:#26333c;
- --text:#e5e9ed;
- --muted:#89939c;
- --blue:#78b9eb;
- --blue-dark:#183247;
- --red:#ee7c85;
- --gold:#e8b77c;
- --green:#55c99a;
+ --bg:#080f13;--surface:#10191f;--card:#141f27;
+ --line:#26333c;--text:#e5e9ed;--muted:#89939c;
+ --blue:#78b9eb;--bluebg:#183247;
+ --red:#ee7c85;--green:#55c99a;--gold:#e8b77c;
  --font:'Roboto',Arial,sans-serif;
 }
 *{box-sizing:border-box}
-body{
- margin:0;background:var(--bg);color:var(--text);
- font-family:var(--font);font-size:14px;
+html,body{
+ margin:0;width:100%;height:100%;
+ overflow:hidden;background:var(--bg);color:var(--text);
+ font-family:var(--font);
 }
 button,input{font-family:var(--font)}
-button{cursor:pointer}
+button{cursor:pointer;color:inherit}
+.screen{display:none;width:100%;height:100dvh;overflow:hidden}
+.screen.active{display:flex;flex-direction:column}
 .hidden{display:none!important}
-.screen{display:none;min-height:100vh}
-.screen.active{display:block}
-button:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 
 /* LOGIN */
 #login{
- min-height:100vh;padding:35px 24px 28px;
- display:flex;flex-direction:column;align-items:center;
+ padding:30px 24px 24px;
+ align-items:center;
 }
-.login-heading{text-align:center;margin-top:30px}
+.login-heading{text-align:center;margin-top:25px}
 .explore-title{
  color:var(--gold);font-size:clamp(55px,13vw,84px);
  font-weight:800;letter-spacing:-3px;
 }
-.explore-subtitle{font-size:clamp(25px,6vw,38px);font-weight:400}
+.explore-subtitle{font-size:clamp(25px,6vw,38px)}
 .login-visual{
  width:min(100%,420px);height:390px;
- display:grid;place-items:center;margin:25px auto;
+ display:grid;place-items:center;margin:15px auto;
 }
 .visual-card{
  width:83%;padding:22px;border-radius:18px;
@@ -65,7 +56,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-o
 .visual-player{display:flex;align-items:center;gap:15px}
 .player-art{
  width:100px;height:120px;border-radius:45% 45% 10% 10%;
- background:linear-gradient(145deg,#d5a783,#23508c 60%);
+ background:linear-gradient(145deg,#d5a783,#23508c);
  display:grid;place-items:center;font-size:48px;
 }
 .visual-player-name{font-size:18px;font-style:italic}
@@ -78,193 +69,156 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-o
 .visual-stats small{display:block;font-size:11px;color:#d1dce7;margin-top:5px}
 .login-actions{width:100%;max-width:500px;margin-top:auto}
 .google-btn{
- height:65px;width:100%;border:0;border-radius:17px;
- background:#fff;color:#111;font-size:19px;font-weight:600;
+ height:60px;width:100%;border:0;border-radius:15px;
+ background:#fff;color:#111;font-size:17px;font-weight:600;
  display:flex;justify-content:center;align-items:center;gap:14px;
 }
-.google-logo{font-size:28px;font-weight:800;color:#4285f4}
+.google-logo{font-size:27px;font-weight:800;color:#4285f4}
 .skip-btn{
- width:100%;height:61px;border:2px solid #303a40;
- border-radius:17px;background:transparent;color:#abb4bb;
- font-size:19px;margin-top:14px;
+ width:100%;height:57px;border:2px solid #303a40;
+ border-radius:15px;background:transparent;color:#abb4bb;
+ font-size:18px;margin-top:12px;
 }
-.terms{color:#7f8a93;text-align:center;font-size:12px;line-height:1.8;margin-top:28px}
+.terms{color:#7f8a93;text-align:center;font-size:11px;line-height:1.8;margin-top:18px}
 
-/* HEADER */
+/* APP SHELL */
+#app{height:100dvh;overflow:hidden}
 .header{
- height:70px;padding:0 17px;display:flex;
- align-items:center;justify-content:space-between;
- border-bottom:1px solid var(--line);
- background:var(--bg);position:sticky;top:0;z-index:30;
+ height:65px;flex-shrink:0;padding:0 16px;
+ display:flex;align-items:center;justify-content:space-between;
+ border-bottom:1px solid var(--line);background:var(--bg);
 }
-.logo-area{display:flex;align-items:center;gap:10px}
-.logo-mark{
- width:37px;height:40px;display:grid;place-items:center;
- color:var(--gold);font-size:31px;font-weight:800;
-}
-.logo-text{font-size:25px;font-weight:700;letter-spacing:-1px}
+.logo-area{display:flex;align-items:center;gap:9px}
+.logo-mark{color:var(--gold);font-size:30px;font-weight:800}
+.logo-text{font-size:24px;font-weight:800;letter-spacing:-1px}
 .header-right{display:flex;align-items:center;gap:10px}
 .search-button{
  background:transparent;border:1px solid #293740;
- border-radius:30px;color:#d7dfe5;padding:10px 15px;font-size:14px;
+ border-radius:30px;color:#d7dfe5;padding:9px 13px;
 }
-.header-icon{background:none;border:0;color:#d7dfe5;font-size:25px}
+.header-icon{background:none;border:0;font-size:24px}
 .top-tabs{
- height:57px;display:flex;justify-content:space-around;
- align-items:stretch;border-bottom:1px solid var(--line);
- background:var(--bg);position:sticky;top:70px;z-index:25;
+ height:52px;flex-shrink:0;display:flex;
+ justify-content:space-around;align-items:stretch;
+ border-bottom:1px solid var(--line);
 }
 .top-tabs button{
- background:none;border:0;color:#68747d;font-size:16px;
- padding:0 10px;white-space:nowrap;position:relative;
+ background:none;border:0;color:#77838d;
+ font-size:14px;padding:0 8px;position:relative;
 }
-.top-tabs button.active{color:var(--text);font-weight:600}
+.top-tabs button.active{color:var(--text);font-weight:700}
 .top-tabs button.active:after{
  content:"";height:3px;background:var(--red);
  position:absolute;bottom:0;left:0;right:0;
 }
-
-/* MAIN */
-.content{max-width:850px;margin:auto;padding:0 16px 105px}
-.page-heading{
- display:flex;justify-content:space-between;align-items:center;
- padding:21px 2px 14px;
+#content{
+ flex:1;min-height:0;overflow-y:auto;
+ overscroll-behavior:contain;
+ scrollbar-width:none;
+ padding:0 15px 20px;
 }
-.page-heading h2{font-size:20px;margin:0;font-weight:700}
-.page-heading small{color:var(--muted);font-size:11px}
-.series-heading{
- display:flex;align-items:center;justify-content:space-between;
- gap:10px;padding:22px 3px 15px;
-}
-.series-info{display:flex;align-items:center;gap:11px;min-width:0}
-.series-icon{
- width:34px;height:34px;border-radius:50%;
- background:#263c4d;display:grid;place-items:center;flex-shrink:0;
-}
-.series-name{
- font-size:16px;font-weight:600;
- white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-}
-.collapse{border:0;background:none;color:#77838d;font-size:22px}
-.match-card{
- background:var(--card);border-radius:19px;
- margin-bottom:17px;padding:18px 16px;
-}
-.match-top{
- display:flex;justify-content:space-between;
- align-items:center;color:var(--muted);
- font-size:13px;margin-bottom:24px;
-}
-.bell{font-size:19px;color:#81909b}
-.match-layout{
- display:grid;grid-template-columns:minmax(0,1fr) 1px minmax(120px,.75fr);
- gap:13px;align-items:center;
-}
-.team-list{display:grid;gap:16px}
-.team-row{display:flex;align-items:center;gap:11px;min-width:0}
-.flag{
- width:34px;height:34px;display:grid;place-items:center;
- font-size:23px;border-radius:50%;flex-shrink:0;
- background:#293943;
-}
-.team-name{font-size:16px;font-weight:500;min-width:0}
-.team-score{font-size:17px;font-weight:600;white-space:nowrap}
-.team-score small{font-size:12px;color:#aeb8c0;font-weight:400}
-.match-divider{height:88px;background:#2a3841}
-.match-state{text-align:center;font-size:16px;font-weight:600}
-.match-state small{
- display:block;margin-top:10px;font-size:13px;
- font-weight:400;color:#b3bdc5;
-}
-.match-state.live{color:var(--red)}
-.match-state.upcoming{color:#c5cdd4}
-.match-state.won{color:var(--blue)}
-.match-state.break{color:var(--red)}
-.match-extra{font-size:13px;color:var(--gold);margin-top:18px}
-.watch-row{
- display:flex;align-items:center;gap:12px;
- border-top:1px solid #29343b;margin-top:17px;padding-top:14px;
- font-weight:600;
-}
-.watch-thumb{
- width:65px;height:42px;border-radius:8px;
- background:linear-gradient(140deg,#244d72,#172a42);
- display:grid;place-items:center;font-size:20px;
-}
-.ad-banner{
- background:linear-gradient(110deg,#142c25,#1a3028,#111a18);
- border:1px solid #38513e;border-radius:8px;
- text-align:center;padding:17px;margin:20px 0;
- color:#f0d18d;font-size:18px;font-weight:800;
-}
-.ad-banner small{display:block;color:#c2d1c4;font-size:10px;margin-top:5px}
-
-/* FILTER */
-.filter-row{display:flex;gap:8px;overflow:auto;padding:4px 0 13px}
-.filter{
- flex-shrink:0;border:1px solid var(--line);
- background:var(--card);color:var(--muted);
- border-radius:25px;padding:9px 16px;font-size:12px;
-}
-.filter.active{background:var(--blue-dark);color:var(--blue);border-color:#34536b}
-
-/* BOTTOM NAV */
+#content::-webkit-scrollbar{display:none}
 .bottom-nav{
- position:fixed;bottom:0;left:0;right:0;height:83px;
+ height:72px;flex-shrink:0;
  background:#080f13;border-top:1px solid #202b32;
  display:flex;justify-content:space-around;align-items:center;
- z-index:40;padding-bottom:env(safe-area-inset-bottom);
+ padding-bottom:env(safe-area-inset-bottom);
 }
 .bottom-nav button{
  min-width:55px;background:none;border:0;color:#6f7981;
  display:flex;align-items:center;flex-direction:column;
- gap:5px;font-size:12px;
+ gap:4px;font-size:11px;
 }
-.nav-icon{font-size:25px;height:31px;display:grid;place-items:center}
+.nav-icon{font-size:23px;height:27px;display:grid;place-items:center}
 .bottom-nav button.active{color:var(--blue);font-weight:700}
 .bottom-nav button.active .nav-icon{
- width:72px;background:#172d3d;border-radius:25px;
+ width:65px;background:#172d3d;border-radius:25px;
 }
-.new-tag{background:#e12c3b;color:#fff;border-radius:12px;padding:2px 8px;font-size:9px}
+.new-tag{background:#e12c3b;color:#fff;border-radius:12px;padding:2px 7px;font-size:9px}
 
-/* COMMON CARDS */
-.panel{
- background:var(--card);border-radius:14px;
- margin:13px 0;overflow:hidden;
+/* MATCH LIST */
+.page-heading{
+ display:flex;justify-content:space-between;align-items:center;
+ padding:20px 2px 13px;
 }
-.panel-title{
- padding:15px;border-bottom:1px solid var(--line);
- font-size:14px;font-weight:700;
+.page-heading h2{font-size:19px;margin:0;font-weight:700}
+.page-heading small{color:var(--muted);font-size:11px}
+.series-heading{
+ display:flex;align-items:center;justify-content:space-between;
+ gap:10px;padding:19px 3px 13px;
 }
-.info-row{
- padding:14px;border-bottom:1px solid var(--line);
- display:flex;justify-content:space-between;gap:12px;font-size:13px;
+.series-info{display:flex;align-items:center;gap:10px;min-width:0}
+.series-icon{
+ width:34px;height:34px;border-radius:50%;
+ background:#263c4d;display:grid;place-items:center;flex-shrink:0;
 }
-.info-row span:first-child{color:var(--muted)}
-.info-row span:last-child{text-align:right}
+.series-name{font-size:15px;font-weight:600;overflow:hidden;text-overflow:ellipsis}
+.match-card{
+ background:var(--card);border-radius:17px;
+ margin-bottom:14px;padding:16px;cursor:pointer;
+}
+.match-top{
+ display:flex;justify-content:space-between;
+ color:var(--muted);font-size:12px;margin-bottom:22px;
+}
+.match-layout{
+ display:grid;grid-template-columns:minmax(0,1fr) 1px minmax(100px,.7fr);
+ gap:10px;align-items:center;
+}
+.team-list{display:grid;gap:15px}
+.team-row{display:flex;align-items:center;gap:9px;min-width:0}
+.flag{
+ width:31px;height:31px;display:grid;place-items:center;
+ font-size:22px;border-radius:50%;background:#293943;flex-shrink:0;
+}
+.team-name{font-size:14px;font-weight:500;min-width:0}
+.team-score{font-size:15px;font-weight:700;white-space:nowrap}
+.team-score small{font-size:11px;color:#aeb8c0;font-weight:400}
+.match-divider{height:80px;background:#2a3841}
+.match-state{text-align:center;font-size:15px;font-weight:700}
+.match-state small{display:block;margin-top:9px;font-size:12px;font-weight:400;color:#b3bdc5}
+.match-state.live{color:var(--red)}
+.match-state.won{color:var(--blue)}
+.match-state.upcoming{color:#c5cdd4}
+.match-extra{font-size:12px;color:var(--gold);margin-top:15px}
+.watch-row{
+ display:flex;align-items:center;gap:12px;
+ border-top:1px solid #29343b;margin-top:15px;padding-top:12px;
+ font-weight:600;
+}
+.watch-thumb{
+ width:60px;height:39px;border-radius:8px;
+ background:linear-gradient(140deg,#244d72,#172a42);
+ display:grid;place-items:center;
+}
+.ad-banner{
+ background:linear-gradient(110deg,#142c25,#1a3028);
+ border:1px solid #38513e;border-radius:8px;
+ text-align:center;padding:16px;margin:18px 0;
+ color:#f0d18d;font-size:17px;font-weight:800;
+}
+.ad-banner small{display:block;color:#c2d1c4;font-size:10px;margin-top:5px}
 
-/* MATCH CENTRE */
+/* MATCH PAGE */
 .back-button{
  background:none;border:0;color:var(--blue);
- padding:18px 0 8px;font-size:13px;font-weight:600;
+ padding:17px 0 8px;font-size:14px;font-weight:600;
 }
-.match-hero{
- background:var(--card);border-radius:16px;padding:20px 14px;
- margin:10px 0 15px;
-}
+.match-hero{background:var(--card);border-radius:15px;padding:18px 13px;margin:8px 0 15px}
 .hero-series{text-align:center;color:#aab4bd;font-size:12px}
 .hero-status{text-align:center;color:var(--red);font-size:12px;margin:13px;font-weight:700}
-.hero-teams{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hero-teams{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .hero-team{text-align:center}
 .hero-flag{font-size:35px}
-.hero-name{font-size:14px;margin-top:8px}
-.hero-score{font-size:25px;font-weight:700;margin-top:8px}
+.hero-name{font-size:14px;margin-top:7px}
+.hero-score{font-size:24px;font-weight:700;margin-top:7px}
 .hero-score small{display:block;font-size:12px;color:var(--muted);font-weight:400}
-.hero-result{text-align:center;color:var(--blue);font-size:13px;margin-top:16px}
-.demo-label{text-align:center;color:#75818a;font-size:10px;margin-top:12px}
+.hero-result{text-align:center;color:var(--blue);font-size:13px;margin-top:14px}
+.demo-label{text-align:center;color:#75818a;font-size:10px;margin-top:11px}
 .match-tabs{
- display:flex;overflow:auto;gap:22px;
+ display:flex;overflow-x:auto;gap:22px;
  border-bottom:1px solid var(--line);white-space:nowrap;
+ scrollbar-width:none;
 }
 .match-tabs button{
  background:none;border:0;color:#89939c;
@@ -277,10 +231,10 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-o
 }
 .tab-panel{display:none}
 .tab-panel.active{display:block}
-.commentary{
- padding:15px;border-bottom:1px solid var(--line);
-}
-.over-label{font-size:11px;color:var(--gold);font-weight:700;margin-bottom:11px}
+.panel{background:var(--card);border-radius:13px;margin:13px 0;overflow:hidden}
+.panel-title{padding:15px;border-bottom:1px solid var(--line);font-size:14px;font-weight:700}
+.commentary{padding:14px;border-bottom:1px solid var(--line)}
+.over-label{font-size:11px;color:var(--gold);font-weight:700;margin-bottom:10px}
 .ball-line{display:flex;gap:12px;align-items:flex-start}
 .ball{
  width:31px;height:31px;border-radius:50%;background:#303c44;
@@ -292,262 +246,171 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-o
 .comment-text{font-size:13px;line-height:1.6}
 .comment-text small{display:block;color:var(--muted);font-size:11px;margin-top:5px}
 .score-table{width:100%;border-collapse:collapse;font-size:12px}
-.score-table th{
- background:#1a2932;color:#a4b0b8;padding:12px 7px;
- text-align:right;font-weight:500;
-}
+.score-table th{background:#1a2932;color:#a4b0b8;padding:12px 7px;text-align:right;font-weight:500}
 .score-table th:first-child,.score-table td:first-child{text-align:left;padding-left:13px}
-.score-table td{
- padding:13px 7px;border-bottom:1px solid var(--line);
- text-align:right;
-}
+.score-table td{padding:13px 7px;border-bottom:1px solid var(--line);text-align:right}
 .score-table td:first-child{font-weight:600}
 .score-table .sub{display:block;color:var(--muted);font-size:10px;font-weight:400;margin-top:4px}
-.stat-row{padding:15px;border-bottom:1px solid var(--line)}
-.stat-heading{display:flex;justify-content:space-between;margin-bottom:10px;font-size:12px}
+.info-row{padding:13px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;font-size:13px}
+.info-row span:first-child{color:var(--muted)}
+.info-row span:last-child{text-align:right}
+.stat-row{padding:14px;border-bottom:1px solid var(--line)}
+.stat-heading{display:flex;justify-content:space-between;margin-bottom:9px;font-size:12px}
 .stat-bar{height:6px;background:#34414a;border-radius:10px;overflow:hidden}
 .stat-bar div{height:100%;background:var(--blue);border-radius:10px}
-.stat-bar.green div{background:var(--green)}
 
-/* SERIES / PLAYERS / NEWS */
-.list-item{
- padding:15px;border-bottom:1px solid var(--line);
- display:flex;align-items:center;gap:13px;
-}
-.list-avatar{
- width:43px;height:43px;border-radius:50%;
- background:#263c4b;display:grid;place-items:center;font-size:22px;
- flex-shrink:0;
-}
+/* OTHER PAGES */
+.list-item{padding:14px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:13px}
+.list-avatar{width:42px;height:42px;border-radius:50%;background:#263c4b;display:grid;place-items:center;font-size:22px;flex-shrink:0}
 .list-main{flex:1}
 .list-main strong{display:block;font-size:14px}
 .list-main small{display:block;color:var(--muted);margin-top:5px;font-size:11px}
 .list-arrow{color:var(--muted);font-size:20px}
 .section-note{color:var(--muted);font-size:12px;line-height:1.7;padding:15px}
+.filter-row{display:flex;gap:8px;overflow:auto;padding:4px 0 13px}
+.filter{flex-shrink:0;border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:25px;padding:9px 16px;font-size:12px}
+.filter.active{background:var(--bluebg);color:var(--blue)}
 .news-card{padding:15px;border-bottom:1px solid var(--line)}
 .news-card strong{font-size:14px;line-height:1.5}
 .news-card small{display:block;color:var(--muted);margin-top:7px}
-.social-compose{
- background:var(--card);border-radius:14px;padding:15px;
- display:flex;gap:10px;align-items:center;
-}
-.social-compose input{
- flex:1;min-width:0;background:#202e37;border:0;
- border-radius:25px;padding:13px;color:white;
-}
-.primary-btn{
- border:0;background:var(--blue);color:#08121a;
- border-radius:22px;padding:11px 17px;font-weight:700;
-}
-.post{background:var(--card);padding:16px;border-radius:13px;margin-top:13px}
+.social-compose{background:var(--card);border-radius:14px;padding:13px;display:flex;gap:9px;align-items:center}
+.social-compose input{flex:1;min-width:0;background:#202e37;border:0;border-radius:25px;padding:12px;color:white}
+.primary-btn{border:0;background:var(--blue);color:#08121a;border-radius:22px;padding:11px 16px;font-weight:700}
+.post{background:var(--card);padding:15px;border-radius:13px;margin-top:12px}
 .post small{color:var(--muted)}
 .post p{font-size:13px;line-height:1.6}
-.video-card{
- background:var(--card);border-radius:14px;overflow:hidden;margin-bottom:14px;
-}
-.video-thumb{
- height:165px;background:linear-gradient(140deg,#234b6b,#142433);
- display:grid;place-items:center;font-size:42px;
-}
-.video-card div:last-child{padding:14px;font-weight:600}
-.video-card small{display:block;color:var(--muted);margin-top:6px;font-weight:400}
-
-/* SEARCH MODAL */
-.modal{
- display:none;position:fixed;inset:0;background:#000b;z-index:80;
- align-items:flex-start;justify-content:center;padding:70px 15px;
-}
+.video-card{background:var(--card);border-radius:14px;overflow:hidden;margin-bottom:14px}
+.video-thumb{height:150px;background:linear-gradient(140deg,#234b6b,#142433);display:grid;place-items:center;font-size:42px}
+.video-description{padding:14px;font-weight:600}
+.video-description small{display:block;color:var(--muted);margin-top:6px;font-weight:400}
+.modal{display:none;position:fixed;inset:0;background:#000b;z-index:80;align-items:flex-start;justify-content:center;padding:70px 15px}
 .modal.show{display:flex}
-.modal-box{
- width:100%;max-width:500px;background:var(--card);
- border:1px solid var(--line);border-radius:15px;padding:17px;
-}
+.modal-box{width:100%;max-width:500px;background:var(--card);border:1px solid var(--line);border-radius:15px;padding:17px}
 .modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}
 .modal-head button{background:none;border:0;color:white;font-size:22px}
-.search-input{
- width:100%;background:#202e37;border:1px solid var(--line);
- color:white;padding:14px;border-radius:9px;font-size:14px;
-}
-.search-results{margin-top:12px}
+.search-input{width:100%;background:#202e37;border:1px solid var(--line);color:white;padding:14px;border-radius:9px;font-size:14px}
 .search-result{padding:12px;border-bottom:1px solid var(--line);cursor:pointer}
-.toast{
- position:fixed;bottom:100px;left:50%;transform:translateX(-50%);
- background:#253b49;color:white;padding:12px 20px;
- border-radius:25px;z-index:100;display:none;font-size:13px;
-}
+.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#253b49;color:white;padding:12px 20px;border-radius:25px;z-index:100;display:none;font-size:13px}
 .toast.show{display:block}
-
-/* RESPONSIVE */
-@media(min-width:800px){
- .content{padding-top:12px}
- .match-card{padding:21px}
-}
 @media(max-width:380px){
- .team-name{font-size:14px}
- .match-layout{grid-template-columns:minmax(0,1fr) 1px 105px;gap:8px}
- .match-state{font-size:14px}
- .top-tabs button{font-size:14px}
+ .team-name{font-size:13px}
+ .match-layout{grid-template-columns:minmax(0,1fr) 1px 95px;gap:8px}
+ .top-tabs button{font-size:12px}
 }
 </style>
 </head>
 
 <body>
 
-<!-- LOGIN -->
+<!-- LOGIN SCREEN -->
 <section id="login" class="screen active">
  <div class="login-heading">
   <div class="explore-title">Explore</div>
   <div class="explore-subtitle">Infinite Cricket</div>
  </div>
-
  <div class="login-visual">
   <div class="visual-card">
-   <div class="visual-caption">
-    Third half-century of the season<br>
-    for Virat Kohli: 52* (38) 👏👏
-   </div>
-   <div class="visual-live">
-    <span>🇮🇳 IND</span><span style="color:#ff8790">● Live</span><span>SA 🇿🇦</span>
-   </div>
+   <div class="visual-caption">Third half-century of the season<br>for Virat Kohli: 52* (38) 👏👏</div>
+   <div class="visual-live"><span>🇮🇳 IND</span><span style="color:#ff8790">● Live</span><span>SA 🇿🇦</span></div>
    <div class="visual-player">
     <div class="player-art">🏏</div>
-    <div>
-     <div class="visual-player-name">Virat Kohli</div>
-     <div class="visual-score">52* <small style="font-size:16px">(38)</small></div>
-    </div>
+    <div><div class="visual-player-name">Virat Kohli</div><div class="visual-score">52* <small style="font-size:15px">(38)</small></div></div>
    </div>
    <div class="visual-stats">
-    <div>3<small>Fours</small></div>
-    <div>2<small>Sixes</small></div>
-    <div>130.38<small>Strike rate</small></div>
+    <div>3<small>Fours</small></div><div>2<small>Sixes</small></div><div>130.38<small>Strike rate</small></div>
    </div>
   </div>
  </div>
-
  <div class="login-actions">
-  <button class="google-btn" onclick="googleLogin()">
-   <span class="google-logo">G</span> Continue with Google
-  </button>
+  <button class="google-btn" onclick="googleLogin()"><span class="google-logo">G</span> Continue with Google</button>
   <button class="skip-btn" onclick="enterApp()">Skip for now</button>
-  <div class="terms">
-   By continuing, you agree to our <u>Terms of Service</u> and
-   <u>Privacy Policy</u>.
-  </div>
+  <div class="terms">By continuing, you agree to our <u>Terms of Service</u> and <u>Privacy Policy</u>.</div>
  </div>
 </section>
 
-<!-- MAIN APP -->
+<!-- APP SCREEN -->
 <section id="app" class="screen">
  <header class="header">
-  <div class="logo-area">
-   <div class="logo-mark">♜</div>
-   <div class="logo-text">EMPIRE</div>
-  </div>
+  <div class="logo-area"><div class="logo-mark">♜</div><div class="logo-text">EMPIRE</div></div>
   <div class="header-right">
-   <button class="search-button" onclick="openSearch()">⌕ &nbsp;Search</button>
-   <button class="header-icon" onclick="openPage('More')">☰</button>
+   <button class="search-button" onclick="openSearch()">⌕ Search</button>
+   <button class="header-icon" onclick="navigate('More')">☰</button>
   </div>
  </header>
 
  <div id="topTabs" class="top-tabs">
-  <button onclick="setMatchFilter('live',this)">Live (2)</button>
+  <button onclick="setMatchFilter('live',this)">Live</button>
   <button class="active" onclick="setMatchFilter('all',this)">For you</button>
   <button onclick="setMatchFilter('upcoming',this)">Upcoming</button>
   <button onclick="setMatchFilter('finished',this)">Finished</button>
  </div>
 
- <main id="content" class="content"></main>
+ <main id="content"></main>
 
  <nav class="bottom-nav">
-  <button onclick="bottomNavigate('Home',this)">
-   <span class="nav-icon">◆</span>Home
-  </button>
-  <button onclick="bottomNavigate('Series',this)">
-   <span class="nav-icon">🏆</span>Series
-  </button>
-  <button class="active" onclick="bottomNavigate('Matches',this)">
-   <span class="nav-icon">♜</span>Matches
-  </button>
-  <button onclick="bottomNavigate('Social',this)">
-   <span class="nav-icon">♟</span><span class="new-tag">NEW</span>Social
-  </button>
-  <button onclick="bottomNavigate('Videos',this)">
-   <span class="nav-icon">▷</span>Videos
-  </button>
+  <button onclick="bottomNavigate('Home',this)"><span class="nav-icon">◆</span>Home</button>
+  <button onclick="bottomNavigate('Series',this)"><span class="nav-icon">🏆</span>Series</button>
+  <button class="active" onclick="bottomNavigate('Matches',this)"><span class="nav-icon">♜</span>Matches</button>
+  <button onclick="bottomNavigate('Social',this)"><span class="nav-icon">♟</span><span class="new-tag">NEW</span>Social</button>
+  <button onclick="bottomNavigate('Videos',this)"><span class="nav-icon">▷</span>Videos</button>
  </nav>
 </section>
 
-<!-- SEARCH MODAL -->
 <div class="modal" id="searchModal">
  <div class="modal-box">
-  <div class="modal-head">
-   <strong>Search EMPIRE</strong>
-   <button onclick="closeSearch()">×</button>
-  </div>
-  <input id="searchInput" class="search-input"
-   placeholder="Search teams, matches, players..." oninput="performSearch()">
-  <div id="searchResults" class="search-results"></div>
+  <div class="modal-head"><strong>Search EMPIRE</strong><button onclick="closeSearch()">×</button></div>
+  <input id="searchInput" class="search-input" placeholder="Search teams, matches, players..." oninput="performSearch()">
+  <div id="searchResults"></div>
  </div>
 </div>
-
 <div id="toast" class="toast"></div>
 
 <script>
-/* DEMO DATABASE */
 const matches=[
- {
-  id:1,series:"Sri Lanka tour of India 2026",seriesIcon:"🇱🇰",
-  type:"3rd T20I",a:"India",af:"🇮🇳",b:"Sri Lanka",bf:"🇱🇰",
-  state:"Tomorrow",time:"07:00 PM",kind:"upcoming",
-  venue:"Demo International Stadium",date:"27 December 2026",
-  toss:"Toss not yet available"
- },
- {
-  id:2,series:"Sri Lanka tour of India 2026",seriesIcon:"🇱🇰",
-  type:"2nd T20I",a:"IND",af:"🇮🇳",b:"SL",bf:"🇱🇰",
-  as:"191-8",ao:"20.0",bs:"161-7",bo:"20.0",
-  state:"IND Won",time:"by 30 runs",kind:"finished",
-  venue:"Demo Cricket Stadium",date:"25 December 2026",
-  toss:"India won the toss"
- },
- {
-  id:3,series:"New Zealand tour of Australia 2026",seriesIcon:"🇳🇿",
-  type:"3rd Test",a:"AUS",af:"🇦🇺",b:"NZ",bf:"🇳🇿",
-  as:"81-3",ao:"29.0",bs:"Yet to bat",
-  state:"Tea Break",time:"Day 1: Session 2",kind:"live",
-  venue:"Demo Ground, Australia",date:"26 December 2026",
-  toss:"Australia won the toss"
- },
- {
-  id:4,series:"Demo Premier League 2026",seriesIcon:"🏆",
-  type:"Match 12 • T20",a:"India",af:"🇮🇳",b:"Australia",bf:"🇦🇺",
-  as:"186-4",ao:"19.2",bs:"Yet to bat",
-  state:"● LIVE",time:"India batting",kind:"live",
-  venue:"Demo Stadium",date:"26 December 2026",
-  toss:"Australia elected to field"
- }
+ {id:1,series:"Sri Lanka tour of India 2026",icon:"🇱🇰",type:"3rd T20I",a:"India",af:"🇮🇳",b:"Sri Lanka",bf:"🇱🇰",state:"Tomorrow",time:"07:00 PM",kind:"upcoming",venue:"Demo International Stadium",date:"27 December 2026"},
+ {id:2,series:"Sri Lanka tour of India 2026",icon:"🇱🇰",type:"2nd T20I",a:"IND",af:"🇮🇳",b:"SL",bf:"🇱🇰",as:"191-8",ao:"20.0",bs:"161-7",bo:"20.0",state:"IND Won",time:"by 30 runs",kind:"finished",venue:"Demo Stadium",date:"25 December 2026"},
+ {id:3,series:"New Zealand tour of Australia 2026",icon:"🇳🇿",type:"3rd Test",a:"AUS",af:"🇦🇺",b:"NZ",bf:"🇳🇿",as:"81-3",ao:"29.0",bs:"Yet to bat",state:"Tea Break",time:"Day 1: Session 2",kind:"live",venue:"Demo Ground",date:"26 December 2026"},
+ {id:4,series:"Demo Premier League 2026",icon:"🏆",type:"Match 12 • T20",a:"India",af:"🇮🇳",b:"Australia",bf:"🇦🇺",as:"186-4",ao:"19.2",bs:"Yet to bat",state:"● LIVE",time:"India batting",kind:"live",venue:"Demo Stadium",date:"26 December 2026"}
 ];
 
-let matchFilter="all";
-let currentMatch=null;
-let currentPage="Matches";
-let currentTab="commentary";
+let matchFilter="all",currentMatch=null,currentPage="Matches";
 
 function enterApp(){
  document.getElementById("login").classList.remove("active");
  document.getElementById("app").classList.add("active");
- renderMatches();
+ navigate("Matches");
 }
-function googleLogin(){
- toast("Google login needs Firebase Authentication setup.");
-}
+function googleLogin(){toast("Google login needs Firebase Authentication setup.");}
 function toast(message){
  const el=document.getElementById("toast");
  el.textContent=message;el.classList.add("show");
- setTimeout(()=>el.classList.remove("show"),2500);
+ setTimeout(()=>el.classList.remove("show"),2300);
+}
+function resetContent(){document.getElementById("content").scrollTop=0}
+function setTopTabs(show){document.getElementById("topTabs").style.display=show?"flex":"none"}
+
+function navigate(page){
+ currentPage=page;
+ setTopTabs(page==="Matches");
+ if(page==="Matches")renderMatches();
+ else if(page==="Home")renderHome();
+ else if(page==="Series")renderSeries();
+ else if(page==="Social")renderSocial();
+ else if(page==="Videos")renderVideos();
+ else if(page==="News")renderNews();
+ else if(page==="Players")renderPlayers();
+ else if(page==="Fixtures")renderFixtures();
+ else if(page==="Rankings")renderRankings();
+ else if(page==="More")renderMore();
+ resetContent();
+}
+function bottomNavigate(page,button){
+ document.querySelectorAll(".bottom-nav button").forEach(b=>b.classList.remove("active"));
+ button.classList.add("active");
+ navigate(page);
 }
 
-/* MATCH LIST */
+/* MATCH FILTERS */
 function setMatchFilter(filter,button){
  matchFilter=filter;
  document.querySelectorAll(".top-tabs button").forEach(b=>b.classList.remove("active"));
@@ -555,92 +418,49 @@ function setMatchFilter(filter,button){
  renderMatches();
 }
 function renderMatches(){
- const content=document.getElementById("content");
- let filtered=matches.filter(m=>{
-  if(matchFilter==="live")return m.kind==="live";
-  if(matchFilter==="upcoming")return m.kind==="upcoming";
-  if(matchFilter==="finished")return m.kind==="finished";
-  return true;
- });
- let html="";
+ let list=matches.filter(m=>matchFilter==="all"||m.kind===matchFilter);
  let groups={};
- filtered.forEach(m=>{
-  if(!groups[m.series])groups[m.series]=[];
-  groups[m.series].push(m);
- });
+ list.forEach(m=>{(groups[m.series]??=[]).push(m)});
+ let html="";
  Object.keys(groups).forEach(series=>{
   let first=groups[series][0];
-  html+=`
-   <div class="series-heading">
-    <div class="series-info">
-     <div class="series-icon">${first.seriesIcon}</div>
-     <div class="series-name">${series}</div>
-    </div>
-    <button class="collapse" onclick="toast('Series expanded')">⌃</button>
-   </div>`;
+  html+=`<div class="series-heading"><div class="series-info"><div class="series-icon">${first.icon}</div><div class="series-name">${series}</div></div></div>`;
   groups[series].forEach(m=>html+=matchCard(m));
  });
- if(!html)html=`<div class="panel section-note">No matches available in this category.</div>`;
- content.innerHTML=html+adBanner();
+ document.getElementById("content").innerHTML=html||`<div class="section-note">No matches available.</div>`;
 }
 function matchCard(m){
- return `
- <article class="match-card" onclick="openMatch(${m.id})">
-  <div class="match-top">
-   <span>${m.type}</span><span class="bell">♧</span>
-  </div>
+ return `<article class="match-card" onclick="openMatch(${m.id})">
+  <div class="match-top"><span>${m.type}</span><span>♧</span></div>
   <div class="match-layout">
    <div class="team-list">
-    <div class="team-row">
-     <span class="flag">${m.af}</span>
-     <span class="team-name">${m.a}</span>
-     ${m.as?`<span class="team-score">${m.as} <small>${m.ao||""}</small></span>`:""}
-    </div>
-    <div class="team-row">
-     <span class="flag">${m.bf}</span>
-     <span class="team-name">${m.b}</span>
-     ${m.bs?`<span class="team-score">${m.bs} <small>${m.bo||""}</small></span>`:""}
-    </div>
+    <div class="team-row"><span class="flag">${m.af}</span><span class="team-name">${m.a}</span>${m.as?`<span class="team-score">${m.as} <small>${m.ao||""}</small></span>`:""}</div>
+    <div class="team-row"><span class="flag">${m.bf}</span><span class="team-name">${m.b}</span>${m.bs?`<span class="team-score">${m.bs} <small>${m.bo||""}</small></span>`:""}</div>
    </div>
    <div class="match-divider"></div>
-   <div class="match-state ${m.kind==='live'?'live':m.kind==='finished'?'won':'upcoming'}">
-    ${m.state}<small>${m.time}</small>
-   </div>
+   <div class="match-state ${m.kind}">${m.state}<small>${m.time}</small></div>
   </div>
-  ${m.kind==="live"?`<div class="match-extra">${m.type} • ${m.date}</div>`:""}
-  ${m.kind==="live"?`<div class="watch-row"><div class="watch-thumb">▶</div><span>Match Centre</span></div>`:""}
+  ${m.kind==="live"?`<div class="match-extra">${m.type} • ${m.date}</div><div class="watch-row"><div class="watch-thumb">▶</div>Match Centre</div>`:""}
  </article>`;
 }
-function adBanner(){
- return `<div class="ad-banner">EMPIRE CRICKET<small>YOUR WORLD OF CRICKET</small></div>`;
-}
 
-/* MATCH CENTRE */
+/* MATCH CENTRE IS A SEPARATE SCREEN */
 function openMatch(id){
  currentMatch=matches.find(m=>m.id===id);
- currentPage="Match";
- document.getElementById("topTabs").style.display="none";
  renderMatchCentre();
- window.scrollTo(0,0);
+ resetContent();
 }
 function renderMatchCentre(){
  const m=currentMatch;
+ setTopTabs(false);
  document.getElementById("content").innerHTML=`
-  <button class="back-button" onclick="backToMatches()">← Back to Matches</button>
+  <button class="back-button" onclick="navigate('Matches')">← Back to Matches</button>
   <div class="match-hero">
    <div class="hero-series">${m.series} • ${m.type}</div>
-   <div class="hero-status">${m.kind==="live"?"● LIVE MATCH":m.kind.toUpperCase()}</div>
+   <div class="hero-status">${m.kind==="live"?"● LIVE MATCH":m.state.toUpperCase()}</div>
    <div class="hero-teams">
-    <div class="hero-team">
-     <div class="hero-flag">${m.af}</div>
-     <div class="hero-name">${m.a}</div>
-     <div class="hero-score">${m.as||"—"}<small>${m.ao||""}</small></div>
-    </div>
-    <div class="hero-team">
-     <div class="hero-flag">${m.bf}</div>
-     <div class="hero-name">${m.b}</div>
-     <div class="hero-score">${m.bs||"—"}<small>${m.bo||""}</small></div>
-    </div>
+    <div class="hero-team"><div class="hero-flag">${m.af}</div><div class="hero-name">${m.a}</div><div class="hero-score">${m.as||"—"}<small>${m.ao||""}</small></div></div>
+    <div class="hero-team"><div class="hero-flag">${m.bf}</div><div class="hero-name">${m.b}</div><div class="hero-score">${m.bs||"—"}<small>${m.bo||""}</small></div></div>
    </div>
    <div class="hero-result">${m.state} ${m.time}</div>
    <div class="demo-label">DEMO DATA • NOT OFFICIAL LIVE SCORES</div>
@@ -657,329 +477,135 @@ function renderMatchCentre(){
   <div id="info" class="tab-panel"></div>`;
  renderCommentary();renderScorecard();renderStats();renderInfo();
 }
-function backToMatches(){
- currentPage="Matches";
- document.getElementById("topTabs").style.display="flex";
- renderMatches();window.scrollTo(0,0);
-}
 function openMatchTab(id,btn){
  document.querySelectorAll(".match-tabs button").forEach(b=>b.classList.remove("active"));
  document.querySelectorAll(".tab-panel").forEach(p=>p.classList.remove("active"));
  btn.classList.add("active");
  document.getElementById(id).classList.add("active");
- currentTab=id;
+ resetContent();
 }
 function renderCommentary(){
  const events=[
-  ["19.2","2","Two runs taken. The batter works the ball into the gap."],
+  ["19.2","2","Two runs taken. Batter works the ball into the gap."],
   ["19.1","4","FOUR! A beautiful shot through the covers."],
   ["19.0","1","A quick single taken."],
   ["18.5","6","SIX! The ball sails over the boundary."],
   ["18.4","W","WICKET! The batter is caught in the deep."]
  ];
- document.getElementById("commentary").innerHTML=`
-  <div class="panel">
-   <div class="panel-title">Ball by Ball Commentary</div>
-   ${events.map(e=>`
-    <div class="commentary">
-     <div class="over-label">OVER ${e[0]}</div>
-     <div class="ball-line">
-      <div class="ball ${e[1]==='4'?'four':e[1]==='6'?'six':e[1]==='W'?'wicket':''}">${e[1]}</div>
-      <div class="comment-text">${e[2]}<small>Sample commentary • Demo event</small></div>
-     </div>
-    </div>`).join("")}
-  </div>`;
+ document.getElementById("commentary").innerHTML=`<div class="panel"><div class="panel-title">Ball by Ball Commentary</div>
+ ${events.map(e=>`<div class="commentary"><div class="over-label">OVER ${e[0]}</div><div class="ball-line"><div class="ball ${e[1]==="4"?"four":e[1]==="6"?"six":e[1]==="W"?"wicket":""}">${e[1]}</div><div class="comment-text">${e[2]}<small>Sample commentary • Demo event</small></div></div></div>`).join("")}</div>`;
 }
 function renderScorecard(){
  document.getElementById("scorecard").innerHTML=`
-  <div class="panel">
-   <div class="panel-title">${currentMatch.a} • Batting</div>
-   <table class="score-table">
-    <tr><th>Batter</th><th>R</th><th>B</th><th>4s</th><th>6s</th><th>SR</th></tr>
-    <tr><td>Demo Batter 1<span class="sub">not out</span></td><td>72</td><td>44</td><td>7</td><td>3</td><td>163.6</td></tr>
-    <tr><td>Demo Batter 2<span class="sub">c Fielder b Bowler</span></td><td>38</td><td>25</td><td>4</td><td>1</td><td>152.0</td></tr>
-    <tr><td>Demo Batter 3<span class="sub">not out</span></td><td>21</td><td>12</td><td>2</td><td>1</td><td>175.0</td></tr>
-    <tr><td>Extras</td><td>55</td><td colspan="4"></td></tr>
-   </table>
-   <div class="info-row"><span>Total</span><strong>${currentMatch.as||"Demo score"}</strong></div>
-  </div>
-  <div class="panel">
-   <div class="panel-title">${currentMatch.b} • Bowling</div>
-   <table class="score-table">
-    <tr><th>Bowler</th><th>O</th><th>M</th><th>R</th><th>W</th><th>ECON</th></tr>
-    <tr><td>Demo Bowler 1</td><td>4</td><td>0</td><td>32</td><td>1</td><td>8.00</td></tr>
-    <tr><td>Demo Bowler 2</td><td>3</td><td>0</td><td>27</td><td>2</td><td>9.00</td></tr>
-   </table>
-  </div>
-  <div class="section-note">Illustrative scorecard only. Not official statistics.</div>`;
+ <div class="panel"><div class="panel-title">${currentMatch.a} • Batting</div>
+ <table class="score-table">
+ <tr><th>Batter</th><th>R</th><th>B</th><th>4s</th><th>6s</th><th>SR</th></tr>
+ <tr><td>Demo Batter 1<span class="sub">not out</span></td><td>72</td><td>44</td><td>7</td><td>3</td><td>163.6</td></tr>
+ <tr><td>Demo Batter 2<span class="sub">c Fielder b Bowler</span></td><td>38</td><td>25</td><td>4</td><td>1</td><td>152.0</td></tr>
+ <tr><td>Demo Batter 3<span class="sub">not out</span></td><td>21</td><td>12</td><td>2</td><td>1</td><td>175.0</td></tr>
+ </table><div class="info-row"><span>Total</span><strong>${currentMatch.as||"Demo score"}</strong></div></div>
+ <div class="panel"><div class="panel-title">${currentMatch.b} • Bowling</div>
+ <table class="score-table"><tr><th>Bowler</th><th>O</th><th>M</th><th>R</th><th>W</th><th>ECON</th></tr>
+ <tr><td>Demo Bowler 1</td><td>4</td><td>0</td><td>32</td><td>1</td><td>8.00</td></tr>
+ <tr><td>Demo Bowler 2</td><td>3</td><td>0</td><td>27</td><td>2</td><td>9.00</td></tr></table></div>
+ <div class="section-note">Illustrative scorecard only. Not official statistics.</div>`;
 }
 function renderStats(){
- document.getElementById("stats").innerHTML=`
-  <div class="panel">
-   <div class="panel-title">Match Statistics</div>
-   ${statBar("Boundaries","12","9",58)}
-   ${statBar("Dot Balls","18","22",45)}
-   ${statBar("Run Rate","9.62","8.45",72)}
-   ${statBar("Wickets","4","3",57)}
-  </div>`;
+ document.getElementById("stats").innerHTML=`<div class="panel"><div class="panel-title">Match Statistics</div>
+ ${statBar("Boundaries","12","9",58)}${statBar("Dot Balls","18","22",45)}${statBar("Run Rate","9.62","8.45",72)}${statBar("Wickets","4","3",57)}</div>`;
 }
-function statBar(label,a,b,percent){
- return `<div class="stat-row">
-  <div class="stat-heading"><span>${label}</span><strong>${a} - ${b}</strong></div>
-  <div class="stat-bar"><div style="width:${percent}%"></div></div>
- </div>`;
-}
+function statBar(label,a,b,p){return `<div class="stat-row"><div class="stat-heading"><span>${label}</span><strong>${a} - ${b}</strong></div><div class="stat-bar"><div style="width:${p}%"></div></div></div>`}
 function renderInfo(){
  const m=currentMatch;
- document.getElementById("info").innerHTML=`
-  <div class="panel">
-   <div class="panel-title">Match Information</div>
-   <div class="info-row"><span>Series</span><span>${m.series}</span></div>
-   <div class="info-row"><span>Match</span><span>${m.type}</span></div>
-   <div class="info-row"><span>Date</span><span>${m.date}</span></div>
-   <div class="info-row"><span>Venue</span><span>${m.venue}</span></div>
-   <div class="info-row"><span>Toss</span><span>${m.toss}</span></div>
-   <div class="info-row"><span>Format</span><span>${m.type.includes("Test")?"Test":"Limited Overs"}</span></div>
-  </div>`;
-}
-
-/* BOTTOM NAVIGATION */
-function bottomNavigate(name,button){
- currentPage=name;
- document.querySelectorAll(".bottom-nav button").forEach(b=>b.classList.remove("active"));
- button.classList.add("active");
- document.getElementById("topTabs").style.display=name==="Matches"?"flex":"none";
- if(name==="Matches"){renderMatches();return}
- openPage(name);
-}
-function openPage(name){
- currentPage=name;
- document.getElementById("topTabs").style.display="none";
- const content=document.getElementById("content");
- if(name==="Home"){renderHome();return}
- if(name==="Series"){renderSeries();return}
- if(name==="Social"){renderSocial();return}
- if(name==="Videos"){renderVideos();return}
- if(name==="News"){renderNews();return}
- if(name==="Players"){renderPlayers();return}
- if(name==="Fixtures"){renderFixtures();return}
- if(name==="Rankings"){renderRankings();return}
- if(name==="More"){renderMore();return}
+ document.getElementById("info").innerHTML=`<div class="panel"><div class="panel-title">Match Information</div>
+ <div class="info-row"><span>Series</span><span>${m.series}</span></div>
+ <div class="info-row"><span>Match</span><span>${m.type}</span></div>
+ <div class="info-row"><span>Date</span><span>${m.date}</span></div>
+ <div class="info-row"><span>Venue</span><span>${m.venue}</span></div>
+ <div class="info-row"><span>Format</span><span>${m.type.includes("Test")?"Test":"Limited Overs"}</span></div></div>`;
 }
 
 /* HOME */
 function renderHome(){
- document.getElementById("topTabs").style.display="none";
  document.getElementById("content").innerHTML=`
-  <div class="page-heading"><h2>Explore Cricket</h2><small>EMPIRE</small></div>
-  <div class="panel" style="padding:22px;background:linear-gradient(130deg,#183b5b,#14232e)">
-   <div style="font-size:25px;font-weight:800">INFINITE CRICKET</div>
-   <p style="color:#c2d2df;line-height:1.6">Live matches, scores, news and everything cricket.</p>
-   <button class="primary-btn" onclick="bottomNavigateByName('Matches')">Explore Matches</button>
-  </div>
-  <div class="page-heading"><h2>Live Matches</h2><small>VIEW ALL →</small></div>
-  ${matches.filter(m=>m.kind==="live").map(matchCard).join("")}
-  <div class="page-heading"><h2>Latest News</h2></div>
-  ${newsMarkup()}
-  ${adBanner()}`;
+ <div class="page-heading"><h2>Explore Cricket</h2><small>EMPIRE</small></div>
+ <div class="panel" style="padding:22px;background:linear-gradient(130deg,#183b5b,#14232e)">
+ <div style="font-size:25px;font-weight:800">INFINITE CRICKET</div>
+ <p style="color:#c2d2df;line-height:1.6">Live matches, scores, news and everything cricket.</p>
+ <button class="primary-btn" onclick="navigate('Matches')">Explore Matches</button></div>
+ <div class="page-heading"><h2>Live Matches</h2><small>VIEW ALL</small></div>
+ ${matches.filter(m=>m.kind==="live").map(matchCard).join("")}
+ <div class="page-heading"><h2>Latest News</h2></div>${newsMarkup()}`;
 }
 
 /* SERIES */
 function renderSeries(){
  document.getElementById("content").innerHTML=`
-  <div class="page-heading"><h2>Cricket Series</h2><small>ALL SERIES</small></div>
-  ${[
-   ["🇱🇰","Sri Lanka tour of India 2026","T20I • 3 Matches"],
-   ["🇳🇿","New Zealand tour of Australia 2026","Test • 3 Matches"],
-   ["🏆","Demo Premier League 2026","T20 • 12 Matches"],
-   ["🇿🇦","South Africa tour 2026","ODI • 3 Matches"]
-  ].map(x=>`
-   <div class="panel">
-    <div class="list-item" onclick="toast('Series details will be connected later')">
-     <div class="list-avatar">${x[0]}</div>
-     <div class="list-main"><strong>${x[1]}</strong><small>${x[2]}</small></div>
-     <span class="list-arrow">›</span>
-    </div>
-   </div>`).join("")}
-  <div class="panel-title">Series Points Table</div>
-  <div class="panel">
-   <table class="score-table">
-    <tr><th>Team</th><th>M</th><th>W</th><th>L</th><th>PTS</th></tr>
-    <tr><td>India</td><td>2</td><td>2</td><td>0</td><td>4</td></tr>
-    <tr><td>Sri Lanka</td><td>2</td><td>0</td><td>2</td><td>0</td></tr>
-   </table>
-  </div>
-  <div class="section-note">Sample series information for UI demonstration.</div>`;
+ <div class="page-heading"><h2>Cricket Series</h2></div>
+ ${[["🇱🇰","Sri Lanka tour of India 2026","T20I • 3 Matches"],["🇳🇿","New Zealand tour of Australia 2026","Test • 3 Matches"],["🏆","Demo Premier League 2026","T20 • 12 Matches"]].map(x=>`<div class="panel"><div class="list-item" onclick="navigate('Fixtures')"><div class="list-avatar">${x[0]}</div><div class="list-main"><strong>${x[1]}</strong><small>${x[2]}</small></div><span class="list-arrow">›</span></div></div>`).join("")}
+ <div class="panel-title">Demo Points Table</div>
+ <div class="panel"><table class="score-table"><tr><th>Team</th><th>M</th><th>W</th><th>L</th><th>PTS</th></tr><tr><td>India</td><td>2</td><td>2</td><td>0</td><td>4</td></tr><tr><td>Sri Lanka</td><td>2</td><td>0</td><td>2</td><td>0</td></tr></table></div>`;
 }
 
 /* FIXTURES */
 function renderFixtures(){
- document.getElementById("content").innerHTML=`
-  <div class="page-heading"><h2>Fixtures & Results</h2></div>
-  ${matches.map(m=>`
-   <div class="panel">
-    <div class="list-item" onclick="openMatch(${m.id})">
-     <div class="list-main">
-      <strong>${m.a} vs ${m.b}</strong>
-      <small>${m.series} • ${m.type}</small>
-      <small>${m.date} • ${m.state}</small>
-     </div>
-     <span class="list-arrow">›</span>
-    </div>
-   </div>`).join("")}`;
+ document.getElementById("content").innerHTML=`<div class="page-heading"><h2>Fixtures & Results</h2></div>
+ ${matches.map(m=>`<div class="panel"><div class="list-item" onclick="openMatch(${m.id})"><div class="list-main"><strong>${m.a} vs ${m.b}</strong><small>${m.series} • ${m.type}</small><small>${m.date} • ${m.state}</small></div><span class="list-arrow">›</span></div></div>`).join("")}`;
 }
 
 /* PLAYERS */
 function renderPlayers(){
- const players=[
-  ["🏏","Virat Kohli","India • Batter"],
-  ["🏏","Rohit Sharma","India • Batter"],
-  ["🏏","Jasprit Bumrah","India • Bowler"],
-  ["🏏","Steve Smith","Australia • Batter"],
-  ["🏏","Kane Williamson","New Zealand • Batter"]
- ];
- document.getElementById("content").innerHTML=`
-  <div class="page-heading"><h2>Players</h2><small>PLAYER PROFILES</small></div>
-  ${players.map(p=>`
-   <div class="panel">
-    <div class="list-item" onclick="showPlayer('${p[1]}','${p[2]}')">
-     <div class="list-avatar">${p[0]}</div>
-     <div class="list-main"><strong>${p[1]}</strong><small>${p[2]}</small></div>
-     <span class="list-arrow">›</span>
-    </div>
-   </div>`).join("")}`;
+ const players=[["Virat Kohli","India • Batter"],["Rohit Sharma","India • Batter"],["Jasprit Bumrah","India • Bowler"],["Steve Smith","Australia • Batter"],["Kane Williamson","New Zealand • Batter"]];
+ document.getElementById("content").innerHTML=`<div class="page-heading"><h2>Players</h2></div>
+ ${players.map(p=>`<div class="panel"><div class="list-item" onclick="showPlayer('${p[0]}','${p[1]}')"><div class="list-avatar">🏏</div><div class="list-main"><strong>${p[0]}</strong><small>${p[1]}</small></div><span class="list-arrow">›</span></div></div>`).join("")}`;
 }
 function showPlayer(name,detail){
- document.getElementById("content").innerHTML=`
-  <button class="back-button" onclick="renderPlayers()">← Players</button>
-  <div class="panel" style="padding:25px;text-align:center">
-   <div style="font-size:60px">🏏</div>
-   <h2>${name}</h2><p style="color:var(--muted)">${detail}</p>
-   <div class="info-row"><span>Matches</span><span>Demo data</span></div>
-   <div class="info-row"><span>Runs</span><span>Demo data</span></div>
-   <div class="info-row"><span>Average</span><span>Demo data</span></div>
-   <div class="info-row"><span>Strike Rate</span><span>Demo data</span></div>
-  </div>`;
+ document.getElementById("content").innerHTML=`<button class="back-button" onclick="navigate('Players')">← Players</button><div class="panel" style="padding:25px;text-align:center"><div style="font-size:60px">🏏</div><h2>${name}</h2><p style="color:var(--muted)">${detail}</p><div class="info-row"><span>Matches</span><span>Demo data</span></div><div class="info-row"><span>Runs</span><span>Demo data</span></div><div class="info-row"><span>Average</span><span>Demo data</span></div></div>`;
 }
 
 /* NEWS */
-function newsMarkup(){
- return `
-  <div class="panel">
-   <div class="news-card"><strong>Cricket updates and match analysis</strong><small>EMPIRE • Demo news</small></div>
-   <div class="news-card"><strong>Latest cricket stories and player updates</strong><small>EMPIRE • Demo news</small></div>
-  </div>`;
-}
-function renderNews(){
- document.getElementById("content").innerHTML=`
-  <div class="page-heading"><h2>Cricket News</h2></div>
-  ${newsMarkup()}
-  <div class="section-note">News articles will be connected through a verified news source in a future version.</div>`;
-}
+function newsMarkup(){return `<div class="panel"><div class="news-card"><strong>Cricket updates and match analysis</strong><small>EMPIRE • Demo news</small></div><div class="news-card"><strong>Latest cricket stories and player updates</strong><small>EMPIRE • Demo news</small></div></div>`}
+function renderNews(){document.getElementById("content").innerHTML=`<div class="page-heading"><h2>Cricket News</h2></div>${newsMarkup()}`}
 
 /* SOCIAL */
 function renderSocial(){
- document.getElementById("content").innerHTML=`
-  <div class="page-heading"><h2>EMPIRE Social</h2><small>COMMUNITY</small></div>
-  <div class="social-compose">
-   <div class="list-avatar">👤</div>
-   <input id="postInput" placeholder="Share your cricket thoughts...">
-   <button class="primary-btn" onclick="createPost()">Post</button>
-  </div>
-  <div id="posts">
-   <div class="post"><strong>EMPIRE Cricket</strong><small> • Community</small><p>Welcome to the EMPIRE cricket community!</p>♡ 12 &nbsp; Comment</div>
-   <div class="post"><strong>Cricket Fan</strong><small> • Demo post</small><p>Who is your favourite cricket player?</p>♡ 8 &nbsp; Comment</div>
-  </div>`;
+ document.getElementById("content").innerHTML=`<div class="page-heading"><h2>EMPIRE Social</h2></div>
+ <div class="social-compose"><div class="list-avatar">👤</div><input id="postInput" placeholder="Share your cricket thoughts..."><button class="primary-btn" onclick="createPost()">Post</button></div>
+ <div id="posts"><div class="post"><strong>EMPIRE Cricket</strong><small> • Community</small><p>Welcome to the EMPIRE cricket community!</p>♡ 12 &nbsp; Comment</div></div>`;
 }
 function createPost(){
  const input=document.getElementById("postInput");
- if(!input||!input.value.trim()){toast("Write something first");return}
- document.getElementById("posts").insertAdjacentHTML("afterbegin",
- `<div class="post"><strong>You</strong><small> • Just now</small><p>${escapeHTML(input.value)}</p>♡ 0 &nbsp; Comment</div>`);
+ if(!input.value.trim()){toast("Write something first");return}
+ document.getElementById("posts").insertAdjacentHTML("afterbegin",`<div class="post"><strong>You</strong><small> • Just now</small><p>${escapeHTML(input.value)}</p>♡ 0</div>`);
  input.value="";
 }
-function escapeHTML(s){
- return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-}
+function escapeHTML(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 
 /* VIDEOS */
 function renderVideos(){
- document.getElementById("content").innerHTML=`
-  <div class="page-heading"><h2>Cricket Videos</h2></div>
-  ${["Match Highlights","Best Cricket Moments","Top Sixes","Top Wickets"].map(x=>`
-   <div class="video-card" onclick="toast('Video playback needs a licensed video source')">
-    <div class="video-thumb">▶</div>
-    <div>${x}<small>EMPIRE Cricket • Video section</small></div>
-   </div>`).join("")}`;
+ document.getElementById("content").innerHTML=`<div class="page-heading"><h2>Cricket Videos</h2></div>
+ ${["Match Highlights","Best Cricket Moments","Top Sixes","Top Wickets"].map(x=>`<div class="video-card" onclick="toast('Video source needs to be connected')"><div class="video-thumb">▶</div><div class="video-description">${x}<small>EMPIRE Cricket</small></div></div>`).join("")}`;
 }
 
 /* RANKINGS */
 function renderRankings(){
- document.getElementById("content").innerHTML=`
-  <div class="page-heading"><h2>Cricket Rankings</h2></div>
-  <div class="filter-row">
-   <button class="filter active">Men</button>
-   <button class="filter">Women</button>
-   <button class="filter">Test</button>
-   <button class="filter">ODI</button>
-   <button class="filter">T20I</button>
-  </div>
-  <div class="panel">
-   <div class="panel-title">Demo Team Rankings</div>
-   ${["India","Australia","England","South Africa","New Zealand"].map((n,i)=>`
-    <div class="list-item">
-     <strong style="width:25px">${i+1}</strong>
-     <div class="list-main"><strong>${n}</strong><small>Sample ranking</small></div>
-    </div>`).join("")}
-  </div>`;
+ document.getElementById("content").innerHTML=`<div class="page-heading"><h2>Cricket Rankings</h2></div><div class="panel">
+ ${["India","Australia","England","South Africa","New Zealand"].map((x,i)=>`<div class="list-item"><strong>${i+1}</strong><div class="list-main"><strong>${x}</strong><small>Sample ranking</small></div></div>`).join("")}</div>`;
 }
 
 /* MORE */
 function renderMore(){
- document.getElementById("content").innerHTML=`
-  <div class="page-heading"><h2>More</h2></div>
-  ${["Fixtures","Players","News","Rankings","Notifications","Settings","About EMPIRE"].map(x=>`
-   <div class="panel">
-    <div class="list-item" onclick="moreAction('${x}')">
-     <div class="list-main"><strong>${x}</strong></div>
-     <span class="list-arrow">›</span>
-    </div>
-   </div>`).join("")}`;
-}
-function moreAction(name){
- if(name==="Fixtures")renderFixtures();
- else if(name==="Players")renderPlayers();
- else if(name==="News")renderNews();
- else if(name==="Rankings")renderRankings();
- else toast(name+" will be available in a future update.");
+ document.getElementById("content").innerHTML=`<div class="page-heading"><h2>More</h2></div>
+ ${["Fixtures","Players","News","Rankings","Notifications","Settings","About EMPIRE"].map(x=>`<div class="panel"><div class="list-item" onclick="navigate('${x}')"><div class="list-main"><strong>${x}</strong></div><span class="list-arrow">›</span></div></div>`).join("")}`;
 }
 
 /* SEARCH */
-function openSearch(){
- document.getElementById("searchModal").classList.add("show");
- document.getElementById("searchInput").focus();
-}
+function openSearch(){document.getElementById("searchModal").classList.add("show");document.getElementById("searchInput").focus()}
 function closeSearch(){document.getElementById("searchModal").classList.remove("show")}
 function performSearch(){
  const q=document.getElementById("searchInput").value.toLowerCase();
- const results=document.getElementById("searchResults");
- if(!q){results.innerHTML="";return}
- let found=matches.filter(m=>(m.series+m.a+m.b+m.type).toLowerCase().includes(q));
- results.innerHTML=found.map(m=>`
-  <div class="search-result" onclick="closeSearch();openMatch(${m.id})">
-   <strong>${m.a} vs ${m.b}</strong><br>
-   <small style="color:var(--muted)">${m.series} • ${m.type}</small>
-  </div>`).join("")||`<div class="section-note">No matching demo results.</div>`;
-}
-function bottomNavigateByName(name){
- const buttons=[...document.querySelectorAll(".bottom-nav button")];
- const b=buttons.find(x=>x.textContent.includes(name));
- if(b)bottomNavigate(name,b);
-}
-
-/* INITIAL PAGE */
-function renderInitial(){
- document.getElementById("content").innerHTML="";
+ const found=matches.filter(m=>(m.series+m.a+m.b+m.type).toLowerCase().includes(q));
+ document.getElementById("searchResults").innerHTML=q?found.map(m=>`<div class="search-result" onclick="closeSearch();openMatch(${m.id})"><strong>${m.a} vs ${m.b}</strong><br><small>${m.series}</small></div>`).join("")||`<div class="section-note">No results found.</div>`:"";
 }
 </script>
 </body>
