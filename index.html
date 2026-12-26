@@ -313,6 +313,13 @@ box-shadow:inset 0 0 0 1px #22323c;letter-spacing:.14em;
 .admin-row button{background:#0e1820;border:1px solid #22323c;color:#8f9ca6;border-radius:9px;padding:7px 10px;font-size:10.5px;font-weight:700}
 .admin-row button:active{border-color:#e9c48988;color:#e9c489}
 .bet-banner{margin-top:10px;padding:9px 11px;border-radius:10px;font-size:11.5px;font-weight:800;background:#0c2b21;border:1px solid #1c5c46;color:var(--green)}
+.bh-link{
+width:100%;margin-top:10px;padding:11px;border-radius:12px;
+background:#0b1319;border:1px dashed #2a3d49;color:#b9c6cf;
+font-family:var(--display);font-size:10.5px;font-weight:800;letter-spacing:.16em;
+display:flex;align-items:center;justify-content:center;gap:8px;
+}
+.bh-link:active{border-color:#e9c48988;color:var(--gold)}
 
 /* 1v1 CHALLENGE */
 .fr-head{display:flex;align-items:center;gap:8px;margin-top:20px}
@@ -384,10 +391,76 @@ margin-top:13px;background:#111d25;border:1px solid #22323c;border-radius:20px;
 padding:8px 15px;font-size:11.5px;font-weight:800;color:#b0bcc5;
 }
 .pf-edit:active{border-color:#e9c48988;color:#e9c489}
-.pf-stat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
-.pf-stat div{background:#0b1319;border:1px solid #17252e;border-radius:13px;padding:12px 6px;text-align:center}
+.pf-stat{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.pf-stat div{background:#0b1319;border:1px solid #17252e;border-radius:13px;padding:13px 6px;text-align:center}
 .pf-stat b{display:block;font-family:var(--display);font-size:16px;font-weight:800;color:var(--gold)}
 .pf-stat small{display:block;font-size:9px;color:#5f6c77;margin-top:4px;letter-spacing:.1em;font-weight:800}
+
+/* BET HISTORY */
+.bh-top{
+background:linear-gradient(150deg,#1a1206,#0b1016 55%,#101a12);
+border:1px solid transparent;border-radius:20px;padding:20px 16px;margin:4px 0 14px;position:relative;overflow:hidden;
+box-shadow:0 24px 60px -32px #000;
+}
+.bh-top:before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;background:linear-gradient(150deg,#e9c48966,#ffffff08 45%,#ffffff08);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.bh-kicker{font-size:9px;letter-spacing:.24em;font-weight:800;color:#a98d5f}
+.bh-title{font-family:var(--display);font-size:22px;font-weight:800;letter-spacing:-.7px;margin-top:5px}
+.bh-title span{background:linear-gradient(120deg,#fff3dd,#e9c489 55%,#c99b52);-webkit-background-clip:text;background-clip:text;color:transparent}
+.bh-sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+.bh-sum div{background:#0a121899;border:1px solid #1c2b34;border-radius:12px;padding:11px 6px;text-align:center}
+.bh-sum b{display:block;font-family:var(--display);font-size:16px;font-weight:800;letter-spacing:-.3px}
+.bh-sum small{display:block;font-size:8px;color:#5f6c77;margin-top:4px;letter-spacing:.13em;font-weight:800}
+.bh-sum .s1 b{color:#c9d6e0}
+.bh-sum .s2 b{color:var(--gold)}
+.bh-sum .s3 b{color:var(--green)}
+.bh-filters{display:flex;gap:7px;overflow:auto;padding:2px 0 14px;scrollbar-width:none}
+.bh-filters::-webkit-scrollbar{display:none}
+.bh-chip{
+flex-shrink:0;border:1px solid #1d2c36;background:#0b1319;color:#75828d;
+border-radius:22px;padding:8px 15px;font-size:10.5px;font-weight:800;letter-spacing:.1em;
+}
+.bh-chip.on{background:linear-gradient(180deg,#1a1408,#12100a);border-color:#e9c48988;color:var(--gold);box-shadow:0 0 0 1px #e9c48933}
+.bh-card{
+background:linear-gradient(165deg,#0d161d,#0a1117);border:1px solid #1b2a33;border-radius:16px;
+padding:13px;margin-bottom:11px;position:relative;overflow:hidden;
+}
+.bh-card:before{content:"";position:absolute;left:0;top:12%;bottom:12%;width:3px;border-radius:0 3px 3px 0;background:linear-gradient(#e9c489,#c99b52)}
+.bh-card.won:before{background:linear-gradient(#4ce3a6,#25a878)}
+.bh-card.lost:before{background:linear-gradient(#f2718a,#a33246)}
+.bh-card.cashed:before{background:linear-gradient(#5aa9e6,#2d7fb5)}
+.bh-card.void:before{background:linear-gradient(#4a5761,#2b353d)}
+.bh-crow{display:flex;align-items:flex-start;gap:8px}
+.bh-match{font-size:12px;font-weight:700;color:#b9c6cf;line-height:1.45;flex:1;min-width:0}
+.bh-badge{
+flex-shrink:0;font-size:8px;font-weight:800;letter-spacing:.14em;padding:3px 8px;border-radius:20px;
+background:#131f27;color:#8f9ca6;
+}
+.bh-badge.pending{background:#3a2c14;color:#e0b878}
+.bh-badge.won{background:#0c2b21;color:var(--green);box-shadow:0 0 0 1px #1c5c46}
+.bh-badge.lost{background:#3a1c22;color:#e39199}
+.bh-badge.cashed{background:#123049;color:#8fc9f0}
+.bh-badge.void{background:#1a242c;color:#8f9ca6}
+.bh-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin-top:11px}
+.bh-grid div{background:#080f14;border:1px solid #182530;border-radius:10px;padding:8px 9px}
+.bh-grid small{display:block;font-size:8px;letter-spacing:.12em;color:#4f5d68;font-weight:800}
+.bh-grid b{display:block;font-family:var(--display);font-size:13px;font-weight:800;margin-top:3px;color:#d5e0e8}
+.bh-grid .ret b{color:var(--green)}
+.bh-grid .ret.lose b{color:#8f9ca6}
+.bh-team{
+display:inline-flex;align-items:center;gap:6px;margin-top:10px;
+background:#0f2b40;border:1px solid #1e4a63;color:#a8d5f2;
+border-radius:8px;padding:4px 10px;font-size:10.5px;font-weight:800;
+}
+.bh-team.b{background:#3a2418;border-color:#5c3a22;color:#e8bb8c}
+.bh-foot{display:flex;align-items:center;justify-content:space-between;margin-top:11px;gap:8px}
+.bh-date{font-size:9.5px;color:#4f5d68;font-weight:700;letter-spacing:.05em}
+.bh-cash{
+border:0;background:linear-gradient(180deg,#1d5d87,#123f5d);color:#e6f4fd;
+border-radius:8px;padding:6px 12px;font-size:10px;font-weight:800;letter-spacing:.08em;
+}
+.bh-empty{background:#0a1218;border:1px dashed #24343f;border-radius:16px;padding:26px 16px;text-align:center}
+.bh-empty div{font-size:30px;opacity:.5}
+.bh-empty p{font-size:11.5px;color:#5f6c77;line-height:1.7;margin:9px 0 0}
 
 /* OTHER PAGES */
 .list-item{padding:14px;border-bottom:1px solid #131f27;display:flex;align-items:center;gap:12px;transition:.18s}
@@ -454,6 +527,7 @@ input[type=number]{-moz-appearance:textfield}
 .search-button{padding:8px 10px}
 .logo-mark{width:30px;height:30px;font-size:19px}
 .pf-name{font-size:16px}
+.bh-title{font-size:19px}
 }
 @media(prefers-reduced-motion:reduce){
 *{animation-duration:.001s!important;animation-iteration-count:1!important}
@@ -513,23 +587,6 @@ input[type=number]{-moz-appearance:textfield}
 <div class="modal-head"><strong>Search EMPIRE</strong><button onclick="closeSearch()">×</button></div>
 <input id="searchInput" class="search-input" placeholder="Search teams, matches, players..." oninput="performSearch()">
 <div id="searchResults"></div>
-</div></div>
-
-<div class="modal" id="walletModal"><div class="modal-box">
-<div class="modal-head"><strong>EMPIRE Wallet</strong><button onclick="closeEmpireWallet()">×</button></div>
-<div style="background:linear-gradient(130deg,#0f2a3d,#0a1520);border:1px solid #1e4a63;padding:22px;border-radius:16px;text-align:center;position:relative;overflow:hidden">
-<small style="color:#7fa2b8;letter-spacing:.14em;font-weight:800">POINTS BALANCE</small>
-<div id="walletBalance" style="font-family:var(--display);font-size:36px;font-weight:800;color:#3ddc9a;margin-top:8px;letter-spacing:-1px">0</div>
-<small style="color:#7fa2b8">Points</small>
-</div>
-<div style="margin-top:18px"><strong>Your EMPIRE ID</strong>
-<div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;background:#070d11;border:1px solid #1a2730;padding:13px;border-radius:11px">
-<strong id="walletUserId" style="font-family:var(--display);font-size:19px;letter-spacing:2px;color:var(--gold)">----</strong>
-<button class="primary-btn" onclick="copyEmpireId()">Copy ID</button>
-</div></div>
-<button class="wallet-add" onclick="openDeposit()">＋ Add Points</button>
-<div class="predict-note">1 point = ₹1. Demo deposits are credited instantly. Odds move with the pool.</div>
-<div class="panel" style="padding:13px;margin-top:10px"><strong>Points activity</strong><div id="walletHistory" class="section-note">No activity yet.</div></div>
 </div></div>
 
 <div class="modal" id="depositModal"><div class="modal-box">
@@ -605,6 +662,9 @@ let depAmount=100;
 
 /* CHALLENGE STATE */
 let chUnsub=null,chData=[],chFriend=null,chPick=null,chStake=100;
+
+/* HISTORY STATE */
+let bhFilter="all";
 
 /* ---------- ACCOUNT ---------- */
 async function uniqueEmpireId(){
@@ -684,18 +744,14 @@ async function empireLogout(){
   catch(e){toast(e.message)}
 }
 
-/* ---------- WALLET ---------- */
+/* ---------- WALLET (only inside Predict) ---------- */
 function updateEmpireWallet(){
-  const b=document.getElementById("walletBalance");if(b)b.textContent=empirePoints;
-  const i=document.getElementById("walletUserId");if(i)i.textContent=empireUserId;
   const d=document.getElementById("predictBalanceDisplay");if(d)d.textContent=empirePoints;
   const u=document.getElementById("depositUid");if(u)u.textContent=empireUserId;
 }
-function openEmpireWallet(){
-  updateEmpireWallet();renderWalletHistory();
-  document.getElementById("walletModal").classList.add("show");
+function closeEmpireWallet(){
+  const m=document.getElementById("walletModal");if(m)m.classList.remove("show");
 }
-function closeEmpireWallet(){document.getElementById("walletModal").classList.remove("show")}
 
 async function creditPoints(delta,description){
   if(!empireCurrentUser)return;
@@ -715,20 +771,6 @@ async function creditPointsTo(uid,delta,description){
   await uRef.collection("transactions").add({
     description,amount:delta,createdAt:firebase.firestore.FieldValue.serverTimestamp()
   });
-}
-
-async function renderWalletHistory(){
-  const el=document.getElementById("walletHistory");if(!el)return;
-  if(!empireCurrentUser){el.textContent="Please login first.";return}
-  try{
-    const snap=await empireDB.collection("users").doc(empireCurrentUser.uid)
-      .collection("transactions").orderBy("createdAt","desc").limit(10).get();
-    if(snap.empty){el.textContent="No activity yet.";return}
-    el.innerHTML=snap.docs.map(d=>{
-      const x=d.data();
-      return `<div class="wallet-history">${escapeHTML(x.description||"Wallet activity")}<br><small style="color:var(--muted)">${x.createdAt&&x.createdAt.toDate?x.createdAt.toDate().toLocaleString():""}</small></div>`;
-    }).join("");
-  }catch(e){el.textContent="No activity yet."}
 }
 
 /* ---------- DEPOSIT ---------- */
@@ -821,6 +863,7 @@ function navigate(page,push=true){
   else if(page==="Fixtures")renderFixtures();
   else if(page==="Rankings")renderRankings();
   else if(page==="Profile")renderProfile();
+  else if(page==="BetHistory")renderBetHistory();
   else if(page==="More")renderMore();
   else if(page==="Notifications"||page==="Settings")renderSimplePage(page);
   else if(page==="About EMPIRE")renderSimplePage(page);
@@ -964,6 +1007,7 @@ async function renderPredict(){
   <div id="betBanner"></div>
   <div class="predict-title">My Match Prediction</div>
   <div id="myPrediction"><div class="section-note">Loading...</div></div>
+  <button class="bh-link" onclick="navigate('BetHistory')">BET HISTORY →</button>
 
   <div class="fr-head"><div class="predict-title" style="margin:0">👥 Bet Against a Friend</div><span class="fr-badge">1 vs 1</span></div>
   <p class="fr-sub">Enter your friend's EMPIRE ID, pick your team and stake, then send the invite. Your points are held until they respond. Winner takes the full pot.</p>
@@ -1160,6 +1204,92 @@ async function settleMarket(winner){
     toast(winner==="X"?"Refunded — no result":"Market settled");
     loadMyBets();
   }catch(e){console.error(e);toast("Settle failed: "+e.message)}
+}
+
+/* ---------- BET HISTORY ---------- */
+function goBackFromHistory(){
+  if(currentMatch){currentPage="MatchCentre";activeMatchTab="predict";renderMatchCentre();openMatchTab("predict",null,false);}
+  else navigate("Matches");
+}
+
+async function renderBetHistory(){
+  const el=document.getElementById("content");
+  el.innerHTML=`<div class="bh-top">
+    <div class="bh-kicker">EMPIRE LEDGER</div>
+    <div class="bh-title">Bet <span>History</span></div>
+    <div class="bh-sum">
+      <div class="s1"><b id="bhStaked">0</b><small>STAKED</small></div>
+      <div class="s2"><b id="bhCount">0</b><small>TOTAL BETS</small></div>
+      <div class="s3"><b id="bhReturned">0</b><small>RETURNED</small></div>
+    </div>
+  </div>
+  <div class="bh-filters" id="bhFilters">
+    ${["all","pending","won","lost","cashed"].map(f=>`<button class="bh-chip ${bhFilter===f?"on":""}" onclick="setBhFilter('${f}')">${f.toUpperCase()}</button>`).join("")}
+  </div>
+  <div id="bhList"><div class="section-note">Loading your bets...</div></div>`;
+  await loadBetHistory();
+}
+
+function setBhFilter(f){
+  bhFilter=f;
+  document.querySelectorAll("#bhFilters .bh-chip").forEach(c=>c.classList.toggle("on",c.textContent.toLowerCase()===f));
+  loadBetHistory();
+}
+
+async function loadBetHistory(){
+  const list=document.getElementById("bhList");if(!list)return;
+  if(!empireCurrentUser){list.innerHTML=`<div class="bh-empty"><div>🔒</div><p>Sign in to see your bet history.</p></div>`;return}
+  try{
+    const snap=await empireDB.collection("bets").where("uid","==",empireCurrentUser.uid).get();
+    const all=snap.docs.map(d=>({id:d.id,...d.data()}))
+      .sort((x,y)=>(y.createdAt?.seconds||0)-(x.createdAt?.seconds||0));
+    const staked=all.reduce((a,b)=>a+Number(b.stake||0),0);
+    const returned=all.reduce((a,b)=>a+Number(b.payout||0),0);
+    const s1=document.getElementById("bhStaked"),s2=document.getElementById("bhCount"),s3=document.getElementById("bhReturned");
+    if(s1)s1.textContent=staked;
+    if(s2)s2.textContent=all.length;
+    if(s3)s3.textContent=returned;
+    const rows=bhFilter==="all"?all:all.filter(b=>b.status===bhFilter);
+    if(!rows.length){
+      list.innerHTML=`<div class="bh-empty"><div>🎯</div><p>No bets in this filter yet.<br>Open a match and place your first prediction.</p></div>`;
+      return;
+    }
+    list.innerHTML=rows.map(b=>{
+      const st=b.status||"pending";
+      const cls=st==="won"?"won":st==="lost"?"lost":st==="cashed"?"cashed":st==="void"?"void":"";
+      const date=b.createdAt&&b.createdAt.toDate?b.createdAt.toDate().toLocaleString():("Match #"+b.matchId);
+      const isB=b.side==="B";
+      return `<div class="bh-card ${cls}">
+        <div class="bh-crow">
+          <div class="bh-match">${escapeHTML(b.matchName||"Match")}</div>
+          <span class="bh-badge ${st}">${st.toUpperCase()}</span>
+        </div>
+        <div class="bh-team ${isB?"b":""}">${isB?"◆":"◆"} ${escapeHTML(b.teamName||"—")}</div>
+        <div class="bh-grid">
+          <div><small>STAKE</small><b>${b.stake}</b></div>
+          <div><small>ODDS</small><b>${Number(b.odds||0).toFixed(2)}</b></div>
+          <div class="ret ${st==="lost"?"lose":""}"><small>RETURN</small><b>${b.payout?b.payout:"—"}</b></div>
+        </div>
+        <div class="bh-foot">
+          <span class="bh-date">${date}</span>
+          ${st==="pending"?`<button class="bh-cash" onclick="cashOutFromHistory('${b.id}')">CASH OUT</button>`:""}
+        </div>
+      </div>`;
+    }).join("");
+  }catch(e){
+    list.innerHTML=`<div class="bh-empty"><div>⚠</div><p>Unable to load history right now.</p></div>`;
+  }
+}
+
+async function cashOutFromHistory(id){
+  const b=await empireDB.collection("bets").doc(id).get();
+  if(!b.exists)return toast("Bet not found");
+  const bet=b.data();
+  const saved=currentMatch;
+  currentMatch=matches.find(m=>m.id===bet.matchId)||{id:bet.matchId,a:"",b:""};
+  await cashOutBet(id);
+  currentMatch=saved;
+  loadBetHistory();
 }
 
 /* ---------- 1v1 FRIEND CHALLENGES ---------- */
@@ -1443,7 +1573,7 @@ function renderInfo(){
 <div class="info-row"><span>Format</span><span>${m.type.includes("Test")?"Test":"Limited Overs"}</span></div></div>`;
 }
 
-/* ---------- PROFILE ---------- */
+/* ---------- PROFILE (no wallet / no amounts) ---------- */
 function renderProfile(){
   const initial=escapeHTML((empireDisplayName||"P").trim().charAt(0).toUpperCase()||"P");
   const email=empireCurrentUser?.email||"Not signed in with Google";
@@ -1461,17 +1591,16 @@ function renderProfile(){
   <button class="pf-edit" onclick="editDisplayName()">✎ Edit name</button>
 </div>
 <div class="pf-stat">
-  <div><b>${empirePoints}</b><small>POINTS</small></div>
   <div><b>${chData.filter(c=>c.status==="settled"&&c.winnerUid===empireCurrentUser?.uid).length}</b><small>1v1 WINS</small></div>
-  <div><b>${escapeHTML(empireUserId)}</b><small>YOUR ID</small></div>
+  <div><b>${escapeHTML(empireUserId)}</b><small>PLAYER ID</small></div>
 </div>
 <div class="panel">
-  <div class="list-item" onclick="openEmpireWallet()"><div class="list-avatar">💳</div><div class="list-main"><strong>Wallet</strong><small>Balance, ID and points activity</small></div><span class="list-arrow">›</span></div>
   <div class="list-item" onclick="copyEmpireId()"><div class="list-avatar">🔗</div><div class="list-main"><strong>Copy my EMPIRE ID</strong><small>Share so friends can invite you</small></div><span class="list-arrow">›</span></div>
+  <div class="list-item" onclick="navigate('BetHistory')"><div class="list-avatar">🧾</div><div class="list-main"><strong>Bet history</strong><small>All your predictions</small></div><span class="list-arrow">›</span></div>
   <div class="list-item" onclick="navigate('More')"><div class="list-avatar">☰</div><div class="list-main"><strong>More</strong><small>Fixtures, players, news, settings</small></div><span class="list-arrow">›</span></div>
   <div class="list-item" onclick="empireLogout()"><div class="list-avatar">⏻</div><div class="list-main"><strong>Sign out</strong><small>Sign out of this account</small></div><span class="list-arrow">›</span></div>
 </div>
-<p class="predict-note" style="text-align:center">Verified player · ID is permanent</p>`;
+<p class="predict-note" style="text-align:center">Verified player · ID is permanent · Balance lives inside Predict</p>`;
   saveNavigation();
 }
 
@@ -1542,7 +1671,8 @@ function renderRankings(){
 }
 function renderMore(){
   document.getElementById("content").innerHTML=`<div class="page-heading"><h2>More</h2></div>
-<div class="panel"><div class="list-item" onclick="navigate('Profile')"><div class="list-main"><strong>Profile</strong><small>Your ID, name and wallet</small></div><span class="list-arrow">›</span></div></div>
+<div class="panel"><div class="list-item" onclick="navigate('Profile')"><div class="list-main"><strong>Profile</strong><small>Your ID and name</small></div><span class="list-arrow">›</span></div></div>
+<div class="panel"><div class="list-item" onclick="navigate('BetHistory')"><div class="list-main"><strong>Bet history</strong></div><span class="list-arrow">›</span></div></div>
 ${["Fixtures","Players","News","Rankings","Notifications","Settings","About EMPIRE"].map(x=>`<div class="panel"><div class="list-item" onclick="navigate('${x}')"><div class="list-main"><strong>${x}</strong></div><span class="list-arrow">›</span></div></div>`).join("")}
 <div class="panel"><div class="list-item" onclick="empireLogout()"><div class="list-main"><strong>Sign out</strong><small>Sign out of this account</small></div><span class="list-arrow">›</span></div></div>`;
 }
